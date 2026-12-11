@@ -451,7 +451,8 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
 - **Node.js**: Versi 20.x LTS atau lebih baru.
 - **npm** atau **pnpm**.
 - Proyek **Google Firebase** dengan Firestore & Auth diaktifkan.
-- Kunci API **Google Gemini** dari [Google AI Studio](https://aistudio.google.com/).
+
+> **Catatan:** Integrasi AI Chatbot / Google Gemini sudah tidak digunakan lagi (tidak ada route `src/app/api` dan tidak ada kode di `src/` yang memanggil Gemini), sehingga kunci API Gemini tidak lagi diperlukan.
 
 ### 11.2 Langkah Instalasi
 1. **Clone repository**:
@@ -466,10 +467,8 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
    ```
 
 3. **Buat berkas konfigurasi lingkungan (`.env.local`)**:
+   *(Integrasi AI Chatbot / Google Gemini sudah tidak digunakan lagi, sehingga `GEMINI_API_KEY` tidak lagi diperlukan.)*
    ```env
-   # Google Gemini AI
-   GEMINI_API_KEY=AIzaSy...
-
    # Firebase Client SDK
    NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSy...
    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=resepedia-app.firebaseapp.com
@@ -501,7 +500,6 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
 ### 12.1 Deploy ke Vercel
 1. Hubungkan repository GitHub `Kaisen-7/Resepedia` ke akun [Vercel](https://vercel.com).
 2. Pada pengaturan proyek Vercel, masukkan seluruh *Environment Variables* dari `.env.local`:
-   - `GEMINI_API_KEY`
    - `NEXT_PUBLIC_FIREBASE_API_KEY`
    - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
    - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
@@ -510,6 +508,8 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
    - `NEXT_PUBLIC_FIREBASE_APP_ID`
    - `FIREBASE_CLIENT_EMAIL`
    - `FIREBASE_PRIVATE_KEY` *(Pastikan format baris baru `\n` terbaca dengan benar)*
+
+   *(Catatan: `GEMINI_API_KEY` tidak perlu ditambahkan karena integrasi AI Chatbot / Google Gemini sudah tidak digunakan lagi.)*
 3. Framework Preset: **Next.js**.
 4. Klik **Deploy**. Setiap *push* ke branch `main` akan memicu build produksi otomatis.
 

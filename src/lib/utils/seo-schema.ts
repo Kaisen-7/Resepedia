@@ -1,6 +1,6 @@
 import { Recipe } from '@/types';
 
-export function generateRecipeJsonLd(recipe: Recipe, baseUrl: string = 'https://resepedia.id') {
+export function generateRecipeJsonLd(recipe: Recipe, baseUrl: string = 'https://resepedia-seven.vercel.app') {
   const recipeUrl = `${baseUrl}/resep/${recipe.slug || recipe.id}`;
 
   return {

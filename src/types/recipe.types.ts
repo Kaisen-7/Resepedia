@@ -14,6 +14,10 @@ export interface UserDocument {
   displayName: string;
   email: string;
   avatarUrl: string | null;
+  // Peran pengguna — opsional, pelengkap untuk masa depan. Gate utama admin
+  // BUKAN field ini, melainkan ADMIN_EMAILS + verifyIdToken di server
+  // (lihat src/lib/firebase/admin.ts dan src/actions/admin.actions.ts).
+  role?: 'admin' | 'user';
   savedRecipeIds: string[]; // Pengganti tabel saved_recipes
   cookedRecipeIds?: string[]; // ID resep yang sudah diselesaikan (Quest Selesai)
   xp?: number; // Total cooking XP

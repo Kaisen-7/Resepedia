@@ -1,4 +1,13 @@
 rules_version = '2';
+// CATATAN ADMIN (2026-12-11):
+// Halaman admin (/admin) TIDAK bekerja lewat rules ini. Admin bekerja via
+// Server Action di src/actions/admin.actions.ts yang memakai Firebase Admin
+// SDK — Admin SDK melewati (bypass) Firestore Rules, dan setiap action
+// memverifikasi ID token dulu (verifyIdToken) lalu memeriksa email ada di
+// ADMIN_EMAILS (env server). Karena itu aturan client di bawah ini TIDAK
+// diubah: pengguna biasa tetap hanya bisa mengedit/menghapus resep miliknya
+// sendiri dan tidak bisa menghapus resep default. Jangan tambahkan
+// `allow write: if true` di sini — itu akan membuka data untuk semua orang.
 service cloud.firestore {
   match /databases/{database}/documents {
 

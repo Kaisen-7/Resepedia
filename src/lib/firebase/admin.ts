@@ -1,5 +1,6 @@
 import { initializeApp, getApps, cert, App } from 'firebase-admin/app';
 import { getFirestore, Firestore } from 'firebase-admin/firestore';
+import { getAuth, Auth } from 'firebase-admin/auth';
 import fs from 'fs';
 import path from 'path';
 
@@ -71,5 +72,43 @@ if (hasAdminCredentials && adminApp) {
 }
 
 export const adminDb: Firestore = adminDbInstance as Firestore;
+
+/**
+ * Firebase Admin Auth — hanya tersedia bila kredensial admin terkonfigurasi.
+ * Dipakai halaman admin untuk memverifikasi ID token (verifyIdToken), bukan
+ * untuk mempercayai uid/email yang dikirim client apa adanya.
+ */
+let adminAuthInstance: Auth | null = null;
+if (hasAdminCredentials && adminApp) {
+  try {
+    adminAuthInstance = getAuth(adminApp);
+  } catch (err) {
+    console.error('[Resepedia Admin] Failed to get Admin Auth instance:', err);
+    adminAuthInstance = null;
+  }
+}
+
+export const adminAuth: Auth | null = adminAuthInstance;
+
+/**
+ * Daftar email admin dari env server `ADMIN_EMAILS` (comma-separated).
+ * Contoh: ADMIN_EMAILS=admin@contoh.id,owner@contoh.id
+ * Jangan hardcode email siapapun di kode — email admin diisi Master di
+ * .env.local (lokal) dan di Vercel Env Vars (produksi). Lihat ADMIN.md.
+ * Gate utama admin adalah daftar ini + verifyIdToken, bukan field `role`
+ * di dokumen user (field itu hanya pelengkap untuk masa depan).
+ */
+export function getAdminEmails(): string[] {
+  const raw = process.env.ADMIN_EMAILS || '';
+  return raw
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+export function isAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return getAdminEmails().includes(email.trim().toLowerCase());
+}
 
 export default adminApp;
