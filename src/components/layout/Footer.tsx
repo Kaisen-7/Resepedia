@@ -10,12 +10,12 @@ export default function Footer() {
   const { t, language } = useLanguage();
 
   return (
-    <footer className="mt-20 border-t-2 border-[#5C3A21]/20 dark:border-[#8C6239]/30 bg-[#FCF9F2] dark:bg-[#1C1410] pb-28 md:pb-14 pt-12 sm:pt-16 text-[#5C3A21] dark:text-[#D9C8AA]">
+    <footer className="mt-20 border-t-2 border-[#5C3A21]/20 dark:border-[#8C6239]/30 bg-[#FCF9F2] dark:bg-[#1C1410] pb-[calc(8rem+env(safe-area-inset-bottom))] md:pb-14 pt-10 sm:pt-16 text-[#5C3A21] dark:text-[#D9C8AA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
           {/* Brand & Mission */}
           <div className="space-y-4 sm:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+            <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 max-w-full">
               <div className="w-10 h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] overflow-hidden">
                 <Image
                   src="/logo.png"
@@ -54,29 +54,29 @@ export default function Footer() {
             <h4 className="text-xs font-black uppercase tracking-wider text-[#2C1E16] dark:text-[#F6EFE2] border-b border-[#5C3A21]/20 pb-1">
               {language === 'en' ? 'Archipelago Regions' : 'Kepulauan Citarasa'}
             </h4>
-            <ul className="space-y-2 text-xs font-semibold">
+            <ul className="text-xs font-semibold">
               <li>
-                <Link href="/eksplorasi?region=Sumatra" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/eksplorasi?region=Sumatra" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   Sumatra (Rendang, Gulai)
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Jawa" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/eksplorasi?region=Jawa" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   Jawa (Gudeg, Rawon, Soto)
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Bali" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/eksplorasi?region=Bali" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   Bali & Nusa Tenggara
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Sulawesi" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/eksplorasi?region=Sulawesi" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   Sulawesi (Coto, Woku, Konro)
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Kalimantan" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/eksplorasi?region=Kalimantan" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   Kalimantan & Papua
                 </Link>
               </li>
@@ -88,29 +88,29 @@ export default function Footer() {
             <h4 className="text-xs font-black uppercase tracking-wider text-[#2C1E16] dark:text-[#F6EFE2] border-b border-[#5C3A21]/20 pb-1">
               {language === 'en' ? 'Grimoire Features' : 'Fitur & Pintasan'}
             </h4>
-            <ul className="space-y-2 text-xs font-semibold">
+            <ul className="text-xs font-semibold">
               <li>
-                <Link href="/eksplorasi" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/eksplorasi" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   {language === 'en' ? 'Archipelago Catalog' : 'Eksplorasi Semua Resep'}
                 </Link>
               </li>
               <li>
-                <Link href="/resep/tambah" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/resep/tambah" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   {t('Tulis Resep')}
                 </Link>
               </li>
               <li>
-                <Link href="/belanja" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/belanja" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   {t('Daftar Belanja')}
                 </Link>
               </li>
               <li>
-                <Link href="/koleksi" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/koleksi" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   {t('Koleksi')}
                 </Link>
               </li>
               <li>
-                <Link href="/profil" className="hover:text-[#C85A32] transition-colors">
+                <Link href="/profil" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   {t('Pengaturan & Preferensi')}
                 </Link>
               </li>

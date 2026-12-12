@@ -72,7 +72,7 @@ export default function AdminRecipesPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display font-black text-3xl sm:text-4xl">Kelola Resep</h1>
+        <h1 className="font-display font-black text-3xl sm:text-4xl break-words">Kelola Resep</h1>
         <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
           Lihat, cari, edit, dan hapus resep apa pun — termasuk resep default sistem.
         </p>
@@ -88,11 +88,11 @@ export default function AdminRecipesPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari judul, penulis, daerah, atau kategori…"
-          className="w-full py-3 text-sm font-bold bg-transparent outline-none placeholder:text-[#8C6239]/70"
+          className="w-full min-w-0 min-h-12 py-3 text-base font-bold bg-transparent outline-none placeholder:text-[#8C6239]/70"
         />
         <button
           type="submit"
-          className="shrink-0 px-3 py-1.5 rounded-lg bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16]"
+          className="shrink-0 min-h-11 px-4 py-2 rounded-lg bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16]"
         >
           Cari
         </button>
@@ -121,7 +121,29 @@ export default function AdminRecipesPage() {
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
+        <>
+        {/* Kartu bertumpuk di mobile (<md) */}
+        <div className="md:hidden space-y-3">
+          {recipes.map((r) => (
+            <article key={r.id} className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[4px_4px_0px_#2C1E16] space-y-3">
+              <div className="min-w-0">
+                <h2 className="font-bold break-words">{r.title}</h2>
+                {r.isDefault && (
+                  <span className="inline-block mt-1 text-[10px] font-black uppercase tracking-wider bg-[#D99B26]/20 text-[#8C6239] border border-[#D99B26]/50 rounded px-1.5 py-0.5">Resep Default</span>
+                )}
+                <p className="text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1.5 break-words">{r.category} • {r.region} • ★ {r.rating.toFixed(1)} ({r.ratingCount})</p>
+                <p className="text-xs font-bold text-[#8C6239] mt-1 break-words">{r.authorName} • {formatAdminDate(r.createdAt)}</p>
+              </div>
+              <div className="flex gap-2">
+                <Link href={`/resep/${r.slug}`} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#5C3A21]/40 text-xs font-black"><Eye className="w-4 h-4" /> Lihat</Link>
+                <Link href={`/resep/${r.slug}/edit`} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#5C3A21]/40 text-xs font-black"><Pencil className="w-4 h-4" /> Edit</Link>
+                <button type="button" disabled={deletingId === r.id} onClick={() => handleDelete(r)} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#B83B2B]/60 text-[#B83B2B] text-xs font-black disabled:opacity-50"><Trash2 className="w-4 h-4" /> Hapus</button>
+              </div>
+            </article>
+          ))}
+          <p className="text-xs font-bold text-[#8C6239]">Menampilkan {recipes.length} resep (maksimal 100 terbaru).</p>
+        </div>
+        <div className="hidden md:block rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm min-w-[720px]">
               <thead>
@@ -160,14 +182,14 @@ export default function AdminRecipesPage() {
                         <Link
                           href={`/resep/${r.slug}`}
                           title="Lihat resep"
-                          className="w-8 h-8 rounded-lg border-2 border-[#5C3A21]/40 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
+                          className="w-11 h-11 rounded-lg border-2 border-[#5C3A21]/40 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
                         >
                           <Eye className="w-4 h-4" />
                         </Link>
                         <Link
                           href={`/resep/${r.slug}/edit`}
                           title="Edit resep"
-                          className="w-8 h-8 rounded-lg border-2 border-[#5C3A21]/40 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
+                          className="w-11 h-11 rounded-lg border-2 border-[#5C3A21]/40 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
                         >
                           <Pencil className="w-4 h-4" />
                         </Link>
@@ -176,7 +198,7 @@ export default function AdminRecipesPage() {
                           title="Hapus resep"
                           disabled={deletingId === r.id}
                           onClick={() => handleDelete(r)}
-                          className="w-8 h-8 rounded-lg border-2 border-[#B83B2B]/60 text-[#B83B2B] flex items-center justify-center hover:bg-[#feece8] dark:hover:bg-[#3d1409] disabled:opacity-50"
+                          className="w-11 h-11 rounded-lg border-2 border-[#B83B2B]/60 text-[#B83B2B] flex items-center justify-center hover:bg-[#feece8] dark:hover:bg-[#3d1409] disabled:opacity-50"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -191,6 +213,7 @@ export default function AdminRecipesPage() {
             Menampilkan {recipes.length} resep (maksimal 100 terbaru).
           </p>
         </div>
+        </>
       )}
     </div>
   );

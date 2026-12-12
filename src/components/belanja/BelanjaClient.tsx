@@ -193,7 +193,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
     totalAllItems > 0 ? Math.round((totalChecked / totalAllItems) * 100) : 0;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+    <div className="max-w-4xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#5C3A21]/20 pb-5 sm:pb-6">
         <div>
@@ -215,7 +215,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
         {totalChecked > 0 && (
           <button
             onClick={handleClearChecked}
-            className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#B83B2B] hover:text-white text-[#B83B2B] border-2 border-[#5C3A21]/40 text-xs font-black shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 transition-colors flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto min-h-11 px-4 py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#B83B2B] hover:text-white text-[#B83B2B] border-2 border-[#5C3A21]/40 text-xs font-black shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 transition-colors flex items-center justify-center gap-1.5"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>
@@ -259,7 +259,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                 playClickSound();
                 setViewMode('recipe');
               }}
-              className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              className={`flex-1 min-h-11 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                 viewMode === 'recipe'
                   ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
                   : 'text-[#5C3A21] dark:text-[#D9C8AA]'
@@ -273,7 +273,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                 playClickSound();
                 setViewMode('market');
               }}
-              className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              className={`flex-1 min-h-11 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                 viewMode === 'market'
                   ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
                   : 'text-[#5C3A21] dark:text-[#D9C8AA]'
@@ -300,7 +300,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
               ? 'Add extra item (e.g. eggs, frying oil)...'
               : 'Tambah bahan tambahan (misal: telur, minyak goreng)...'
           }
-          className="flex-1 w-full bg-[#EFE4CE]/50 dark:bg-[#1C1410] px-3 py-2 rounded-xl text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 border border-[#5C3A21]/30 focus:outline-none focus:border-[#C85A32]"
+          className="flex-1 min-w-0 w-full min-h-12 bg-[#EFE4CE]/50 dark:bg-[#1C1410] px-3 py-2 rounded-xl text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 border border-[#5C3A21]/30 focus:outline-none focus:border-[#C85A32]"
         />
         <input
           type="text"
@@ -309,12 +309,12 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
           placeholder={
             language === 'en' ? 'Amount (e.g. 1 kg)' : 'Jumlah (misal: 1 kg)'
           }
-          className="w-full sm:w-36 bg-[#EFE4CE]/50 dark:bg-[#1C1410] px-3 py-2 rounded-xl text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 border border-[#5C3A21]/30 focus:outline-none focus:border-[#C85A32]"
+          className="w-full sm:w-36 min-h-12 bg-[#EFE4CE]/50 dark:bg-[#1C1410] px-3 py-2 rounded-xl text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 border border-[#5C3A21]/30 focus:outline-none focus:border-[#C85A32]"
         />
         <button
           type="submit"
           disabled={!customName.trim()}
-          className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-bold hover:bg-[#A64422] disabled:opacity-40 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 flex items-center justify-center gap-1 shrink-0"
+          className="w-full sm:w-auto min-h-12 px-4 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-bold hover:bg-[#A64422] disabled:opacity-40 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 flex items-center justify-center gap-1 shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{t('Tambah')}</span>
@@ -350,13 +350,13 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                   <div
                     key={item.id}
                     onClick={() => handleToggleCheck(item)}
-                    className="py-2.5 px-2 flex items-center justify-between gap-3 hover:bg-[#EFE4CE]/50 dark:hover:bg-[#2C1E16]/50 rounded-xl transition-colors cursor-pointer"
+                    className="min-h-14 py-2 px-2 flex items-center justify-between gap-2 hover:bg-[#EFE4CE]/50 dark:hover:bg-[#2C1E16]/50 rounded-xl transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <button
                         type="button"
                         aria-label="Tandai bahan"
-                        className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                        className={`w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 ${
                           item.checked
                             ? 'bg-[#4A7C59] border-[#2C1E16] text-white'
                             : 'bg-white dark:bg-[#2C1E16] border-[#5C3A21]/50 text-transparent'
@@ -389,7 +389,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                         e.stopPropagation();
                         handleDeleteItem(item.id);
                       }}
-                      className="p-1.5 text-[#8C6239] hover:text-[#B83B2B] transition-colors shrink-0"
+                      className="w-11 h-11 grid place-items-center text-[#8C6239] hover:text-[#B83B2B] transition-colors shrink-0"
                       title={language === 'en' ? 'Delete' : 'Hapus'}
                       aria-label="Hapus bahan"
                     >
@@ -417,7 +417,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
           <Link
             href="/eksplorasi"
             onClick={() => playClickSound()}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            className="inline-flex min-h-11 items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
           >
             <span>{language === 'en' ? 'Explore Recipe Scrolls' : 'Jelajahi Gulungan Resep'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

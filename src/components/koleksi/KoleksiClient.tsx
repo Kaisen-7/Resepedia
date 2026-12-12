@@ -104,7 +104,7 @@ export default function KoleksiClient({
         <Link
           href="/resep/tambah"
           onClick={() => playClickSound()}
-          className="px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 w-full sm:w-auto transition-transform active:translate-y-0.5"
+          className="min-h-11 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 w-full sm:w-auto transition-transform active:translate-y-0.5"
         >
           <Plus className="w-4 h-4 stroke-[2.5]" /> {t('Tulis Resep Baru')}
         </Link>
@@ -117,7 +117,7 @@ export default function KoleksiClient({
             playClickSound();
             setActiveTab('saved');
           }}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all whitespace-nowrap shrink-0 border-2 active:translate-y-0.5 ${
+          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all whitespace-nowrap shrink-0 border-2 active:translate-y-0.5 ${
             activeTab === 'saved'
               ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
               : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
@@ -134,7 +134,7 @@ export default function KoleksiClient({
             playClickSound();
             setActiveTab('my-recipes');
           }}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all whitespace-nowrap shrink-0 border-2 active:translate-y-0.5 ${
+          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all whitespace-nowrap shrink-0 border-2 active:translate-y-0.5 ${
             activeTab === 'my-recipes'
               ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
               : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
@@ -151,7 +151,7 @@ export default function KoleksiClient({
       {activeTab === 'saved' ? (
         <div>
           {savedRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
               {savedRecipes.map((recipe) => (
                 <RecipeCard key={recipe.id} recipe={recipe} isSaved={true} />
               ))}
@@ -170,7 +170,7 @@ export default function KoleksiClient({
               <Link
                 href="/eksplorasi"
                 onClick={() => playClickSound()}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                className="inline-flex items-center gap-1.5 min-h-11 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
               >
                 {t('Jelajahi Resep Sekarang')} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -203,7 +203,7 @@ export default function KoleksiClient({
               </button>
             </div>
           ) : myRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
               {myRecipes.map((recipe) => (
                 <RecipeCard
                   key={recipe.id}
@@ -227,7 +227,7 @@ export default function KoleksiClient({
               <Link
                 href="/resep/tambah"
                 onClick={() => playClickSound()}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                className="inline-flex items-center gap-1.5 min-h-11 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" /> {t('Tulis Resep Baru')}
               </Link>

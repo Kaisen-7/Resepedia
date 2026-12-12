@@ -42,7 +42,7 @@ export default function CookingTimer() {
   const progressPercent = totalSeconds > 0 ? (secondsRemaining / totalSeconds) * 100 : 0;
 
   return (
-    <div className="fixed bottom-20 sm:bottom-6 left-4 sm:left-6 z-50 pointer-events-auto">
+    <div className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] sm:bottom-6 left-3 right-3 sm:left-6 sm:right-auto z-50 pointer-events-auto">
       <AnimatePresence mode="wait">
         {isMinimized ? (
           <motion.div
@@ -54,7 +54,7 @@ export default function CookingTimer() {
               playClickSound();
               toggleMinimize();
             }}
-            className={`cursor-pointer flex items-center gap-3 px-4 py-2.5 rounded-2xl border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] transition-all active:translate-y-0.5 ${
+            className={`cursor-pointer flex min-h-12 max-w-full items-center gap-3 px-4 py-2.5 rounded-2xl border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] transition-all active:translate-y-0.5 ${
               isCompleted
                 ? 'bg-[#B83B2B] text-white animate-bounce'
                 : 'bg-[#FCF9F2] dark:bg-[#241912] text-[#2C1E16] dark:text-[#F6EFE2]'
@@ -73,7 +73,7 @@ export default function CookingTimer() {
             initial={{ opacity: 0, y: 30, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            className={`w-[calc(100vw-2rem)] sm:w-80 rounded-2xl p-4 sm:p-5 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] transition-colors ${
+            className={`w-full max-w-[calc(100vw-1.5rem)] sm:w-80 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl p-4 sm:p-5 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] transition-colors ${
               isCompleted
                 ? 'bg-[#FCF9F2] dark:bg-[#241912] border-[#B83B2B]'
                 : 'bg-[#FCF9F2] dark:bg-[#241912]'
@@ -101,7 +101,7 @@ export default function CookingTimer() {
                     toggleMinimize();
                   }}
                   title={language === 'en' ? 'Minimize' : 'Kecilkan'}
-                  className="p-1.5 hover:bg-[#EFE4CE] dark:hover:bg-[#2C1E16] rounded-lg text-[#5C3A21] transition-colors"
+                  className="w-11 h-11 grid place-items-center hover:bg-[#EFE4CE] dark:hover:bg-[#2C1E16] rounded-lg text-[#5C3A21] transition-colors"
                 >
                   <Minimize2 className="w-3.5 h-3.5" />
                 </button>
@@ -111,7 +111,7 @@ export default function CookingTimer() {
                     closeTimer();
                   }}
                   title={language === 'en' ? 'Close' : 'Tutup'}
-                  className="p-1.5 hover:bg-[#EFE4CE] dark:hover:bg-[#2C1E16] rounded-lg text-[#5C3A21] transition-colors"
+                  className="w-11 h-11 grid place-items-center hover:bg-[#EFE4CE] dark:hover:bg-[#2C1E16] rounded-lg text-[#5C3A21] transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -154,7 +154,7 @@ export default function CookingTimer() {
                     playClickSound();
                     addMinutes(mins);
                   }}
-                  className="py-1 rounded-lg text-xs font-bold bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] border border-[#5C3A21]/30 transition-colors active:translate-y-0.5"
+                  className="min-h-11 py-2 rounded-lg text-xs font-bold bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] border border-[#5C3A21]/30 transition-colors active:translate-y-0.5"
                 >
                   +{mins} {language === 'en' ? 'Min' : 'Mnt'}
                 </button>
@@ -168,7 +168,7 @@ export default function CookingTimer() {
                   playClickSound();
                   resetTimer();
                 }}
-                className="p-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] border-2 border-[#5C3A21]/40 transition-colors active:translate-y-0.5"
+                className="w-12 min-h-12 grid place-items-center shrink-0 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] border-2 border-[#5C3A21]/40 transition-colors active:translate-y-0.5"
                 title={language === 'en' ? 'Reset' : 'Atur Ulang'}
               >
                 <RotateCcw className="w-4 h-4" />
@@ -179,7 +179,7 @@ export default function CookingTimer() {
                     playClickSound();
                     pauseTimer();
                   }}
-                  className="flex-1 py-2.5 rounded-xl bg-[#D99B26] text-[#2C1E16] font-black text-xs flex items-center justify-center gap-1.5 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                  className="flex-1 min-h-12 py-2.5 rounded-xl bg-[#D99B26] text-[#2C1E16] font-black text-xs flex items-center justify-center gap-1.5 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
                 >
                   <Pause className="w-4 h-4" />
                   <span>{language === 'en' ? 'Pause' : 'Jeda'}</span>
@@ -190,7 +190,7 @@ export default function CookingTimer() {
                     playClickSound();
                     resumeTimer();
                   }}
-                  className="flex-1 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs flex items-center justify-center gap-1.5 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                  className="flex-1 min-h-12 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs flex items-center justify-center gap-1.5 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
                 >
                   <Play className="w-4 h-4" />
                   <span>{language === 'en' ? 'Resume' : 'Lanjutkan'}</span>

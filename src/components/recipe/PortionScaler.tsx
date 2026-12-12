@@ -49,7 +49,7 @@ export default function PortionScaler({
 
   return (
     <div className="p-3.5 bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-2xl border-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 shadow-[3px_3px_0px_#2C1E16] space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]">
             <Users className="w-4 h-4" />
@@ -68,7 +68,7 @@ export default function PortionScaler({
           <button
             onClick={handleDecrease}
             disabled={multiplier <= 0.5}
-            className="w-7 h-7 rounded-lg bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-colors active:translate-y-0.5"
+            className="w-11 h-11 rounded-xl bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-colors active:translate-y-0.5"
             title={t('Kurangi porsi')}
           >
             <Minus className="w-3.5 h-3.5" />
@@ -79,7 +79,7 @@ export default function PortionScaler({
           <button
             onClick={handleIncrease}
             disabled={multiplier >= 5}
-            className="w-7 h-7 rounded-lg bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-colors active:translate-y-0.5"
+            className="w-11 h-11 rounded-xl bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-colors active:translate-y-0.5"
             title={t('Tambah porsi')}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -88,14 +88,14 @@ export default function PortionScaler({
       </div>
 
       {/* RPG Party Size Presets */}
-      <div className="grid grid-cols-4 gap-1.5 pt-1 border-t border-[#5C3A21]/20 dark:border-[#8C6239]/30">
+      <div className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-1.5 pt-1 border-t border-[#5C3A21]/20 dark:border-[#8C6239]/30">
         {presets.map((p, idx) => {
           const isSelected = Math.abs(multiplier - p.mult) < 0.05;
           return (
             <button
               key={idx}
               onClick={() => handleSelectPreset(p.mult)}
-              className={`py-1.5 px-1 rounded-xl text-[10px] font-bold text-center border transition-all ${
+              className={`min-h-11 py-2 px-1 rounded-xl text-[11px] font-bold text-center border transition-all ${
                 isSelected
                   ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
                   : 'bg-[#FCF9F2] dark:bg-[#241912] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'

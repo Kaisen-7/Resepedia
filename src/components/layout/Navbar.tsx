@@ -123,14 +123,14 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-20">
+          <div className="flex items-center justify-between gap-2 min-h-16 sm:h-20 py-1.5 sm:py-0">
             {/* Brand Logo - Papan Nama Kedai */}
             <Link
               href="/"
               onClick={() => playClickSound()}
-              className="flex items-center gap-2 group shrink-0"
+              className="flex items-center gap-2 group shrink min-w-0 min-h-11"
             >
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform group-hover:scale-105 overflow-hidden">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform group-hover:scale-105 overflow-hidden">
                 <Image
                   src="/logo.png"
                   alt="Logo Resepedia"
@@ -140,7 +140,7 @@ export default function Navbar() {
                 />
               </div>
               <div>
-                <span className="font-display font-black text-base sm:text-2xl tracking-tight text-[#2C1E16] dark:text-[#F6EFE2]">
+                <span className="font-display font-black text-lg sm:text-2xl truncate tracking-tight text-[#2C1E16] dark:text-[#F6EFE2]">
                   Resepedia
                 </span>
                 <span className="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-[#C85A32] dark:text-[#E26E45] -mt-1">
@@ -158,7 +158,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => playClickSound()}
-                    className={`px-3.5 lg:px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`px-3.5 lg:px-4 min-h-11 inline-flex items-center rounded-xl text-xs font-bold transition-all ${
                       isActive
                         ? 'bg-[#C85A32] text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
                         : 'text-[#5C3A21] dark:text-[#D9C8AA] hover:text-[#2C1E16] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D]'
@@ -178,7 +178,7 @@ export default function Navbar() {
                   playClickSound();
                   setIsSearchOpen(true);
                 }}
-                className="w-8 h-8 sm:w-auto sm:h-auto p-1.5 sm:px-3 sm:py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] text-xs font-bold border-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 hover:border-[#5C3A21] transition-colors shrink-0 flex items-center justify-center"
+                className="min-w-11 min-h-11 sm:min-h-11 p-2 sm:px-3 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] text-xs font-bold border-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 hover:border-[#5C3A21] transition-colors shrink-0 flex items-center justify-center"
                 title={language === 'en' ? 'Search scrolls' : 'Cari Resep'}
                 aria-label="Cari Resep"
               >
@@ -197,7 +197,7 @@ export default function Navbar() {
                   playClickSound();
                   setIsAlmanacOpen(true);
                 }}
-                className="w-8 h-8 sm:w-auto sm:h-auto flex items-center justify-center gap-1.5 p-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#4A7C59] text-white hover:bg-[#365C41] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
+                className="hidden sm:flex min-w-11 min-h-11 items-center justify-center gap-1.5 p-2 sm:px-3.5 rounded-xl bg-[#4A7C59] text-white hover:bg-[#365C41] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
                 title={language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah & Substitusi'}
                 aria-label="Kitab Rempah"
               >
@@ -211,7 +211,7 @@ export default function Navbar() {
               <Link
                 href="/resep/tambah"
                 onClick={() => playClickSound()}
-                className="w-8 h-8 sm:w-auto sm:h-auto flex items-center justify-center gap-1 p-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#C85A32] text-white hover:bg-[#A64422] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
+                className="hidden min-[420px]:flex min-w-11 min-h-11 items-center justify-center gap-1 p-2 sm:px-3.5 rounded-xl bg-[#C85A32] text-white hover:bg-[#A64422] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
                 title={t('Tulis Resep')}
                 aria-label={t('Tulis Resep')}
               >
@@ -222,7 +222,7 @@ export default function Navbar() {
               {/* Sound Effects Toggle (Hidden on mobile to save space, visible from sm up) */}
               <button
                 onClick={toggleSound}
-                className="hidden sm:flex p-2 sm:p-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
+                className="hidden sm:flex min-w-11 min-h-11 items-center justify-center p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
                 title={soundActive ? 'Matikan Suara SFX' : 'Nyalakan Suara SFX'}
                 aria-label="Toggle Sound Effects"
               >
@@ -236,7 +236,7 @@ export default function Navbar() {
               {/* Dark Mode Toggle */}
               <button
                 onClick={toggleDarkMode}
-                className="w-8 h-8 sm:w-auto sm:h-auto flex items-center justify-center p-1.5 sm:p-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
+                className="min-w-11 min-h-11 flex items-center justify-center p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
                 title="Ganti Suasana (Siang / Malam)"
                 aria-label="Toggle Dark Mode"
               >
@@ -251,7 +251,7 @@ export default function Navbar() {
               <Link
                 href="/profil"
                 onClick={() => playClickSound()}
-                className="flex items-center gap-1.5 p-1 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] transition-colors shrink-0"
+                className="flex items-center gap-1.5 min-w-11 min-h-11 justify-center p-1.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] transition-colors shrink-0"
                 title={mastery ? `${mastery.title} (Level ${mastery.level})` : 'Profil Pengguna'}
                 aria-label="Profil Pengguna"
               >
@@ -259,10 +259,10 @@ export default function Navbar() {
                   <img
                     src={user.photoURL}
                     alt={user.displayName || 'Profile'}
-                    className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-cover border border-[#2C1E16]"
+                    className="w-8 h-8 rounded-lg object-cover border border-[#2C1E16]"
                   />
                 ) : (
-                  <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-[#E2D1B0] dark:bg-[#422B1D] flex items-center justify-center text-[#5C3A21] dark:text-[#E2D1B0]">
+                  <div className="w-8 h-8 rounded-lg bg-[#E2D1B0] dark:bg-[#422B1D] flex items-center justify-center text-[#5C3A21] dark:text-[#E2D1B0]">
                     <User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>
                 )}
@@ -283,8 +283,8 @@ export default function Navbar() {
 
         {/* Global Command / Search Modal */}
         {isSearchOpen && (
-          <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-sm">
-            <div className="w-full max-w-xl bg-[#FCF9F2] dark:bg-[#1C1410] rounded-2xl p-4 shadow-[6px_6px_0px_#2C1E16] border-[3px] border-[#5C3A21] dark:border-[#8C6239]">
+          <div className="fixed inset-0 z-50 flex items-start justify-center pt-[max(1rem,env(safe-area-inset-top))] sm:pt-20 px-3 sm:px-4 pb-4 overflow-y-auto bg-black/60 backdrop-blur-sm">
+            <div className="w-full max-w-[min(36rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-[#FCF9F2] dark:bg-[#1C1410] rounded-2xl p-4 shadow-[6px_6px_0px_#2C1E16] border-[3px] border-[#5C3A21] dark:border-[#8C6239]">
               <form
                 onSubmit={handleSearchSubmit}
                 className="flex items-center gap-3 border-b-2 border-[#5C3A21]/20 dark:border-[#8C6239]/40 pb-3"
@@ -300,12 +300,12 @@ export default function Navbar() {
                       : 'Cari masakan, bahan (ayam, santan, tahu), atau daerah...'
                   }
                   autoFocus
-                  className="flex-1 bg-transparent text-sm sm:text-base text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none"
+                  className="flex-1 min-w-0 min-h-11 bg-transparent text-base text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setIsSearchOpen(false)}
-                  className="p-1 text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-white rounded-lg"
+                  className="min-w-11 min-h-11 grid place-items-center text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-white rounded-lg shrink-0" aria-label="Tutup pencarian"
                 >
                   <X className="w-5 h-5" />
                 </button>

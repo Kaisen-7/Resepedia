@@ -127,7 +127,7 @@ export default function EksplorasiClient({
                 ? 'Search by recipe scroll name, spices, or regional keywords...'
                 : 'Cari berdasarkan nama gulungan resep, bumbu, atau bahan...'
             }
-            className="w-full pl-10 sm:pl-12 pr-4 py-2.5 sm:py-3 rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/50 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
+            className="w-full min-h-12 pl-10 sm:pl-12 pr-4 py-3 rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/50 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function EksplorasiClient({
                   playClickSound();
                   setSelectedRegion(reg);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border-2 active:translate-y-0.5 ${
+                className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 border-2 active:translate-y-0.5 ${
                   selectedRegion === reg
                     ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
                     : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
@@ -163,7 +163,7 @@ export default function EksplorasiClient({
                 playClickSound();
                 setSpicyOnly(!spicyOnly);
               }}
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border-2 transition-all active:translate-y-0.5 ${
+              className={`min-h-11 flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition-all active:translate-y-0.5 ${
                 spicyOnly
                   ? 'bg-[#B83B2B] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
                   : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#B83B2B]'
@@ -174,7 +174,7 @@ export default function EksplorasiClient({
 
             <button
               onClick={handleResetFilters}
-              className="p-1.5 text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-[#F6EFE2] rounded-lg"
+              className="min-w-11 min-h-11 grid place-items-center text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-[#F6EFE2] rounded-lg shrink-0"
               title={language === 'en' ? 'Reset Filters' : 'Reset Filter'}
             >
               <FilterX className="w-4 h-4" />
@@ -184,17 +184,17 @@ export default function EksplorasiClient({
 
         {/* Second row: Categories & Difficulties & Sort */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t-2 border-[#5C3A21]/20 text-xs">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
             {/* Category dropdown */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-[#8C6239] font-bold">{t('Kategori')}:</span>
+            <div className="flex flex-1 min-w-[150px] items-center gap-1.5">
+              <span className="text-[#8C6239] font-bold shrink-0">{t('Kategori')}:</span>
               <select
                 value={selectedCategory}
                 onChange={(e) => {
                   playClickSound();
                   setSelectedCategory(e.target.value);
                 }}
-                className="bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-2.5 py-1.5 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -205,15 +205,15 @@ export default function EksplorasiClient({
             </div>
 
             {/* Difficulty dropdown */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-[#8C6239] font-bold">{t('Tingkat Kesulitan')}:</span>
+            <div className="flex flex-1 min-w-[150px] items-center gap-1.5">
+              <span className="text-[#8C6239] font-bold shrink-0">{t('Tingkat Kesulitan')}:</span>
               <select
                 value={selectedDifficulty}
                 onChange={(e) => {
                   playClickSound();
                   setSelectedDifficulty(e.target.value);
                 }}
-                className="bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-2.5 py-1.5 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
               >
                 {difficulties.map((d) => (
                   <option key={d} value={d}>
@@ -225,15 +225,15 @@ export default function EksplorasiClient({
           </div>
 
           {/* Sort By */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-[#8C6239] font-bold">{t('Urutkan:')}</span>
+          <div className="flex flex-1 sm:flex-initial min-w-[150px] items-center gap-1.5">
+            <span className="text-[#8C6239] font-bold shrink-0">{t('Urutkan:')}</span>
             <select
               value={sortBy}
               onChange={(e) => {
                 playClickSound();
                 setSortBy(e.target.value as any);
               }}
-              className="bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-2.5 py-1.5 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+              className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
             >
               <option value="newest">{t('Terbaru')}</option>
               <option value="rating">{t('Rating Tertinggi')}</option>
@@ -257,7 +257,7 @@ export default function EksplorasiClient({
         </p>
 
         {filteredRecipes.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {filteredRecipes.map((recipe) => (
               <RecipeCard
                 key={recipe.id}

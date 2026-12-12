@@ -164,7 +164,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
             </div>
 
             {/* Headline */}
-            <h1 className="font-display font-black text-2xl sm:text-5xl lg:text-6xl text-[#2C1E16] dark:text-[#F6EFE2] tracking-tight leading-[1.18] sm:leading-[1.15]">
+            <h1 className="font-display font-black text-[1.7rem] min-[420px]:text-4xl sm:text-5xl lg:text-6xl break-words text-[#2C1E16] dark:text-[#F6EFE2] tracking-tight leading-[1.18] sm:leading-[1.15]">
               {greeting.title}
             </h1>
 
@@ -187,19 +187,19 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                       ? 'Search recipes, spices, or regions...'
                       : 'Cari masakan atau bahan (Ayam, Rendang, Santan)...'
                   }
-                  className="w-full bg-transparent px-2.5 sm:px-3 py-2 text-xs sm:text-base text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none"
+                  className="w-full min-w-0 min-h-11 bg-transparent px-2.5 sm:px-3 py-2 text-base text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="text-xs text-[#8C6239] hover:text-[#2C1E16] px-2 font-bold shrink-0"
+                    className="min-h-11 px-2 text-xs text-[#8C6239] hover:text-[#2C1E16] font-bold shrink-0"
                   >
                     {language === 'en' ? 'Clear' : 'Hapus'}
                   </button>
                 )}
                 <button
                   onClick={() => openAlmanac(searchQuery)}
-                  className="hidden sm:flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#4A7C59] text-white hover:bg-[#365C41] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 shrink-0"
+                  className="hidden sm:flex min-h-11 items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#4A7C59] text-white hover:bg-[#365C41] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 shrink-0"
                   title={language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah Nusantara'}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
               <div className="flex sm:hidden items-center justify-center gap-2">
                 <button
                   onClick={() => openAlmanac(searchQuery)}
-                  className="w-full py-2 px-3 rounded-xl bg-[#4A7C59] text-white text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+                  className="w-full min-h-11 py-2 px-3 rounded-xl bg-[#4A7C59] text-white text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>{language === 'en' ? 'Open Spice Almanac & Substitutes' : 'Buka Kitab Rempah & Substitusi'}</span>
@@ -272,7 +272,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                 <button
                   key={ing}
                   onClick={() => toggleIngredient(ing)}
-                  className={`px-3 py-2 rounded-xl text-xs font-bold transition-all border-2 flex items-center gap-1.5 active:translate-y-0.5 ${
+                  className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold transition-all border-2 flex items-center gap-1.5 active:translate-y-0.5 ${
                     isSelected
                       ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
                       : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
@@ -311,7 +311,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <div className="grid grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
             {regions.map((reg) => {
               const isSelected = selectedRegion === reg.name;
               return (
@@ -356,7 +356,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                       playClickSound();
                       setSelectedCategory(cat.id);
                     }}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border-2 active:translate-y-0.5 shrink-0 ${
+                    className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border-2 active:translate-y-0.5 shrink-0 ${
                       isSelected
                         ? 'bg-[#4A7C59] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
                         : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
@@ -374,7 +374,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
           </div>
 
           {filteredRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
               {filteredRecipes.map((recipe) => (
                 <RecipeCard
                   key={recipe.id}

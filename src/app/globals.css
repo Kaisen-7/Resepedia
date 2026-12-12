@@ -171,3 +171,18 @@
     border-radius: 0.5rem;
   }
 }
+
+
+/* Responsive hardening: prevent root overflow, keep media fluid, comfortable touch */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; }
+  img, video, iframe, canvas, svg { max-width: 100%; }
+  video, iframe { height: auto; }
+  :where(p, li, td, th, h1, h2, h3, h4, a, span) { overflow-wrap: break-word; }
+  :where(button, a, input, select, textarea, label) { touch-action: manipulation; }
+  @media (max-width: 767px) {
+    /* 16px form text prevents iOS focus zoom */
+    input, select, textarea { font-size: 1rem !important; }
+  }
+}

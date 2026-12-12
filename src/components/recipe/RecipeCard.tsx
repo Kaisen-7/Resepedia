@@ -107,7 +107,7 @@ export default function RecipeCard({
         </Link>
 
         {/* Region & Mastered Badges */}
-        <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 z-10 pointer-events-none">
+        <div className="absolute top-2.5 left-2.5 right-16 flex flex-wrap gap-1.5 z-10 pointer-events-none">
           <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-md bg-[#EFE4CE] text-[#2C1E16] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]">
             {language === 'en' ? `Seal of ${recipe.region || 'Nusantara'}` : `Segel ${recipe.region || 'Nusantara'}`}
           </span>
@@ -128,7 +128,7 @@ export default function RecipeCard({
                 e.stopPropagation();
                 playClickSound();
               }}
-              className="p-2 rounded-xl bg-[#FCF9F2] text-[#2C1E16] hover:bg-[#EFE4CE] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5"
+              className="w-11 h-11 grid place-items-center rounded-xl bg-[#FCF9F2] text-[#2C1E16] hover:bg-[#EFE4CE] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5"
               title={t('Edit Resep Ini')}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export default function RecipeCard({
           <button
             onClick={handleBookmark}
             disabled={isSaving}
-            className={`p-2 rounded-xl transition-all border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 ${
+            className={`w-11 h-11 grid place-items-center rounded-xl transition-all border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 ${
               localSaved
                 ? 'bg-[#C85A32] text-white'
                 : 'bg-[#FCF9F2] text-[#2C1E16] hover:bg-[#EFE4CE]'
@@ -175,7 +175,7 @@ export default function RecipeCard({
             onClick={() => playClickSound()}
             className="block group-hover:text-[#C85A32] transition-colors"
           >
-            <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] line-clamp-1 leading-snug">
+            <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] line-clamp-2 min-[520px]:line-clamp-1 leading-snug break-words">
               {recipe.title}
             </h3>
           </Link>

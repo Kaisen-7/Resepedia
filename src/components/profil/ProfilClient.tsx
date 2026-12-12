@@ -202,7 +202,7 @@ export default function ProfilClient({
   const displayedSavedCount = savedRecipeIds ? savedRecipeIds.length : savedCount;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+    <div className="max-w-4xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
       {/* Profile Header & Guild License Card */}
       <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-5 sm:p-8 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5 sm:gap-6 text-center sm:text-left">
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
@@ -229,7 +229,7 @@ export default function ProfilClient({
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA]">
+            <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] break-all">
               {user?.email || (language === 'en' ? 'Guest Adventurer Account' : 'Akun Tamu Petualang')}
             </p>
 
@@ -252,7 +252,7 @@ export default function ProfilClient({
                 playClickSound();
                 logout();
               }}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#B83B2B] hover:text-white text-xs font-black text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-11 px-5 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#B83B2B] hover:text-white text-xs font-black text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
             >
               <LogOut className="w-4 h-4" /> {t('Keluar')}
             </button>
@@ -262,7 +262,7 @@ export default function ProfilClient({
                 playClickSound();
                 signInWithGoogle();
               }}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+              className="w-full sm:w-auto min-h-12 px-6 py-3 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
             >
               {t('Masuk dengan Google')}
             </button>
@@ -390,14 +390,14 @@ export default function ProfilClient({
             <Link
               href="/resep/tambah"
               onClick={() => playClickSound()}
-              className="px-4 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+              className="min-h-11 px-4 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
             >
               <Plus className="w-4 h-4" /> {t('Tulis Resep')}
             </Link>
             <Link
               href="/koleksi"
               onClick={() => playClickSound()}
-              className="px-4 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#2C1E16] dark:text-[#F6EFE2] font-black text-xs hover:bg-[#E2D1B0] border-2 border-[#5C3A21] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+              className="min-h-11 px-4 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#2C1E16] dark:text-[#F6EFE2] font-black text-xs hover:bg-[#E2D1B0] border-2 border-[#5C3A21] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
             >
               <Edit3 className="w-4 h-4" /> {t('Buka Koleksi Saya')}
             </Link>
@@ -423,14 +423,14 @@ export default function ProfilClient({
           </div>
           <button
             onClick={handleToggleDark}
-            className={`w-14 h-8 rounded-full p-1 transition-colors shrink-0 border-2 border-[#2C1E16] ${
+            className={`w-16 h-11 rounded-full p-1.5 flex items-center transition-colors shrink-0 border-2 border-[#2C1E16] ${
               darkMode ? 'bg-[#C85A32]' : 'bg-[#EFE4CE] dark:bg-[#2C1E16]'
             }`}
             aria-label="Toggle Dark Mode"
           >
             <div
               className={`w-6 h-6 rounded-full bg-white shadow-md transform transition-transform ${
-                darkMode ? 'translate-x-6' : 'translate-x-0'
+                darkMode ? 'translate-x-7' : 'translate-x-0'
               } flex items-center justify-center`}
             >
               {darkMode ? (
@@ -456,14 +456,14 @@ export default function ProfilClient({
           </div>
           <button
             onClick={handleToggleSound}
-            className={`w-14 h-8 rounded-full p-1 transition-colors shrink-0 border-2 border-[#2C1E16] ${
+            className={`w-16 h-11 rounded-full p-1.5 flex items-center transition-colors shrink-0 border-2 border-[#2C1E16] ${
               soundActive ? 'bg-[#4A7C59]' : 'bg-[#EFE4CE] dark:bg-[#2C1E16]'
             }`}
             aria-label="Toggle Sound Effects"
           >
             <div
               className={`w-6 h-6 rounded-full bg-white shadow-md transform transition-transform ${
-                soundActive ? 'translate-x-6' : 'translate-x-0'
+                soundActive ? 'translate-x-7' : 'translate-x-0'
               } flex items-center justify-center`}
             >
               {soundActive ? (
@@ -488,7 +488,7 @@ export default function ProfilClient({
           <div className="flex items-center justify-center gap-1.5 bg-[#EFE4CE] dark:bg-[#1C1410] p-1.5 rounded-xl border border-[#5C3A21]/40 w-full sm:w-auto">
             <button
               onClick={() => handleLanguageChange('id')}
-              className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-center ${
+              className={`flex-1 min-h-11 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-center ${
                 language === 'id'
                   ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
                   : 'text-[#5C3A21] dark:text-[#D9C8AA] hover:text-[#2C1E16]'
@@ -498,7 +498,7 @@ export default function ProfilClient({
             </button>
             <button
               onClick={() => handleLanguageChange('en')}
-              className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-center ${
+              className={`flex-1 min-h-11 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-center ${
                 language === 'en'
                   ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
                   : 'text-[#5C3A21] dark:text-[#D9C8AA] hover:text-[#2C1E16]'
@@ -524,7 +524,7 @@ export default function ProfilClient({
               <button
                 key={opt}
                 onClick={() => handleDietChange(opt)}
-                className={`px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold transition-all border active:translate-y-0.5 ${
+                className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border active:translate-y-0.5 ${
                   selectedDiet === opt
                     ? 'bg-[#4A7C59] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
                     : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'

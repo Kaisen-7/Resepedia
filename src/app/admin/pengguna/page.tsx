@@ -46,7 +46,7 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display font-black text-3xl sm:text-4xl">Kelola Pengguna</h1>
+        <h1 className="font-display font-black text-3xl sm:text-4xl break-words">Kelola Pengguna</h1>
         <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
           Daftar akun yang pernah login ke Resepedia. v1 ini hanya untuk melihat — tidak ada hapus pengguna.
         </p>
@@ -62,11 +62,11 @@ export default function AdminUsersPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari nama atau email pengguna…"
-          className="w-full py-3 text-sm font-bold bg-transparent outline-none placeholder:text-[#8C6239]/70"
+          className="w-full min-w-0 min-h-12 py-3 text-base font-bold bg-transparent outline-none placeholder:text-[#8C6239]/70"
         />
         <button
           type="submit"
-          className="shrink-0 px-3 py-1.5 rounded-lg bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16]"
+          className="shrink-0 min-h-11 px-4 py-2 rounded-lg bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16]"
         >
           Cari
         </button>
@@ -88,7 +88,26 @@ export default function AdminUsersPage() {
           <p className="text-sm font-bold text-[#8C6239] mt-1">Coba kata kunci lain.</p>
         </div>
       ) : (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
+        <>
+        <div className="md:hidden space-y-3">
+          {users.map((u) => (
+            <article key={u.id} className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[4px_4px_0px_#2C1E16] space-y-3">
+              <div className="min-w-0">
+                <h2 className="font-bold break-words">{u.displayName}</h2>
+                {u.role === 'admin' && <span className="inline-block mt-1 text-[10px] font-black uppercase tracking-wider bg-[#C85A32]/15 text-[#C85A32] border border-[#C85A32]/50 rounded px-1.5 py-0.5">Admin</span>}
+                <p className="text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] break-all mt-1">{u.email}</p>
+                <p className="text-xs font-bold text-[#8C6239] mt-1">Bergabung {formatAdminDate(u.createdAt)}</p>
+              </div>
+              <dl className="grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-xl bg-[#EFE4CE] dark:bg-[#422B1D] border border-[#5C3A21]/30 p-2.5"><dt className="text-[10px] font-black uppercase tracking-wide text-[#8C6239]">Tersimpan</dt><dd className="font-black mt-0.5">{u.savedCount}</dd></div>
+                <div className="rounded-xl bg-[#EFE4CE] dark:bg-[#422B1D] border border-[#5C3A21]/30 p-2.5"><dt className="text-[10px] font-black uppercase tracking-wide text-[#8C6239]">Selesai</dt><dd className="font-black mt-0.5">{u.cookedCount}</dd></div>
+                <div className="rounded-xl bg-[#EFE4CE] dark:bg-[#422B1D] border border-[#5C3A21]/30 p-2.5"><dt className="text-[10px] font-black uppercase tracking-wide text-[#8C6239]">XP</dt><dd className="font-black mt-0.5">{u.xp}</dd></div>
+              </dl>
+            </article>
+          ))}
+          <p className="text-xs font-bold text-[#8C6239]">Menampilkan {users.length} pengguna (maksimal 100 terbaru).</p>
+        </div>
+        <div className="hidden md:block rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm min-w-[720px]">
               <thead>
@@ -126,6 +145,7 @@ export default function AdminUsersPage() {
             Menampilkan {users.length} pengguna (maksimal 100 terbaru).
           </p>
         </div>
+        </>
       )}
     </div>
   );

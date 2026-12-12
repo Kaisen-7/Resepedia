@@ -50,7 +50,7 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={load}
-          className="mt-4 px-4 py-2 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]"
+          className="mt-4 min-h-11 px-4 py-2 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]"
         >
           Coba Lagi
         </button>
@@ -74,30 +74,30 @@ export default function AdminDashboardPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {cards.map((card) => {
           const Icon = card.icon;
           return (
             <Link
               key={card.label}
               href={card.href}
-              className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] hover:-translate-y-0.5 transition-transform"
+              className="min-w-0 rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-3 min-[420px]:p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] hover:-translate-y-0.5 transition-transform"
             >
               <div className="w-10 h-10 rounded-xl bg-[#C85A32] text-white border-2 border-[#2C1E16] flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
               <p className="font-display font-black text-2xl sm:text-3xl mt-3">{card.value}</p>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#8C6239] mt-1">{card.label}</p>
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider text-[#8C6239] mt-1 break-words">{card.label}</p>
             </Link>
           );
         })}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
-        <section className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-5 shadow-[4px_4px_0px_#2C1E16]">
-          <div className="flex items-center justify-between">
+      <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+        <section className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display font-black text-xl">Resep Terbaru</h2>
-            <Link href="/admin/resep" className="text-sm font-bold text-[#C85A32] hover:underline inline-flex items-center gap-1">
+            <Link href="/admin/resep" className="min-h-11 px-2 -mr-2 text-sm font-bold text-[#C85A32] hover:underline inline-flex items-center gap-1 shrink-0">
               Semua resep <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -124,10 +124,10 @@ export default function AdminDashboardPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-5 shadow-[4px_4px_0px_#2C1E16]">
-          <div className="flex items-center justify-between">
+        <section className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display font-black text-xl">Komentar Terbaru</h2>
-            <Link href="/admin/komentar" className="text-sm font-bold text-[#C85A32] hover:underline inline-flex items-center gap-1">
+            <Link href="/admin/komentar" className="min-h-11 px-2 -mr-2 text-sm font-bold text-[#C85A32] hover:underline inline-flex items-center gap-1 shrink-0">
               Semua komentar <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

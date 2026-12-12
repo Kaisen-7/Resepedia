@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6EFE2] dark:bg-[#1C1410] flex items-center justify-center px-4 py-10">
+    <div className="min-h-dvh bg-[#F6EFE2] dark:bg-[#1C1410] flex items-center justify-center px-3 min-[420px]:px-4 py-8 sm:py-10">
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] overflow-hidden">
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
               className="w-full h-full object-cover"
             />
           </div>
-          <h1 className="font-display font-black text-3xl text-[#2C1E16] dark:text-[#F6EFE2] mt-4">
+          <h1 className="font-display font-black text-3xl break-words text-[#2C1E16] dark:text-[#F6EFE2] mt-4">
             Admin Resepedia
           </h1>
           <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-2 border-[#5C3A21]/50 p-6 shadow-[4px_4px_0px_#2C1E16] space-y-4"
+          className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-2 border-[#5C3A21]/50 p-4 min-[420px]:p-6 shadow-[4px_4px_0px_#2C1E16] space-y-4"
         >
           {error && (
             <div className="rounded-xl border-2 border-[#B83B2B] bg-[#feece8] dark:bg-[#3d1409] px-4 py-3 text-sm font-bold text-[#B83B2B] dark:text-[#ffd3c7]">
@@ -104,7 +104,7 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@contoh.id"
-                className="w-full py-2.5 text-sm font-bold text-[#2C1E16] dark:text-[#F6EFE2] bg-transparent outline-none placeholder:text-[#8C6239]/70"
+                className="w-full min-w-0 min-h-12 py-3 text-base font-bold text-[#2C1E16] dark:text-[#F6EFE2] bg-transparent outline-none placeholder:text-[#8C6239]/70"
               />
             </div>
           </div>
@@ -123,13 +123,13 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full py-2.5 text-sm font-bold text-[#2C1E16] dark:text-[#F6EFE2] bg-transparent outline-none placeholder:text-[#8C6239]/70"
+                className="w-full min-w-0 min-h-12 py-3 text-base font-bold text-[#2C1E16] dark:text-[#F6EFE2] bg-transparent outline-none placeholder:text-[#8C6239]/70"
               />
               <button
                 type="button"
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                 onClick={() => setShowPassword((v) => !v)}
-                className="text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-[#F6EFE2]"
+                className="min-w-11 min-h-11 -mr-2 grid place-items-center shrink-0 text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-[#F6EFE2]"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -139,7 +139,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] hover:bg-[#A64422] active:shadow-[1px_1px_0px_#2C1E16] active:translate-x-0.5 active:translate-y-0.5 transition-all disabled:opacity-60"
+            className="w-full min-h-12 py-3 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] hover:bg-[#A64422] active:shadow-[1px_1px_0px_#2C1E16] active:translate-x-0.5 active:translate-y-0.5 transition-all disabled:opacity-60"
           >
             {loading ? 'Memeriksa…' : 'Masuk ke Admin'}
           </button>
@@ -150,7 +150,7 @@ export default function AdminLoginPage() {
         </form>
 
         <p className="text-center mt-4">
-          <Link href="/" className="text-sm font-bold text-[#C85A32] hover:underline">
+          <Link href="/" className="inline-flex min-h-11 items-center px-3 text-sm font-bold text-[#C85A32] hover:underline">
             ← Kembali ke situs Resepedia
           </Link>
         </p>

@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 
 export default function TentangPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 pb-28 md:pb-16 space-y-10 sm:space-y-12">
+    <div className="max-w-4xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 py-8 sm:py-16 pb-28 md:pb-16 space-y-10 sm:space-y-12">
       {/* Hero Mission */}
       <div className="text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE4CE] dark:bg-[#3D291D] text-[#8C2D19] dark:text-[#E26E45] border-2 border-[#5C3A21] shadow-[2px_2px_0px_#2C1E16] text-xs font-bold uppercase tracking-wider">
           <Heart className="w-3.5 h-3.5 fill-current" />
           <span>Warisan Rasa Nusantara</span>
         </div>
-        <h1 className="font-display font-black text-3xl sm:text-5xl text-[#2C1E16] dark:text-[#F6EFE2] tracking-tight leading-tight">
+        <h1 className="font-display font-black text-[1.7rem] min-[420px]:text-3xl sm:text-5xl break-words text-[#2C1E16] dark:text-[#F6EFE2] tracking-tight leading-tight">
           Menjaga Autentisitas Kuliner Nusantara Tetap Hidup
         </h1>
         <p className="text-sm sm:text-base text-[#5C3A21] dark:text-[#D9C8AA] max-w-2xl mx-auto leading-relaxed">
@@ -28,7 +28,7 @@ export default function TentangPage() {
 
       {/* Pillars */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-        <div className="p-6 sm:p-8 bg-[#FCF9F2] dark:bg-[#342419] rounded-3xl border-[3px] border-[#5C3A21] shadow-[5px_5px_0px_#2C1E16] space-y-3.5">
+        <div className="p-5 sm:p-8 bg-[#FCF9F2] dark:bg-[#342419] rounded-3xl border-[3px] border-[#5C3A21] shadow-[5px_5px_0px_#2C1E16] space-y-3.5">
           <div className="w-12 h-12 rounded-2xl bg-[#C85A32] text-white flex items-center justify-center border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]">
             <Globe className="w-6 h-6" />
           </div>
@@ -40,7 +40,7 @@ export default function TentangPage() {
           </p>
         </div>
 
-        <div className="p-6 sm:p-8 bg-[#FCF9F2] dark:bg-[#342419] rounded-3xl border-[3px] border-[#5C3A21] shadow-[5px_5px_0px_#2C1E16] space-y-3.5">
+        <div className="p-5 sm:p-8 bg-[#FCF9F2] dark:bg-[#342419] rounded-3xl border-[3px] border-[#5C3A21] shadow-[5px_5px_0px_#2C1E16] space-y-3.5">
           <div className="w-12 h-12 rounded-2xl bg-[#4A7C59] text-white flex items-center justify-center border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]">
             <Flame className="w-6 h-6" />
           </div>
@@ -70,7 +70,7 @@ export default function TentangPage() {
 
         <Link
           href="/resep/tambah"
-          className="w-full sm:w-auto text-center px-6 py-3 rounded-2xl bg-[#C85A32] text-white font-bold text-xs uppercase tracking-wider border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] hover:bg-[#A34321] transition-transform active:scale-95 shrink-0"
+          className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center text-center px-6 py-3 rounded-2xl bg-[#C85A32] text-white font-bold text-xs uppercase tracking-wider border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] hover:bg-[#A34321] transition-transform active:scale-95 shrink-0"
         >
           Tulis Resep Sekarang
         </Link>

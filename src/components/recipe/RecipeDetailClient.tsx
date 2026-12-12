@@ -294,24 +294,24 @@ export default function RecipeDetailClient({
       : 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+    <div className="max-w-7xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-28 md:pb-16 space-y-6 sm:space-y-8">
       {/* Back button & Action Bar */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <Link
           href="/eksplorasi"
           onClick={() => playClickSound()}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] transition-colors"
+          className="inline-flex min-h-11 items-center gap-1.5 px-2 -ml-2 text-xs font-bold text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] transition-colors"
         >
           <ChevronLeft className="w-4 h-4" /> {t('Kembali ke Katalog')}
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Edit Recipe Button for Author */}
           {isOwner && (
             <Link
               href={editUrl}
               onClick={() => playClickSound()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#C85A32] font-bold text-xs border-2 border-[#5C3A21] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#C85A32] font-bold text-xs border-2 border-[#5C3A21] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
               title={t('Edit Resep Ini')}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -321,14 +321,14 @@ export default function RecipeDetailClient({
 
           <button
             onClick={handleShare}
-            className="p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] border-2 border-[#5C3A21]/40 shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            className="w-11 h-11 grid place-items-center rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] border-2 border-[#5C3A21]/40 shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
             title={t('Bagikan Resep')}
           >
             <Share2 className="w-4 h-4" />
           </button>
           <button
             onClick={() => window.print()}
-            className="p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] border-2 border-[#5C3A21]/40 shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 hidden sm:block"
+            className="w-11 h-11 place-items-center rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] border-2 border-[#5C3A21]/40 shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 hidden sm:grid"
             title={t('Cetak Resep')}
           >
             <Printer className="w-4 h-4" />
@@ -336,7 +336,7 @@ export default function RecipeDetailClient({
           <button
             onClick={handleToggleSave}
             disabled={isSaving}
-            className={`p-2 rounded-xl transition-all border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 ${
+            className={`w-11 h-11 grid place-items-center rounded-xl transition-all border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 ${
               isSaved
                 ? 'bg-[#C85A32] text-white'
                 : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-outline-variant'
@@ -371,7 +371,7 @@ export default function RecipeDetailClient({
           )}
         </div>
 
-        <h1 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-[#2C1E16] dark:text-[#F6EFE2] tracking-tight leading-tight">
+        <h1 className="font-display font-black text-[1.7rem] min-[420px]:text-3xl sm:text-4xl lg:text-5xl break-words text-[#2C1E16] dark:text-[#F6EFE2] tracking-tight leading-tight">
           {recipe.title}
         </h1>
 
@@ -455,7 +455,7 @@ export default function RecipeDetailClient({
                 playClickSound();
                 setIsZenModeOpen(true);
               }}
-              className="flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#A64422] text-white font-bold text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] flex items-center gap-2 transition-transform active:translate-y-0.5 shrink-0"
+              className="flex-1 min-w-0 min-h-12 sm:flex-initial justify-center px-3 sm:px-4 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#A64422] text-white font-bold text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] flex items-center gap-2 transition-transform active:translate-y-0.5 shrink-0"
             >
               <Volume2 className="w-4 h-4 text-amber-300" />
               <span>{language === 'en' ? 'Enter Hearth Mode' : 'Mode Perapian Dapur'}</span>
@@ -467,7 +467,7 @@ export default function RecipeDetailClient({
                 setAlmanacInitialQuery('');
                 setIsAlmanacOpen(true);
               }}
-              className="px-3.5 py-2.5 rounded-xl bg-[#4A7C59] hover:bg-secondary-container text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] flex items-center gap-1.5 transition-transform active:translate-y-0.5 shrink-0"
+              className="min-w-11 min-h-12 px-3.5 py-2.5 rounded-xl bg-[#4A7C59] hover:bg-secondary-container text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] flex items-center gap-1.5 transition-transform active:translate-y-0.5 shrink-0"
               title={language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah Nusantara'}
             >
               <BookOpen className="w-4 h-4" />
@@ -552,7 +552,7 @@ export default function RecipeDetailClient({
                               e.stopPropagation();
                               handleOpenAlmanacForIngredient(ing.name, matchedSpice.id);
                             }}
-                            className="px-2 py-0.5 rounded-md text-[10px] font-black bg-[#D99B26]/20 hover:bg-[#D99B26] text-[#9E6E12] hover:text-white dark:text-[#E9B858] border border-[#D99B26]/40 transition-colors flex items-center gap-1"
+                            className="min-h-11 px-2.5 py-1 rounded-md text-[11px] font-black bg-[#D99B26]/20 hover:bg-[#D99B26] text-[#9E6E12] hover:text-white dark:text-[#E9B858] border border-[#D99B26]/40 transition-colors flex items-center gap-1"
                             title={language === 'en' ? 'Inspect Spice Substitute' : 'Cek Pengganti Rempah'}
                           >
                             <Search className="w-2.5 h-2.5" />
@@ -593,7 +593,7 @@ export default function RecipeDetailClient({
           {/* Add All to Shopping Basket Button */}
           <button
             onClick={handleAddAllIngredientsToShopping}
-            className="w-full py-3 px-4 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#E2D1B0] text-[#2C1E16] dark:text-[#F6EFE2] font-black text-xs border-2 border-[#5C3A21] shadow-[3px_3px_0px_#2C1E16] flex items-center justify-center gap-2 transition-transform active:translate-y-0.5"
+            className="w-full min-h-12 py-3 px-4 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#E2D1B0] text-[#2C1E16] dark:text-[#F6EFE2] font-black text-xs border-2 border-[#5C3A21] shadow-[3px_3px_0px_#2C1E16] flex items-center justify-center gap-2 transition-transform active:translate-y-0.5"
           >
             <ShoppingBag className="w-4 h-4 text-[#C85A32]" /> {t('Masukkan Semua ke Daftar Belanja')}
           </button>
@@ -843,7 +843,7 @@ export default function RecipeDetailClient({
                       }}
                       onMouseEnter={() => setHoverRating(star)}
                       onMouseLeave={() => setHoverRating(0)}
-                      className="p-1 transition-transform hover:scale-125 focus:outline-none"
+                      className="w-11 h-11 grid place-items-center transition-transform hover:scale-110 focus:outline-none"
                       title={`${language === 'en' ? 'Rate' : 'Beri Bintang'} ${star}`}
                     >
                       <Star
@@ -877,7 +877,7 @@ export default function RecipeDetailClient({
                 <button
                   type="submit"
                   disabled={!commentText.trim() || isSubmittingComment}
-                  className="px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-bold text-xs hover:bg-[#A64422] disabled:opacity-40 flex items-center gap-2 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-bold text-xs hover:bg-[#A64422] disabled:opacity-40 flex items-center gap-2 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
                 >
                   <Send className="w-3.5 h-3.5" /> {t('Kirim Ulasan')}
                 </button>
@@ -923,7 +923,7 @@ export default function RecipeDetailClient({
 
                       <button
                         onClick={() => handleHelpful(comment.id, comment.helpfulCount)}
-                        className="flex items-center gap-1 text-xs text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] transition-colors px-2 py-1 rounded-lg hover:bg-[#EFE4CE]"
+                        className="inline-flex min-h-11 items-center gap-1 text-xs text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] transition-colors px-2.5 py-1 rounded-lg hover:bg-[#EFE4CE]"
                         title={language === 'en' ? 'Helpful' : 'Bermanfaat'}
                       >
                         <Heart className="w-3.5 h-3.5 text-[#C85A32]" />

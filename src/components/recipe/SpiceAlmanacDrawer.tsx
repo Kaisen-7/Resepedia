@@ -64,19 +64,19 @@ export default function SpiceAlmanacDrawer({
   const filteredSpices = searchSpices(query, selectedCategory);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-[#FCF9F2] dark:bg-[#1C1410] border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] overflow-hidden"
+        className="w-full max-w-[calc(100vw)] sm:max-w-4xl h-dvh max-h-dvh sm:h-auto sm:max-h-[92dvh] flex flex-col rounded-none sm:rounded-2xl bg-[#FCF9F2] dark:bg-[#1C1410] border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header - Papan Kitab Rempah */}
-        <div className="p-4 sm:p-5 bg-[#EFE4CE] dark:bg-[#2C1E16] border-b-2 border-[#5C3A21] dark:border-[#8C6239] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="p-3 min-[420px]:p-4 sm:p-5 bg-[#EFE4CE] dark:bg-[#2C1E16] border-b-2 border-[#5C3A21] dark:border-[#8C6239] flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display font-black text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
+              <h2 className="font-display font-black text-base min-[420px]:text-lg sm:text-xl break-words text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
                 {language === 'en' ? 'Nusantara Spice Almanac' : 'Kitab Rempah & Substitusi Nusantara'}
               </h2>
               <p className="text-xs text-[#5C3A21] dark:text-[#E2D1B0]">
@@ -91,7 +91,7 @@ export default function SpiceAlmanacDrawer({
               playClickSound();
               onClose();
             }}
-            className="p-2 rounded-xl bg-[#F6EFE2] dark:bg-[#422B1D] text-[#2C1E16] dark:text-[#F6EFE2] hover:bg-[#E2D1B0] border-2 border-[#5C3A21] active:translate-y-0.5 transition-transform"
+            className="w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-[#F6EFE2] dark:bg-[#422B1D] text-[#2C1E16] dark:text-[#F6EFE2] hover:bg-[#E2D1B0] border-2 border-[#5C3A21] active:translate-y-0.5 transition-transform"
             aria-label="Tutup Kitab"
           >
             <X className="w-5 h-5" />
@@ -111,12 +111,12 @@ export default function SpiceAlmanacDrawer({
                   ? 'Search spice, substitute, or dialect (e.g. kemiri, kluwek, asam)...'
                   : 'Cari nama bumbu, pengganti, atau sebutan daerah (misal: kemiri, laja, kluwek)...'
               }
-              className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/60 dark:border-[#8C6239]/80 text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
+              className="w-full min-h-12 pl-10 pr-16 py-2.5 text-base sm:text-sm rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/60 dark:border-[#8C6239]/80 text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#8C6239] hover:text-[#2C1E16]"
+                className="absolute right-1 top-1/2 -translate-y-1/2 min-h-11 px-3 text-xs font-bold text-[#8C6239] hover:text-[#2C1E16]"
               >
                 Clear
               </button>
@@ -131,7 +131,7 @@ export default function SpiceAlmanacDrawer({
                   playClickSound();
                   setSelectedCategory(cat.id);
                 }}
-                className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all border ${
+                className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all border ${
                   selectedCategory === cat.id
                     ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
                     : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#E2D1B0] border-[#5C3A21]/40 hover:bg-[#E2D1B0]'
@@ -146,7 +146,7 @@ export default function SpiceAlmanacDrawer({
         {/* Main Body: Master-Detail Layout */}
         <div className="flex-1 grid grid-cols-1 md:grid-cols-12 overflow-hidden min-h-0">
           {/* Left Column: List of Spices */}
-          <div className="md:col-span-5 p-3 overflow-y-auto border-b md:border-b-0 md:border-r border-[#5C3A21]/30 dark:border-[#8C6239]/40 space-y-2 max-h-[35vh] md:max-h-[55vh]">
+          <div className="md:col-span-5 p-3 overflow-y-auto border-b md:border-b-0 md:border-r border-[#5C3A21]/30 dark:border-[#8C6239]/40 space-y-2 max-h-[38dvh] md:max-h-[55vh]">
             {filteredSpices.length === 0 ? (
               <div className="p-6 text-center text-xs text-[#8C6239]">
                 {language === 'en'
@@ -163,7 +163,7 @@ export default function SpiceAlmanacDrawer({
                       playClickSound();
                       setActiveSpice(spice);
                     }}
-                    className={`w-full text-left p-3 rounded-xl border-2 transition-all flex items-start justify-between gap-2 ${
+                    className={`w-full min-h-11 text-left p-3 rounded-xl border-2 transition-all flex items-start justify-between gap-2 ${
                       isSelected
                         ? 'bg-[#EFE4CE] dark:bg-[#422B1D] border-[#C85A32] shadow-[3px_3px_0px_#2C1E16] translate-x-1'
                         : 'bg-white dark:bg-[#241912] border-[#5C3A21]/40 hover:border-[#5C3A21]'
@@ -196,7 +196,7 @@ export default function SpiceAlmanacDrawer({
           </div>
 
           {/* Right Column: Detailed View */}
-          <div className="md:col-span-7 p-4 sm:p-6 overflow-y-auto bg-white/60 dark:bg-[#1C1410]/60 space-y-5 max-h-[55vh]">
+          <div className="md:col-span-7 p-4 sm:p-6 overflow-y-auto bg-white/60 dark:bg-[#1C1410]/60 space-y-5 min-h-0">
             {activeSpice ? (
               <>
                 {/* Title & Regional Name */}
@@ -298,7 +298,7 @@ export default function SpiceAlmanacDrawer({
               playClickSound();
               onClose();
             }}
-            className="px-4 py-1.5 rounded-xl bg-[#C85A32] text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            className="min-h-11 px-4 py-2 rounded-xl bg-[#C85A32] text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
           >
             {language === 'en' ? 'Close Almanac' : 'Tutup Kitab'}
           </button>

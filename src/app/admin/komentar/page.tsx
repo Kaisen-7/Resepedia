@@ -66,7 +66,7 @@ export default function AdminCommentsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display font-black text-3xl sm:text-4xl">Kelola Komentar</h1>
+        <h1 className="font-display font-black text-3xl sm:text-4xl break-words">Kelola Komentar</h1>
         <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
           Semua komentar di semua resep — hapus komentar yang tidak pantas atau spam.
         </p>
@@ -93,7 +93,22 @@ export default function AdminCommentsPage() {
           <p className="text-sm font-bold text-[#8C6239] mt-1">Komentar baru dari pengunjung akan muncul di sini.</p>
         </div>
       ) : (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
+        <>
+        <div className="md:hidden space-y-3">
+          {comments.map((c) => (
+            <article key={c.id} className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[4px_4px_0px_#2C1E16] space-y-3">
+              <p className="font-bold break-words">{c.text}</p>
+              {c.helpfulCount > 0 && <p className="text-xs font-bold text-[#8C6239]">♥ {c.helpfulCount} membantu</p>}
+              <div className="text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] space-y-1 break-words">
+                <p>{c.authorName} • {c.rating ? `★ ${c.rating}` : 'Tanpa rating'} • {formatAdminDateTime(c.createdAt)}</p>
+                <p>di <Link href={`/resep/${c.recipeId}`} className="inline-flex min-h-11 items-center text-[#C85A32] hover:underline">{c.recipeTitle}</Link></p>
+              </div>
+              <button type="button" disabled={deletingId === c.id} onClick={() => handleDelete(c)} className="w-full min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#B83B2B]/60 text-[#B83B2B] text-xs font-black disabled:opacity-50"><Trash2 className="w-4 h-4" /> Hapus komentar</button>
+            </article>
+          ))}
+          <p className="text-xs font-bold text-[#8C6239]">Menampilkan {comments.length} komentar terbaru (maksimal 100).</p>
+        </div>
+        <div className="hidden md:block rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm min-w-[720px]">
               <thead>
@@ -131,7 +146,7 @@ export default function AdminCommentsPage() {
                         title="Hapus komentar"
                         disabled={deletingId === c.id}
                         onClick={() => handleDelete(c)}
-                        className="w-8 h-8 rounded-lg border-2 border-[#B83B2B]/60 text-[#B83B2B] inline-flex items-center justify-center hover:bg-[#feece8] dark:hover:bg-[#3d1409] disabled:opacity-50"
+                        className="w-11 h-11 rounded-lg border-2 border-[#B83B2B]/60 text-[#B83B2B] inline-flex items-center justify-center hover:bg-[#feece8] dark:hover:bg-[#3d1409] disabled:opacity-50"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -145,6 +160,7 @@ export default function AdminCommentsPage() {
             Menampilkan {comments.length} komentar terbaru (maksimal 100).
           </p>
         </div>
+        </>
       )}
     </div>
   );
