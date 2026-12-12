@@ -27,6 +27,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Resepedia Community' }],
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: [
+      { url: '/logo.png', sizes: '512x512', type: 'image/png' },
+      { url: '/logo-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/logo.png'],
+  },
   openGraph: {
     title: 'Resepedia — Ensiklopedi & Kitab Kuliner Nusantara',
     description:
@@ -35,6 +43,21 @@ export const metadata: Metadata = {
     siteName: 'Resepedia',
     locale: 'id_ID',
     type: 'website',
+    images: [
+      {
+        url: '/logo.png',
+        width: 512,
+        height: 512,
+        alt: 'Logo Resepedia',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Resepedia — Ensiklopedi & Kitab Kuliner Nusantara',
+    description:
+      'Katalog resep masakan Nusantara interaktif terlengkap dengan Mode Perapian dan Kitab Rempah Tradisional.',
+    images: ['/logo.png'],
   },
 };
 

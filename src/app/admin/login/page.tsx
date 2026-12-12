@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { ChefHat, Lock, Mail, Eye, EyeOff } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff } from 'lucide-react';
 import { auth } from '@/lib/firebase/client';
 import { verifyAdminAction } from '@/actions/admin.actions';
 
@@ -62,8 +63,14 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-[#F6EFE2] dark:bg-[#1C1410] flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16]">
-            <ChefHat className="w-7 h-7" />
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] overflow-hidden">
+            <Image
+              src="/logo.png"
+              alt="Logo Resepedia"
+              width={512}
+              height={512}
+              className="w-full h-full object-cover"
+            />
           </div>
           <h1 className="font-display font-black text-3xl text-[#2C1E16] dark:text-[#F6EFE2] mt-4">
             Admin Resepedia

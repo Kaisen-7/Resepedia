@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ChefHat } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -15,8 +16,14 @@ export default function Footer() {
           {/* Brand & Mission */}
           <div className="space-y-4 sm:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]">
-                <ChefHat className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Logo Resepedia"
+                  width={512}
+                  height={512}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
                 <span className="font-display font-black text-2xl tracking-tight text-[#2C1E16] dark:text-[#F6EFE2] block leading-none">

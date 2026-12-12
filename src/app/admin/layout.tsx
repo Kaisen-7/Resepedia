@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
@@ -99,8 +100,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const sidebar = (
     <div className="flex flex-col h-full">
       <Link href="/admin" className="flex items-center gap-2 px-4 py-4 border-b-2 border-[#5C3A21]/30">
-        <div className="w-9 h-9 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#F6EFE2]/80 shrink-0">
-          <ChefHat className="w-5 h-5" />
+        <div className="w-9 h-9 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#F6EFE2]/80 shrink-0 overflow-hidden">
+          <Image
+            src="/logo.png"
+            alt="Logo Resepedia"
+            width={512}
+            height={512}
+            className="w-full h-full object-cover"
+          />
         </div>
         <div className="min-w-0">
           <p className="font-display font-black text-lg leading-none text-[#F6EFE2]">Resepedia</p>
@@ -164,8 +171,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <header className="md:hidden sticky top-0 z-40 bg-[#2C1E16] text-[#F6EFE2] border-b-2 border-[#5C3A21]/50">
         <div className="flex items-center justify-between px-4 h-14">
           <Link href="/admin" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#F6EFE2]/60">
-              <ChefHat className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#F6EFE2]/60 overflow-hidden">
+              <Image
+                src="/logo.png"
+                alt="Logo Resepedia"
+                width={512}
+                height={512}
+                className="w-full h-full object-cover"
+              />
             </div>
             <span className="font-display font-black">Admin Resepedia</span>
           </Link>

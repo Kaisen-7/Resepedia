@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -10,7 +11,6 @@ import {
   Plus,
   Search,
   User,
-  ChefHat,
   Moon,
   Sun,
   X,
@@ -130,8 +130,14 @@ export default function Navbar() {
               onClick={() => playClickSound()}
               className="flex items-center gap-2 group shrink-0"
             >
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform group-hover:scale-105">
-                <ChefHat className="w-4 h-4 sm:w-5 sm:h-5" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform group-hover:scale-105 overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Logo Resepedia"
+                  width={512}
+                  height={512}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
                 <span className="font-display font-black text-base sm:text-2xl tracking-tight text-[#2C1E16] dark:text-[#F6EFE2]">
