@@ -14,7 +14,7 @@ import { adminAuth, adminDb, hasAdminCredentials, isAdminEmail } from '@/lib/fir
  * Admin bekerja via Admin SDK, yang melewati (bypass) Firestore Rules.
  * Karena itu Firestore Rules untuk client TIDAK diubah: pengguna biasa
  * tetap hanya bisa mengedit/menghapus resep miliknya sendiri.
- * Lihat komentar di firestore.rules dan ADMIN.md.
+ * Lihat komentar di firestore.rules dan docs/ADMIN.md.
  */
 
 export interface AdminIdentity {

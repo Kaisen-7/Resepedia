@@ -1,20 +1,19 @@
-# 🍲 Resepedia — Ensiklopedi & Asisten Cerdas Kuliner Nusantara
+# 🍲 Resepedia — Ensiklopedi Kuliner Nusantara
 
-> **Platform Ensiklopedi Kuliner Nusantara Full-Stack berbasis Next.js 16 (App Router), Google Firebase (Cloud Firestore NoSQL & Firebase Auth), Tailwind CSS v4, dan AI Koki Interaktif (Google Gemini 2.5 Flash).**
+> **Platform Ensiklopedi Kuliner Nusantara Full-Stack berbasis Next.js 16 (App Router), Google Firebase (Cloud Firestore NoSQL & Firebase Auth), Tailwind CSS v4.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.0-blue?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4.1-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
 [![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%26%20Auth-ffca28?logo=firebase)](https://firebase.google.com/)
-[![Gemini AI](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash%20Streaming-orange?logo=google)](https://ai.google.dev/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](http://www.apache.org/licenses/LICENSE-2.0)
 
 ---
 
 ## 🌟 Tentang Resepedia
 
-**Resepedia** adalah ensiklopedi kuliner digital Nusantara modern, inklusif, dan ramah dapur. Dibangun dengan arsitektur **Next.js 16 App Router** berkinerja tinggi yang terintegrasi dengan **Google Cloud Firestore (NoSQL)** dan **Firebase Auth**, Resepedia menyajikan kekayaan rempah kepulauan Nusantara dengan kecepatan instan, sinkronisasi *real-time*, dan kecerdasan buatan Google Gemini.
+**Resepedia** adalah ensiklopedi kuliner digital Nusantara modern, inklusif, dan ramah dapur. Dibangun dengan arsitektur **Next.js 16 App Router** berkinerja tinggi yang terintegrasi dengan **Google Cloud Firestore (NoSQL)** dan **Firebase Auth**, Resepedia menyajikan kekayaan rempah kepulauan Nusantara dengan kecepatan instan, sinkronisasi *real-time*.
 
 ---
 
@@ -31,10 +30,9 @@
    - **Real-Time Market List**: Daftar belanja tersinkronisasi instan antar-perangkat menggunakan `onSnapshot`.
    - **Client-Side Image Optimization**: Kompresi foto cerdas berbasis WebP di browser (~50KB) yang bekerja 100% gratis pada Firebase Spark Plan tanpa memerlukan kartu kredit.
 
-3. **🤖 Chef Resepedia AI (Gemini 2.5 Flash Streaming)**:
-   - Asisten percakapan cerdas yang mengalirkan (*stream*) teks secara real-time.
-   - Kontekstual otomatis: AI membaca bahan dan instruksi dari resep yang sedang Anda buka.
-   - Rekomendasi substitusi bumbu daerah, tips teknik masak, dan kreasi resep kulkas.
+3. **🛡️ Panel Admin (`/admin`)**:
+   - Login admin email + kata sandi (terpisah dari login Google pengguna), dengan gerbang server `verifyIdToken` + daftar `ADMIN_EMAILS`.
+   - Dasbor statistik serta pengelolaan resep, komentar, dan pengguna. Panduan lengkapnya ada di `docs/ADMIN.md`.
 
 4. **🗣️ Zen Cook Mode (Mode Memasak Bebas Genggam)**:
    - Tampilan layar penuh kontras tinggi dengan tipografi dapur ekstra besar (terbaca dari 1,5 meter).
@@ -72,22 +70,26 @@ Resepedia/
 │   │   │   ├── profil/           # Halaman Preferensi & Profil Pengguna
 │   │   │   ├── resep/[slug]/     # Halaman Detail Resep & Zen Cook Mode (SEO Schema)
 │   │   │   └── resep/tambah/     # Halaman Unggah Resep Baru
-│   │   ├── api/chat/             # Serverless Gemini 2.5 Flash Streaming API
+│   │   ├── admin/                # Panel admin (login, resep, komentar, pengguna)
 │   │   ├── sitemap.ts            # Dynamic SEO XML Sitemap generator
 │   │   └── layout.tsx            # Root Shell & Provider Tree
 │   ├── components/               # Komponen UI Modular
-│   │   ├── ai/                   # AI Chat Drawer & Streaming Message
 │   │   ├── belanja/              # Real-time Shopping List UI
 │   │   ├── layout/               # Navbar & Footer Nusantara
 │   │   ├── recipe/               # RecipeCard, RecipeDetailClient, ZenCookMode
 │   │   └── widgets/              # Floating Timer, Portion Scaler, Cooking Mode Modal
-│   ├── contexts/                 # React Contexts (AuthContext, AIContext, TimerContext)
+│   ├── contexts/                 # React Contexts (AuthContext, ToastContext, TimerContext)
 │   ├── lib/
 │   │   ├── firebase/             # Client SDK, Admin SDK, Service Layer, Firestore Queries
 │   │   └── utils/                # Image compression, SEO schema, string formatters
 │   └── types/                    # TypeScript interfaces & Firestore document models
 ├── scripts/
-│   └── seed-firestore.ts         # Seeder 20 Resep Autentik Nusantara ke Firestore
+│   └── seed-firestore.ts         # Seeder resep awal ke Firestore
+├── docs/
+│   ├── ADMIN.md                  # Panduan panel admin
+│   ├── DOCUMENTATION.md          # Dokumentasi teknis lengkap
+│   └── archive/                  # Arsip blueprint lama
+├── public/                       # Logo dan ikon PWA
 ├── firebase.json                 # Konfigurasi deploy Firebase CLI
 ├── firestore.rules               # Aturan keamanan database Firestore
 ├── firestore.indexes.json        # Indeks komposit query filter Firestore
@@ -116,11 +118,8 @@ Salin berkas `.env.example` ke `.env.local`:
 ```bash
 cp .env.example .env.local
 ```
-Lengkapi konfigurasi Firebase dan Gemini API:
+Lengkapi konfigurasi Firebase dan panel admin (lihat `.env.example`):
 ```env
-# Google Gemini AI
-GEMINI_API_KEY=AIzaSy...
-
 # Firebase Client SDK
 NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSy...
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=resepedia-app.firebaseapp.com

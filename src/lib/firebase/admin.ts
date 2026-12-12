@@ -94,7 +94,7 @@ export const adminAuth: Auth | null = adminAuthInstance;
  * Daftar email admin dari env server `ADMIN_EMAILS` (comma-separated).
  * Contoh: ADMIN_EMAILS=admin@contoh.id,owner@contoh.id
  * Jangan hardcode email siapapun di kode — email admin diisi Master di
- * .env.local (lokal) dan di Vercel Env Vars (produksi). Lihat ADMIN.md.
+ * .env.local (lokal) dan di Vercel Env Vars (produksi). Lihat docs/ADMIN.md.
  * Gate utama admin adalah daftar ini + verifyIdToken, bukan field `role`
  * di dokumen user (field itu hanya pelengkap untuk masa depan).
  */

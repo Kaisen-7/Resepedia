@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
       } else if (code === 'auth/invalid-email') {
         setError('Format email tidak valid.');
       } else if (code === 'auth/operation-not-allowed') {
-        setError('Login email/kata sandi belum diaktifkan. Aktifkan Email/Password di Firebase Console (lihat ADMIN.md).');
+        setError('Login email/kata sandi belum diaktifkan. Aktifkan Email/Password di Firebase Console (lihat docs/ADMIN.md).');
       } else {
         setError('Tidak bisa masuk. Periksa koneksi lalu coba lagi.');
       }
