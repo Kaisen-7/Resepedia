@@ -30,27 +30,32 @@
    - **Real-Time Market List**: Daftar belanja tersinkronisasi instan antar-perangkat menggunakan `onSnapshot`.
    - **Client-Side Image Optimization**: Kompresi foto cerdas berbasis WebP di browser (~50KB) yang bekerja 100% gratis pada Firebase Spark Plan tanpa memerlukan kartu kredit.
 
-3. **🛡️ Panel Admin (`/admin`)**:
+3. **🤖 Agent AI Chef (Asisten Dapur AI)**: 
+   - Drawer chat streaming berbasis Google Gemini 2.5 Flash (`/api/chat`) untuk tanya bumbu pengganti, tips teknik, dan ide menu dari bahan di kulkas.
+   - Kontekstual: tombol di navbar & beranda, tombol melayang "Tanya AI Chef", serta tombol "Tanya AI Chef tentang resep ini" di halaman detail resep.
+   - Membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma; kunci pertama dipakai sampai kuotanya habis lalu otomatis pindah ke berikutnya) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi). Tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Agent AI Chef belum dikonfigurasi.
+
+4. **🛡️ Panel Admin (`/admin`)**:
    - Login admin email + kata sandi (terpisah dari login Google pengguna), dengan gerbang server `verifyIdToken` + daftar `ADMIN_EMAILS`.
    - Dasbor statistik serta pengelolaan resep, komentar, dan pengguna. Panduan lengkapnya ada di `docs/ADMIN.md`.
 
-4. **🗣️ Zen Cook Mode (Mode Memasak Bebas Genggam)**:
+5. **🗣️ Zen Cook Mode (Mode Memasak Bebas Genggam)**:
    - Tampilan layar penuh kontras tinggi dengan tipografi dapur ekstra besar (terbaca dari 1,5 meter).
    - **Screen Wake Lock API**: Mencegah layar ponsel mati/terkunci saat tangan sedang kotor menguleni bumbu.
    - **Web Speech API**: Membacakan langkah-langkah memasak secara otomatis.
 
-5. **⏱️ Persistent Cooking Timer (Web Audio API Synthesizer)**:
+6. **⏱️ Persistent Cooking Timer (Web Audio API Synthesizer)**:
    - Timer memasak mengambang (*floating*) yang tetap berjalan dan tidak terputus saat berpindah halaman.
    - Audio synthesizer bawaan peramban tanpa file `.mp3` eksternal.
 
-6. **⚖️ Kalkulator Porsi Dinamis (Fraction Scaler)**:
+7. **⚖️ Kalkulator Porsi Dinamis (Fraction Scaler)**:
    - Menghitung ulang kuantitas gramasi bahan masakan saat porsi diubah (1x, 2x, 3x) dengan konversi fraksi presisi (`1/2`, `1/4`, `3/4`).
 
-7. **🛒 Daftar Belanja Pasar (Market List Assistant)**:
+8. **🛒 Daftar Belanja Pasar (Market List Assistant)**:
    - Memasukkan seluruh bahan resep ke daftar belanja dalam satu klik.
    - Pengelompokan cerdas per hidangan dengan checklist interaktif.
 
-8. **👥 Komunitas & Kreasi Pengguna**:
+9. **👥 Komunitas & Kreasi Pengguna**:
    - Tulis dan publikasikan resep kreasi Anda sendiri.
    - Rating 5 bintang dan kolom ulasan komunitas dengan upvote "Bermanfaat".
 
@@ -118,7 +123,7 @@ Salin berkas `.env.example` ke `.env.local`:
 ```bash
 cp .env.example .env.local
 ```
-Lengkapi konfigurasi Firebase dan panel admin (lihat `.env.example`):
+Lengkapi konfigurasi Firebase, panel admin, dan Agent AI Chef (lihat `.env.example`). Untuk Agent AI Chef, tambahkan `GEMINI_API_KEYS` (beberapa kunci dari Google AI Studio dipisah koma, failover otomatis saat kuota kunci pertama habis) atau `GEMINI_API_KEY` tunggal di `.env.local` dan di Vercel Environment Variables untuk produksi — jangan commit kunci asli:
 ```env
 # Firebase Client SDK
 NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSy...

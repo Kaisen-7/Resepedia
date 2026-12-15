@@ -14,11 +14,13 @@ import {
   SlidersHorizontal,
   Award,
   Zap,
+  Sparkles,
 } from 'lucide-react';
 import { Recipe } from '@/types';
 import RecipeCard from '@/components/recipe/RecipeCard';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { useAI } from '@/contexts/AIContext';
 import { getMyLocalRecipes } from '@/lib/utils/recipe-storage';
 import { playClickSound } from '@/lib/utils/sound-effects';
 import { getLocalMastery, UserMastery } from '@/lib/utils/mastery-storage';
@@ -31,6 +33,7 @@ interface HomeClientProps {
 export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClientProps) {
   const { t, language } = useLanguage();
   const { user } = useAuth();
+  const { openAI } = useAI();
   const [localMyRecipes, setLocalMyRecipes] = useState<Recipe[]>([]);
   const [mastery, setMastery] = useState<UserMastery | null>(null);
 
@@ -207,14 +210,24 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                 </button>
               </div>
 
-              {/* Mobile Quick Shortcut to Kitab Rempah */}
-              <div className="flex sm:hidden items-center justify-center gap-2">
+              {/* Quick shortcuts: Kitab Rempah (mobile) + Agent AI Chef */}
+              <div className="flex items-center justify-center gap-2">
                 <button
                   onClick={() => openAlmanac(searchQuery)}
-                  className="w-full min-h-11 py-2 px-3 rounded-xl bg-[#4A7C59] text-white text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+                  className="flex-1 sm:hidden min-h-11 py-2 px-3 rounded-xl bg-[#4A7C59] text-white text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>{language === 'en' ? 'Open Spice Almanac & Substitutes' : 'Buka Kitab Rempah & Substitusi'}</span>
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span>{language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}</span>
+                </button>
+                <button
+                  onClick={() => {
+                    playClickSound();
+                    openAI();
+                  }}
+                  className="flex-1 sm:flex-none min-h-11 py-2 px-4 rounded-xl bg-[#D99B26] hover:bg-[#C98A1B] text-[#2C1E16] text-xs sm:text-sm font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+                >
+                  <Sparkles className="w-4 h-4 shrink-0" />
+                  <span>{language === 'en' ? 'Ask Agent AI Chef' : 'Tanya Agent AI Chef'}</span>
                 </button>
               </div>
 

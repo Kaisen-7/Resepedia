@@ -18,9 +18,11 @@ import {
   Volume2,
   VolumeX,
   Award,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useAI } from '@/contexts/AIContext';
 import SpiceAlmanacDrawer from '@/components/recipe/SpiceAlmanacDrawer';
 import { isSoundEnabled, setSoundEnabled, playClickSound } from '@/lib/utils/sound-effects';
 import { getLocalMastery, UserMastery } from '@/lib/utils/mastery-storage';
@@ -30,6 +32,7 @@ export default function Navbar() {
   const router = useRouter();
   const { user } = useAuth();
   const { t, language } = useLanguage();
+  const { openAI } = useAI();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -183,10 +186,10 @@ export default function Navbar() {
                 aria-label="Cari Resep"
               >
                 <Search className="w-4 h-4 text-[#8C6239]" />
-                <span className="hidden lg:inline text-[#8C6239] ml-1.5">
+                <span className="hidden xl:inline text-[#8C6239] ml-1.5">
                   {language === 'en' ? 'Search scrolls...' : 'Cari gulungan...'}
                 </span>
-                <kbd className="hidden lg:inline ml-1 px-1.5 py-0.5 text-[10px] font-mono bg-[#E2D1B0] dark:bg-[#422B1D] rounded text-[#5C3A21] dark:text-[#E2D1B0]">
+                <kbd className="hidden xl:inline ml-1 px-1.5 py-0.5 text-[10px] font-mono bg-[#E2D1B0] dark:bg-[#422B1D] rounded text-[#5C3A21] dark:text-[#E2D1B0]">
                   ⌘K
                 </kbd>
               </button>
@@ -202,8 +205,24 @@ export default function Navbar() {
                 aria-label="Kitab Rempah"
               >
                 <BookOpen className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-                <span className="hidden sm:inline">
+                <span className="hidden xl:inline">
                   {language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}
+                </span>
+              </button>
+
+              {/* Agent AI Chef (desktop trigger; mobile uses the floating button) */}
+              <button
+                onClick={() => {
+                  playClickSound();
+                  openAI();
+                }}
+                className="hidden sm:flex min-w-11 min-h-11 items-center justify-center gap-1.5 p-2 sm:px-3.5 rounded-xl bg-[#D99B26] text-[#2C1E16] hover:bg-[#C98A1B] text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
+                title={language === 'en' ? 'Ask AI Chef' : 'Tanya AI Chef'}
+                aria-label={language === 'en' ? 'Ask AI Chef' : 'Tanya AI Chef'}
+              >
+                <Sparkles className="w-4 h-4" />
+                <span className="hidden xl:inline">
+                  {language === 'en' ? 'AI Chef' : 'AI Chef'}
                 </span>
               </button>
 
@@ -216,13 +235,13 @@ export default function Navbar() {
                 aria-label={t('Tulis Resep')}
               >
                 <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
-                <span className="hidden sm:inline">{t('Tulis Resep')}</span>
+                <span className="hidden xl:inline">{t('Tulis Resep')}</span>
               </Link>
 
               {/* Sound Effects Toggle (Hidden on mobile to save space, visible from sm up) */}
               <button
                 onClick={toggleSound}
-                className="hidden sm:flex min-w-11 min-h-11 items-center justify-center p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
+                className="hidden lg:flex min-w-11 min-h-11 items-center justify-center p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
                 title={soundActive ? 'Matikan Suara SFX' : 'Nyalakan Suara SFX'}
                 aria-label="Toggle Sound Effects"
               >

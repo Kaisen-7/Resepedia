@@ -5,6 +5,8 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { TimerProvider } from '@/contexts/TimerContext';
+import { AIProvider } from '@/contexts/AIContext';
+import AIChatDrawer from '@/components/ai/AIChatDrawer';
 import CookingTimer from '@/components/widgets/CookingTimer';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://resepedia-seven.vercel.app';
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | Resepedia',
   },
   description:
-    'Eksplorasi ribuan resep masakan tradisional autentik Nusantara, dilengkapi Mode Perapian dengan panduan suara, Kitab Rempah & Substitusi bumbu instan, dan kalkulator porsi rombongan.',
+    'Eksplorasi ribuan resep masakan tradisional autentik Nusantara, dilengkapi Agent AI Chef, Mode Perapian dengan panduan suara, Kitab Rempah & Substitusi bumbu instan, dan kalkulator porsi rombongan.',
   keywords: [
     'resep masakan',
     'kuliner nusantara',
@@ -24,6 +26,9 @@ export const metadata: Metadata = {
     'resep soto',
     'kitab rempah',
     'resepedia',
+    'agent ai chef',
+    'ai chef',
+    'asisten dapur ai',
   ],
   authors: [{ name: 'Resepedia Community' }],
   metadataBase: new URL(siteUrl),
@@ -38,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Resepedia — Ensiklopedi & Kitab Kuliner Nusantara',
     description:
-      'Katalog resep masakan Nusantara interaktif terlengkap dengan Mode Perapian dan Kitab Rempah Tradisional.',
+      'Katalog resep masakan Nusantara interaktif terlengkap dengan Agent AI Chef, Mode Perapian, dan Kitab Rempah Tradisional.',
     url: siteUrl,
     siteName: 'Resepedia',
     locale: 'id_ID',
@@ -56,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Resepedia — Ensiklopedi & Kitab Kuliner Nusantara',
     description:
-      'Katalog resep masakan Nusantara interaktif terlengkap dengan Mode Perapian dan Kitab Rempah Tradisional.',
+      'Katalog resep masakan Nusantara interaktif terlengkap dengan Agent AI Chef, Mode Perapian, dan Kitab Rempah Tradisional.',
     images: ['/logo.png'],
   },
 };
@@ -81,8 +86,11 @@ export default function RootLayout({
           <LanguageProvider>
             <ToastProvider>
               <TimerProvider>
-                {children}
-                <CookingTimer />
+                <AIProvider>
+                  {children}
+                  <AIChatDrawer />
+                  <CookingTimer />
+                </AIProvider>
               </TimerProvider>
             </ToastProvider>
           </LanguageProvider>

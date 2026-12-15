@@ -4,7 +4,7 @@
 > *Platform Web Full-Stack Modern untuk Pelestarian dan Eksplorasi Warisan Kuliner Indonesia*  
 > **URL Produksi:** [https://resepedia-seven.vercel.app](https://resepedia-seven.vercel.app)  
 > **Repository:** [https://github.com/Kaisen-7/Resepedia](https://github.com/Kaisen-7/Resepedia)  
-> **Catatan (Desember 2026):** Integrasi AI Chatbot / Google Gemini yang dibahas di beberapa bab dokumen ini sudah tidak digunakan lagi. Panel admin didokumentasikan terpisah di `docs/ADMIN.md`.
+> **Catatan (Desember 2026):** Agent AI Chef (Google Gemini 2.5 Flash, route `/api/chat`) sudah dikembalikan dan dibahas di beberapa bab dokumen ini. Fitur ini membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma, failover otomatis saat kuota habis) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi); tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Agent AI Chef belum dikonfigurasi. Panel admin didokumentasikan terpisah di `docs/ADMIN.md`.
 
 ---
 
@@ -453,7 +453,7 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
 - **npm** atau **pnpm**.
 - Proyek **Google Firebase** dengan Firestore & Auth diaktifkan.
 
-> **Catatan:** Integrasi AI Chatbot / Google Gemini sudah tidak digunakan lagi (tidak ada route `src/app/api` dan tidak ada kode di `src/` yang memanggil Gemini), sehingga kunci API Gemini tidak lagi diperlukan.
+> **Catatan:** Agent AI Chef memakai route `src/app/api/chat/route.ts` (streaming Gemini 2.5 Flash), konteks `src/contexts/AIContext.tsx`, dan drawer `src/components/ai/AIChatDrawer.tsx`. Kunci `GEMINI_API_KEYS`/`GEMINI_API_KEY` hanya dibaca di server; kunci pertama dipakai sampai kuotanya habis, lalu server otomatis mencoba kunci berikutnya.
 
 ### 11.2 Langkah Instalasi
 1. **Clone repository**:
@@ -468,7 +468,7 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
    ```
 
 3. **Buat berkas konfigurasi lingkungan (`.env.local`)**:
-   *(Integrasi AI Chatbot / Google Gemini sudah tidak digunakan lagi, sehingga `GEMINI_API_KEY` tidak lagi diperlukan.)*
+   *(Tambahkan juga `GEMINI_API_KEY=` dari Google AI Studio untuk Agent AI Chef — hanya di `.env.local` / Vercel Env Vars, jangan commit kunci asli.)*
    ```env
    # Firebase Client SDK
    NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSy...
@@ -510,7 +510,7 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
    - `FIREBASE_CLIENT_EMAIL`
    - `FIREBASE_PRIVATE_KEY` *(Pastikan format baris baru `\n` terbaca dengan benar)*
 
-   *(Catatan: `GEMINI_API_KEY` tidak perlu ditambahkan karena integrasi AI Chatbot / Google Gemini sudah tidak digunakan lagi.)*
+   - `GEMINI_API_KEY` *(Agent AI Chef; dapatkan di Google AI Studio, hanya sebagai server environment variable)*
 3. Framework Preset: **Next.js**.
 4. Klik **Deploy**. Setiap *push* ke branch `main` akan memicu build produksi otomatis.
 

@@ -24,6 +24,7 @@ import {
   Search,
   Check,
   Zap,
+  Sparkles,
 } from 'lucide-react';
 import { Recipe, Comment } from '@/types';
 import PortionScaler from './PortionScaler';
@@ -33,6 +34,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useTimer } from '@/contexts/TimerContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useAI } from '@/contexts/AIContext';
 import { addShoppingItem } from '@/lib/utils/shopping-storage';
 import {
   createCommentAction,
@@ -57,6 +59,7 @@ export default function RecipeDetailClient({
   const toast = useToast();
   const { startTimer } = useTimer();
   const { t, language } = useLanguage();
+  const { openAI } = useAI();
 
   const [multiplier, setMultiplier] = useState(1);
   const [isZenModeOpen, setIsZenModeOpen] = useState(false);
@@ -318,6 +321,18 @@ export default function RecipeDetailClient({
               <span>{t('Edit Resep')}</span>
             </Link>
           )}
+
+          <button
+            onClick={() => {
+              playClickSound();
+              openAI(recipe);
+            }}
+            className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D99B26] hover:bg-[#C98A1B] text-[#2C1E16] font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            title={language === 'en' ? 'Ask AI Chef about this recipe' : 'Tanya AI Chef tentang resep ini'}
+          >
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>{language === 'en' ? 'Ask AI Chef about this recipe' : 'Tanya AI Chef tentang resep ini'}</span>
+          </button>
 
           <button
             onClick={handleShare}
