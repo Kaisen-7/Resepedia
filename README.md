@@ -31,7 +31,7 @@
    - **Client-Side Image Optimization**: Kompresi foto cerdas berbasis WebP di browser (~50KB) yang bekerja 100% gratis pada Firebase Spark Plan tanpa memerlukan kartu kredit.
 
 3. **🤖 Agent AI Chef (Asisten Dapur AI)**: 
-   - Drawer chat streaming berbasis Google Gemini 2.5 Flash (`/api/chat`) untuk tanya bumbu pengganti, tips teknik, dan ide menu dari bahan di kulkas.
+   - Drawer chat streaming berbasis Google Gemini 3.5 Flash-Lite (`/api/chat`) untuk tanya bumbu pengganti, tips teknik, dan ide menu dari bahan di kulkas.
    - Kontekstual: tombol di navbar & beranda, tombol melayang "Tanya AI Chef", serta tombol "Tanya AI Chef tentang resep ini" di halaman detail resep.
    - Membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma; kunci pertama dipakai sampai kuotanya habis lalu otomatis pindah ke berikutnya) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi). Tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Agent AI Chef belum dikonfigurasi.
 

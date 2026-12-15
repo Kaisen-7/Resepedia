@@ -4,7 +4,7 @@
 > *Platform Web Full-Stack Modern untuk Pelestarian dan Eksplorasi Warisan Kuliner Indonesia*  
 > **URL Produksi:** [https://resepedia-seven.vercel.app](https://resepedia-seven.vercel.app)  
 > **Repository:** [https://github.com/Kaisen-7/Resepedia](https://github.com/Kaisen-7/Resepedia)  
-> **Catatan (Desember 2026):** Agent AI Chef (Google Gemini 2.5 Flash, route `/api/chat`) sudah dikembalikan dan dibahas di beberapa bab dokumen ini. Fitur ini membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma, failover otomatis saat kuota habis) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi); tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Agent AI Chef belum dikonfigurasi. Panel admin didokumentasikan terpisah di `docs/ADMIN.md`.
+> **Catatan (Desember 2026):** Agent AI Chef (Google Gemini 3.5 Flash-Lite, route `/api/chat`) sudah dikembalikan dan dibahas di beberapa bab dokumen ini. Fitur ini membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma, failover otomatis saat kuota habis) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi); tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Agent AI Chef belum dikonfigurasi. Panel admin didokumentasikan terpisah di `docs/ADMIN.md`.
 
 ---
 
@@ -83,7 +83,7 @@ graph TD
     subgraph External["Layanan Pihak Ketiga & Cloud"]
         Firestore[("🔥 Google Cloud Firestore<br/>NoSQL Database")]
         FirebaseAuth["🔐 Firebase Authentication<br/>Google OAuth 2.0"]
-        GeminiAPI["🤖 Google Gemini 2.5 Flash<br/>AI Assistant Engine"]
+        GeminiAPI["🤖 Google Gemini 3.5 Flash-Lite<br/>AI Assistant Engine"]
         YouTube["📺 YouTube NoCookie Player<br/>Video Embed"]
     end
 
@@ -120,7 +120,7 @@ sequenceDiagram
     actor Pengguna
     participant UI as AIChatDrawer (Client)
     participant Route as /api/chat (Serverless API)
-    participant Gemini as Google Gemini 2.5 Flash API
+    participant Gemini as Google Gemini 3.5 Flash-Lite API
 
     Pengguna->>UI: Buka Asisten Dapur & Ketik Pertanyaan
     UI->>Route: POST payload { messages, currentRecipeContext }
@@ -185,7 +185,7 @@ Resepedia/
     │   │
     │   ├── api/
     │   │   └── chat/
-    │   │       └── route.ts      # Serverless Endpoint Gemini 2.5 Flash Streaming
+    │   │       └── route.ts      # Serverless Endpoint Gemini 3.5 Flash-Lite Streaming
     │   └── auth/
     │       └── callback/         # Endpoint callback OAuth (opsional)
     │
@@ -321,10 +321,10 @@ Resepedia/
   3. **Auto Timer Detection**: Mendeteksi otomatis kata-kata durasi waktu pada instruksi (contoh: *"tumis selama 15 menit"*) dan menyediakan tombol langsung aktivasi timer.
   4. **Tipografi Dapur Kontras Tinggi**: Teks instruksi berskala dinamis `text-xl sm:text-3xl md:text-4xl` dengan latar belakang hitam pekat `zinc-950`.
 
-### 6.2 Asisten Koki Interaktif (Google Gemini 2.5 Flash)
+### 6.2 Asisten Koki Interaktif (Google Gemini 3.5 Flash-Lite)
 - **Tujuan**: Menjawab pertanyaan kuliner seputar bumbu pengganti, tips agar santan tidak pecah, atau rekomendasi menu keluarga.
 - **Implementasi**:
-  1. Menggunakan `@google/genai` dengan model `gemini-2.5-flash`.
+  1. Menggunakan `@google/genai` dengan model `gemini-3.5-flash-lite`.
   2. Injeksi konteks dinamis: Server menerima `currentRecipeContext` dari halaman yang sedang dibuka pengguna dan menyisipkannya ke dalam *system instruction*.
   3. Streaming respon langsung menggunakan Server-Sent Events (SSE) sehingga teks langsung muncul kata demi kata tanpa menunggu generasi selesai.
 
@@ -382,7 +382,7 @@ Next.js Server Actions dieksekusi secara aman di server tanpa membuat API endpoi
    - `clearCheckedShoppingItemsAction(userId)`: Menghapus massal seluruh item yang telah dicentang.
 
 ### 7.2 API Handler: `POST /api/chat`
-- **Tujuan**: Endpoint percakapan dengan Google Gemini 2.5 Flash.
+- **Tujuan**: Endpoint percakapan dengan Google Gemini 3.5 Flash-Lite.
 - **Request Body**:
   ```json
   {
@@ -453,7 +453,7 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
 - **npm** atau **pnpm**.
 - Proyek **Google Firebase** dengan Firestore & Auth diaktifkan.
 
-> **Catatan:** Agent AI Chef memakai route `src/app/api/chat/route.ts` (streaming Gemini 2.5 Flash), konteks `src/contexts/AIContext.tsx`, dan drawer `src/components/ai/AIChatDrawer.tsx`. Kunci `GEMINI_API_KEYS`/`GEMINI_API_KEY` hanya dibaca di server; kunci pertama dipakai sampai kuotanya habis, lalu server otomatis mencoba kunci berikutnya.
+> **Catatan:** Agent AI Chef memakai route `src/app/api/chat/route.ts` (streaming Gemini 3.5 Flash-Lite), konteks `src/contexts/AIContext.tsx`, dan drawer `src/components/ai/AIChatDrawer.tsx`. Kunci `GEMINI_API_KEYS`/`GEMINI_API_KEY` hanya dibaca di server; kunci pertama dipakai sampai kuotanya habis, lalu server otomatis mencoba kunci berikutnya.
 
 ### 11.2 Langkah Instalasi
 1. **Clone repository**:

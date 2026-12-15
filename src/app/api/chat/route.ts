@@ -217,7 +217,7 @@ ATURAN FORMATTING:
       });
 
       const responseStream = await ai.models.generateContentStream({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.5-flash-lite',
         contents,
         config: {
           systemInstruction,
@@ -265,8 +265,16 @@ ATURAN FORMATTING:
         },
       });
     } catch (error) {
-      if (!isLastKey && isKeyFailoverError(error)) {
-        keyCooldownUntil.set(keyIndex, Date.now() + KEY_COOLDOWN_MS);
+      // Safe diagnostics only: key position and error summary, never the
+      // key itself or the chat content.
+      const detail = error as { status?: number; code?: number; message?: string };
+      console.error(
+        `[ai-chef] key ${keyIndex + 1}/${apiKeys.length} failed: status=${detail?.status ?? detail?.code ?? 'unknown'} ${String(detail?.message || error || '').slice(0, 300)}`
+      );
+      if (!isLastKey) {
+        if (isKeyFailoverError(error)) {
+          keyCooldownUntil.set(keyIndex, Date.now() + KEY_COOLDOWN_MS);
+        }
         continue;
       }
       return jsonError(
