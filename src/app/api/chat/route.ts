@@ -224,40 +224,21 @@ ATURAN FORMATTING:
         },
       });
 
-      // Peek at the first chunk before answering, so a quota error can
-      // still fail over to the next key instead of breaking mid-reply.
-      const iterator = responseStream[Symbol.asyncIterator]();
-      const first = await iterator.next();
+      // Collect the full answer on the server before replying. If the
+      // stream breaks partway (quota, network), nothing partial has been
+      // shown to the user yet, so the next key can cleanly take over and
+      // regenerate the whole answer instead of leaving a cut-off reply.
+      let answer = '';
+      for await (const chunk of responseStream) {
+        if (chunk.text) {
+          answer += chunk.text;
+        }
+      }
+      if (!answer.trim()) {
+        throw new Error('Empty response from model');
+      }
 
-      const encoder = new TextEncoder();
-      const stream = new ReadableStream({
-        async start(controller) {
-          try {
-            if (!first.done && first.value?.text) {
-              controller.enqueue(encoder.encode(first.value.text));
-            }
-            if (!first.done) {
-              for (;;) {
-                const next = await iterator.next();
-                if (next.done) break;
-                if (next.value?.text) {
-                  controller.enqueue(encoder.encode(next.value.text));
-                }
-              }
-            }
-          } catch {
-            controller.enqueue(
-              encoder.encode(
-                '\n\nMaaf, koneksi ke Agent AI Chef terputus saat menerima jawaban. Silakan coba kembali sesaat lagi.'
-              )
-            );
-          } finally {
-            controller.close();
-          }
-        },
-      });
-
-      return new Response(stream, {
+      return new Response(answer, {
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
           'Cache-Control': 'no-cache, no-transform',

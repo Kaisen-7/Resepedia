@@ -185,7 +185,7 @@ Resepedia/
     │   │
     │   ├── api/
     │   │   └── chat/
-    │   │       └── route.ts      # Serverless Endpoint Gemini 3.5 Flash-Lite Streaming
+    │   │       └── route.ts      # Serverless Endpoint Gemini 3.5 Flash-Lite
     │   └── auth/
     │       └── callback/         # Endpoint callback OAuth (opsional)
     │
@@ -326,7 +326,7 @@ Resepedia/
 - **Implementasi**:
   1. Menggunakan `@google/genai` dengan model `gemini-3.5-flash-lite`.
   2. Injeksi konteks dinamis: Server menerima `currentRecipeContext` dari halaman yang sedang dibuka pengguna dan menyisipkannya ke dalam *system instruction*.
-  3. Streaming respon langsung menggunakan Server-Sent Events (SSE) sehingga teks langsung muncul kata demi kata tanpa menunggu generasi selesai.
+  3. Jawaban dikumpulkan lengkap di server sebelum dikirim ke drawer, sehingga bila stream terputus atau kuota kunci habis di tengah jalan, kunci berikutnya dapat mengulang jawaban secara bersih tanpa teks terpotong.
 
 ### 6.3 Persistent Audio Synthesizer Cooking Timer
 - **Tujuan**: Menyediakan timer memasak yang tetap berdetak meskipun pengguna berpindah-pindah halaman di dalam aplikasi.
@@ -397,7 +397,7 @@ Next.js Server Actions dieksekusi secara aman di server tanpa membuat API endpoi
     }
   }
   ```
-- **Response**: `ReadableStream` (text/plain; charset=utf-8) yang mengalirkan kata-kata Markdown secara langsung (*streaming*).
+- **Response**: teks Markdown lengkap (text/plain; charset=utf-8) setelah generasi selesai di server.
 
 ---
 
@@ -453,7 +453,7 @@ Resepedia menerapkan filosofi **Mobile-First Responsive Design**:
 - **npm** atau **pnpm**.
 - Proyek **Google Firebase** dengan Firestore & Auth diaktifkan.
 
-> **Catatan:** Agent AI Chef memakai route `src/app/api/chat/route.ts` (streaming Gemini 3.5 Flash-Lite), konteks `src/contexts/AIContext.tsx`, dan drawer `src/components/ai/AIChatDrawer.tsx`. Kunci `GEMINI_API_KEYS`/`GEMINI_API_KEY` hanya dibaca di server; kunci pertama dipakai sampai kuotanya habis, lalu server otomatis mencoba kunci berikutnya.
+> **Catatan:** Agent AI Chef memakai route `src/app/api/chat/route.ts` (Gemini 3.5 Flash-Lite, jawaban dikumpulkan di server), konteks `src/contexts/AIContext.tsx`, dan drawer `src/components/ai/AIChatDrawer.tsx`. Kunci `GEMINI_API_KEYS`/`GEMINI_API_KEY` hanya dibaca di server; kunci pertama dipakai sampai kuotanya habis, lalu server otomatis mencoba kunci berikutnya.
 
 ### 11.2 Langkah Instalasi
 1. **Clone repository**:
