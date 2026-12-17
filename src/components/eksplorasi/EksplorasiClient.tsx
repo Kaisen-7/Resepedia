@@ -152,8 +152,8 @@ export default function EksplorasiClient({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               language === 'en'
-                ? 'Search by recipe scroll name, spices, or regional keywords...'
-                : 'Cari berdasarkan nama gulungan resep, bumbu, atau bahan...'
+                ? 'Search recipes or ingredients...'
+                : 'Cari resep atau bahan (ayam, rendang...)'
             }
             className="w-full min-h-12 pl-10 sm:pl-12 pr-4 py-3 rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/50 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
           />
@@ -162,7 +162,7 @@ export default function EksplorasiClient({
         {/* Filter Pills row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pt-1">
           {/* Region Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-1.5 pb-1 w-full sm:w-auto">
             <span className="text-xs font-bold text-[#8C6239] mr-1 shrink-0">
               {language === 'en' ? 'Region:' : 'Pulau:'}
             </span>
@@ -212,9 +212,9 @@ export default function EksplorasiClient({
 
         {/* Second row: Categories & Difficulties & Sort */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t-2 border-[#5C3A21]/20 text-xs">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-2.5 sm:gap-3 w-full sm:w-auto">
             {/* Category dropdown */}
-            <div className="flex flex-1 min-w-[150px] items-center gap-1.5">
+            <div className="flex flex-col items-stretch gap-1 min-w-0 lg:flex-1 lg:min-w-[170px]">
               <span className="text-[#8C6239] font-bold shrink-0">{t('Kategori')}:</span>
               <select
                 value={selectedCategory}
@@ -222,7 +222,7 @@ export default function EksplorasiClient({
                   playClickSound();
                   setSelectedCategory(e.target.value);
                 }}
-                className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -233,7 +233,7 @@ export default function EksplorasiClient({
             </div>
 
             {/* Difficulty dropdown */}
-            <div className="flex flex-1 min-w-[150px] items-center gap-1.5">
+            <div className="flex flex-col items-stretch gap-1 min-w-0 lg:flex-1 lg:min-w-[170px]">
               <span className="text-[#8C6239] font-bold shrink-0">{t('Tingkat Kesulitan')}:</span>
               <select
                 value={selectedDifficulty}
@@ -241,7 +241,7 @@ export default function EksplorasiClient({
                   playClickSound();
                   setSelectedDifficulty(e.target.value);
                 }}
-                className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
               >
                 {difficulties.map((d) => (
                   <option key={d} value={d}>
@@ -252,7 +252,7 @@ export default function EksplorasiClient({
             </div>
 
             {/* Cooking time dropdown (total: persiapan + memasak) */}
-            <div className="flex flex-1 min-w-[150px] items-center gap-1.5">
+            <div className="flex flex-col items-stretch gap-1 min-w-0 lg:flex-1 lg:min-w-[170px]">
               <span className="text-[#8C6239] font-bold shrink-0">
                 {language === 'en' ? 'Total Time:' : 'Waktu Total:'}
               </span>
@@ -263,7 +263,7 @@ export default function EksplorasiClient({
                   setSelectedTime(e.target.value as CookingTimeFilter);
                 }}
                 aria-label={language === 'en' ? 'Filter by total cooking time' : 'Filter berdasarkan waktu total memasak'}
-                className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
               >
                 {timeFilters.map((filter) => (
                   <option key={filter} value={filter}>
@@ -275,7 +275,7 @@ export default function EksplorasiClient({
           </div>
 
           {/* Sort By */}
-          <div className="flex flex-1 sm:flex-initial min-w-[150px] items-center gap-1.5">
+          <div className="flex flex-col items-stretch gap-1 min-w-0 w-full lg:w-auto lg:min-w-[170px]">
             <span className="text-[#8C6239] font-bold shrink-0">{t('Urutkan:')}</span>
             <select
               value={sortBy}
@@ -283,7 +283,7 @@ export default function EksplorasiClient({
                 playClickSound();
                 setSortBy(e.target.value as any);
               }}
-              className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+              className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
             >
               <option value="newest">{t('Terbaru')}</option>
               <option value="rating">{t('Rating Tertinggi')}</option>
