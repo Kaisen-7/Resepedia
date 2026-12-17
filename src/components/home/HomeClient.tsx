@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Search,
   Flame,
@@ -210,7 +211,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                 </button>
               </div>
 
-              {/* Quick shortcuts: Kitab Rempah (mobile) + Agent AI Chef */}
+              {/* Quick shortcuts: Kitab Rempah (mobile) + Chef Rasa */}
               <div className="flex items-center justify-center gap-2">
                 <button
                   onClick={() => openAlmanac(searchQuery)}
@@ -224,10 +225,13 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                     playClickSound();
                     openAI();
                   }}
-                  className="flex-1 sm:flex-none min-h-11 py-2 px-4 rounded-xl bg-[#D99B26] hover:bg-[#C98A1B] text-[#2C1E16] text-xs sm:text-sm font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+                  className="group flex-1 sm:flex-none min-h-11 py-1.5 pl-1.5 pr-4 rounded-full bg-gradient-to-r from-[#F3D9B8] to-[#D99B26] hover:-translate-y-0.5 hover:shadow-[3px_4px_0px_#2C1E16] text-[#2C1E16] text-xs sm:text-sm font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-2 transition-all duration-200 active:scale-95"
                 >
-                  <Sparkles className="w-4 h-4 shrink-0" />
-                  <span>{language === 'en' ? 'Ask Agent AI Chef' : 'Tanya Agent AI Chef'}</span>
+                  <span className="chef-rasa-wiggle-hover relative block w-8 h-8 rounded-full overflow-hidden border-2 border-[#2C1E16] bg-[#F6EFE2] shrink-0">
+                    <Image src="/chef-rasa.png" alt="" width={512} height={512} className="w-full h-full object-cover" />
+                  </span>
+                  <span>{language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}</span>
+                  <Sparkles aria-hidden="true" className="chef-rasa-twinkle w-4 h-4 shrink-0 text-[#C85A32]" />
                 </button>
               </div>
 

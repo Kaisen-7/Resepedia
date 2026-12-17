@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | Resepedia',
   },
   description:
-    'Eksplorasi ribuan resep masakan tradisional autentik Nusantara, dilengkapi Agent AI Chef, Mode Perapian dengan panduan suara, Kitab Rempah & Substitusi bumbu instan, dan kalkulator porsi rombongan.',
+    'Eksplorasi ribuan resep masakan tradisional autentik Nusantara, dilengkapi Chef Rasa, Asisten Dapur AI Resepedia, Mode Perapian dengan panduan suara, Kitab Rempah & Substitusi bumbu instan, dan kalkulator porsi rombongan.',
   keywords: [
     'resep masakan',
     'kuliner nusantara',
@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     'resep rendang',
     'resep soto',
     'kitab rempah',
+    'chef rasa',
+    'asisten dapur ai',
     'resepedia',
     'agent ai chef',
     'ai chef',
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Resepedia — Ensiklopedi & Kitab Kuliner Nusantara',
     description:
-      'Katalog resep masakan Nusantara interaktif terlengkap dengan Agent AI Chef, Mode Perapian, dan Kitab Rempah Tradisional.',
+      'Katalog resep masakan Nusantara interaktif terlengkap dengan Chef Rasa, Mode Perapian, dan Kitab Rempah Tradisional.',
     url: siteUrl,
     siteName: 'Resepedia',
     locale: 'id_ID',
@@ -61,7 +63,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Resepedia — Ensiklopedi & Kitab Kuliner Nusantara',
     description:
-      'Katalog resep masakan Nusantara interaktif terlengkap dengan Agent AI Chef, Mode Perapian, dan Kitab Rempah Tradisional.',
+      'Katalog resep masakan Nusantara interaktif terlengkap dengan Chef Rasa, Mode Perapian, dan Kitab Rempah Tradisional.',
     images: ['/logo.png'],
   },
 };

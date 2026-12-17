@@ -18,7 +18,6 @@ import {
   Volume2,
   VolumeX,
   Award,
-  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -210,20 +209,20 @@ export default function Navbar() {
                 </span>
               </button>
 
-              {/* Agent AI Chef (desktop trigger; mobile uses the floating button) */}
+              {/* Chef Rasa (desktop trigger; mobile uses the floating button) */}
               <button
                 onClick={() => {
                   playClickSound();
                   openAI();
                 }}
-                className="hidden sm:flex min-w-11 min-h-11 items-center justify-center gap-1.5 p-2 sm:px-3.5 rounded-xl bg-[#D99B26] text-[#2C1E16] hover:bg-[#C98A1B] text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
-                title={language === 'en' ? 'Ask AI Chef' : 'Tanya AI Chef'}
-                aria-label={language === 'en' ? 'Ask AI Chef' : 'Tanya AI Chef'}
+                className="group hidden sm:flex min-w-11 min-h-11 items-center justify-center gap-1.5 p-1.5 sm:pr-3.5 rounded-full bg-gradient-to-r from-[#F3D9B8] to-[#D99B26] text-[#2C1E16] hover:-translate-y-0.5 hover:shadow-[3px_4px_0px_#2C1E16] text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-all duration-200 active:scale-95 shrink-0"
+                title={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
+                aria-label={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
               >
-                <Sparkles className="w-4 h-4" />
-                <span className="hidden xl:inline">
-                  {language === 'en' ? 'AI Chef' : 'AI Chef'}
+                <span className="chef-rasa-wiggle-hover relative block w-8 h-8 rounded-full overflow-hidden border-2 border-[#2C1E16] bg-[#F6EFE2] shrink-0">
+                  <Image src="/chef-rasa.png" alt="" width={512} height={512} className="w-full h-full object-cover" />
                 </span>
+                <span className="hidden xl:inline">Chef Rasa</span>
               </button>
 
               {/* Add Recipe Button (Always visible) */}

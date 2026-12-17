@@ -30,10 +30,10 @@
    - **Real-Time Market List**: Daftar belanja tersinkronisasi instan antar-perangkat menggunakan `onSnapshot`.
    - **Client-Side Image Optimization**: Kompresi foto cerdas berbasis WebP di browser (~50KB) yang bekerja 100% gratis pada Firebase Spark Plan tanpa memerlukan kartu kredit.
 
-3. **🤖 Agent AI Chef (Asisten Dapur AI)**: 
+3. **🌶️ Chef Rasa (Asisten Dapur AI Resepedia)**: 
    - Drawer chat berbasis Google Gemini 3.5 Flash-Lite (jawaban dikumpulkan di server agar failover antar-kunci bersih) (`/api/chat`) untuk tanya bumbu pengganti, tips teknik, dan ide menu dari bahan di kulkas.
-   - Kontekstual: tombol di navbar & beranda, tombol melayang "Tanya AI Chef", serta tombol "Tanya AI Chef tentang resep ini" di halaman detail resep.
-   - Membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma; kunci pertama dipakai sampai kuotanya habis lalu otomatis pindah ke berikutnya) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi). Tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Agent AI Chef belum dikonfigurasi.
+   - Kontekstual: tombol di navbar & beranda, tombol melayang "Tanya Chef Rasa" (maskot cabai bertopi koki), serta tombol "Tanya Chef Rasa tentang resep ini" di halaman detail resep.
+   - Membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma; kunci pertama dipakai sampai kuotanya habis lalu otomatis pindah ke berikutnya) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi). Tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Chef Rasa belum dikonfigurasi.
 
 4. **🛡️ Panel Admin (`/admin`)**:
    - Login admin email + kata sandi (terpisah dari login Google pengguna), dengan gerbang server `verifyIdToken` + daftar `ADMIN_EMAILS`.
@@ -123,7 +123,7 @@ Salin berkas `.env.example` ke `.env.local`:
 ```bash
 cp .env.example .env.local
 ```
-Lengkapi konfigurasi Firebase, panel admin, dan Agent AI Chef (lihat `.env.example`). Untuk Agent AI Chef, tambahkan `GEMINI_API_KEYS` (beberapa kunci dari Google AI Studio dipisah koma, failover otomatis saat kuota kunci pertama habis) atau `GEMINI_API_KEY` tunggal di `.env.local` dan di Vercel Environment Variables untuk produksi — jangan commit kunci asli:
+Lengkapi konfigurasi Firebase, panel admin, dan Chef Rasa (lihat `.env.example`). Untuk Chef Rasa, tambahkan `GEMINI_API_KEYS` (beberapa kunci dari Google AI Studio dipisah koma, failover otomatis saat kuota kunci pertama habis) atau `GEMINI_API_KEY` tunggal di `.env.local` dan di Vercel Environment Variables untuk produksi — jangan commit kunci asli:
 ```env
 # Firebase Client SDK
 NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSy...

@@ -186,3 +186,54 @@
     input, select, textarea { font-size: 1rem !important; }
   }
 }
+
+/* Chef Rasa — animasi maskot & chat AI */
+@keyframes chef-rasa-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes chef-rasa-pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  70% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+@keyframes chef-rasa-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+@keyframes chef-rasa-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+@keyframes chef-rasa-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes chef-rasa-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes chef-rasa-shine {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  55%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+@keyframes chef-rasa-online {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 124, 89, 0.55); }
+  60% { box-shadow: 0 0 0 5px rgba(74, 124, 89, 0); }
+}
+.chef-rasa-float { animation: chef-rasa-float 3.2s ease-in-out infinite; }
+.chef-rasa-pulse-ring { animation: chef-rasa-pulse-ring 2.4s ease-out infinite; }
+.chef-rasa-twinkle { animation: chef-rasa-twinkle 1.8s ease-in-out infinite; }
+.chef-rasa-wiggle-slow { animation: chef-rasa-wiggle 3.6s ease-in-out infinite; transform-origin: 50% 85%; }
+.group:hover .chef-rasa-wiggle-hover { animation: chef-rasa-wiggle 0.55s ease-in-out 2; transform-origin: 50% 85%; }
+.chef-rasa-pop-in { animation: chef-rasa-pop-in 0.32s ease-out both; }
+.chef-rasa-typing-dot { animation: chef-rasa-typing 1.15s ease-in-out infinite; }
+.chef-rasa-shine { animation: chef-rasa-shine 3.8s ease-in-out infinite; }
+.chef-rasa-online { animation: chef-rasa-online 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .chef-rasa-float, .chef-rasa-pulse-ring, .chef-rasa-twinkle,
+  .chef-rasa-wiggle-slow, .group:hover .chef-rasa-wiggle-hover,
+  .chef-rasa-pop-in, .chef-rasa-typing-dot, .chef-rasa-shine,
+  .chef-rasa-online { animation: none !important; }
+}

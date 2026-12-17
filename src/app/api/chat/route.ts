@@ -162,13 +162,13 @@ export async function POST(req: NextRequest) {
   const apiKeys = getApiKeys();
   if (apiKeys.length === 0) {
     return jsonError(
-      'Agent AI Chef belum dikonfigurasi di server. Silakan coba lagi setelah pengelola Resepedia memasang GEMINI_API_KEY.',
+      'Chef Rasa belum dikonfigurasi di server. Silakan coba lagi setelah pengelola Resepedia memasang GEMINI_API_KEY.',
       500
     );
   }
 
   const contextPrompt = buildContextPrompt(payload.currentRecipeContext);
-  const systemInstruction = `Kamu adalah Agent AI Chef, juga disebut Chef Resepedia AI — koki ahli dan ensiklopedis masakan Nusantara serta dunia di aplikasi Resepedia.
+  const systemInstruction = `Kamu adalah Chef Rasa, Asisten Dapur AI Resepedia — koki ahli dan ensiklopedis masakan Nusantara serta dunia di aplikasi Resepedia.
 Tujuanmu membantu pengguna memasak dengan ramah, informatif, dan praktis.
 
 ATURAN FORMATTING:
@@ -259,14 +259,14 @@ ATURAN FORMATTING:
         continue;
       }
       return jsonError(
-        'Maaf, Agent AI Chef sedang tidak bisa dihubungi. Silakan coba kembali sesaat lagi.',
+        'Maaf, Chef Rasa sedang tidak bisa dihubungi. Silakan coba kembali sesaat lagi.',
         500
       );
     }
   }
 
   return jsonError(
-    'Maaf, Agent AI Chef sedang tidak bisa dihubungi. Silakan coba kembali sesaat lagi.',
+    'Maaf, Chef Rasa sedang tidak bisa dihubungi. Silakan coba kembali sesaat lagi.',
     500
   );
 }

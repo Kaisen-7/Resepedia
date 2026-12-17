@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Clock,
   Flame,
@@ -24,7 +25,6 @@ import {
   Search,
   Check,
   Zap,
-  Sparkles,
 } from 'lucide-react';
 import { Recipe, Comment } from '@/types';
 import PortionScaler from './PortionScaler';
@@ -327,11 +327,13 @@ export default function RecipeDetailClient({
               playClickSound();
               openAI(recipe);
             }}
-            className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D99B26] hover:bg-[#C98A1B] text-[#2C1E16] font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
-            title={language === 'en' ? 'Ask AI Chef about this recipe' : 'Tanya AI Chef tentang resep ini'}
+            className="group inline-flex min-h-11 items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F3D9B8] to-[#D99B26] hover:-translate-y-0.5 hover:shadow-[3px_4px_0px_#2C1E16] text-[#2C1E16] font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-all duration-200 active:scale-95"
+            title={language === 'en' ? 'Ask Chef Rasa about this recipe' : 'Tanya Chef Rasa tentang resep ini'}
           >
-            <Sparkles className="w-4 h-4 shrink-0" />
-            <span>{language === 'en' ? 'Ask AI Chef about this recipe' : 'Tanya AI Chef tentang resep ini'}</span>
+            <span className="chef-rasa-wiggle-hover relative block w-8 h-8 rounded-full overflow-hidden border-2 border-[#2C1E16] bg-[#F6EFE2] shrink-0">
+              <Image src="/chef-rasa.png" alt="" width={512} height={512} className="w-full h-full object-cover" />
+            </span>
+            <span>{language === 'en' ? 'Ask Chef Rasa about this recipe' : 'Tanya Chef Rasa tentang resep ini'}</span>
           </button>
 
           <button
