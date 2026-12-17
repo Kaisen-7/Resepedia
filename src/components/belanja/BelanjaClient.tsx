@@ -7,8 +7,6 @@ import {
   Plus,
   Trash2,
   CheckCircle2,
-  Circle,
-  ListChecks,
   ArrowRight,
   Store,
   Scroll,
@@ -193,76 +191,86 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
     totalAllItems > 0 ? Math.round((totalChecked / totalAllItems) * 100) : 0;
 
   return (
-    <div className="max-w-4xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#5C3A21]/20 pb-5 sm:pb-6">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]">
-              <ShoppingBag className="w-4 h-4" />
-            </span>
-            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#2C1E16] dark:text-[#F6EFE2]">
+    <div className="max-w-4xl mx-auto w-full min-w-0 px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+      {/* Header editorial */}
+      <header>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div className="min-w-0">
+            <p className="archive-kicker flex items-center gap-2">
+              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              {language === 'en' ? 'Shopping List' : 'Daftar Belanja'}
+            </p>
+            <h1 className="type-h2 mt-2">
               {language === 'en' ? 'Archipelago Market Basket' : 'Bakul Belanja Pasar'}
             </h1>
-          </div>
-          <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
-            {language === 'en'
-              ? 'Organized checklist for your trip to traditional market stalls'
-              : 'Daftar belanja taktis yang otomatis terkumpul dari gulungan resep Anda'}
-          </p>
-        </div>
-
-        {totalChecked > 0 && (
-          <button
-            onClick={handleClearChecked}
-            className="w-full sm:w-auto min-h-11 px-4 py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#B83B2B] hover:text-white text-[#B83B2B] border-2 border-[#5C3A21]/40 text-xs font-black shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 transition-colors flex items-center justify-center gap-1.5"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>
+            <p className="type-lede text-on-surface-variant mt-2 max-w-2xl">
               {language === 'en'
-                ? `Clear (${totalChecked}) Bought`
-                : `Hapus (${totalChecked}) Terbeli`}
-            </span>
-          </button>
-        )}
-      </div>
+                ? 'Organized checklist for your trip to traditional market stalls'
+                : 'Daftar belanja taktis yang otomatis terkumpul dari gulungan resep Anda'}
+            </p>
+          </div>
+
+          {totalChecked > 0 && (
+            <button
+              onClick={handleClearChecked}
+              className="btn-secondary w-full sm:w-auto shrink-0 text-sm text-[#B83B2B] dark:text-[#F0937F]"
+            >
+              <Trash2 className="w-4 h-4" aria-hidden="true" />
+              <span>
+                {language === 'en'
+                  ? `Clear (${totalChecked}) Bought`
+                  : `Hapus (${totalChecked}) Terbeli`}
+              </span>
+            </button>
+          )}
+        </div>
+        <div className="archive-rule mt-6" aria-hidden="true" />
+      </header>
 
       {/* Progress & Stalls View Switch */}
-      <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-5 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[4px_4px_0px_#2C1E16] space-y-3">
+      <div className="card-archive p-4 sm:p-6 space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2 text-xs">
-          <span className="font-bold text-[#2C1E16] dark:text-[#F6EFE2]">
+          <span className="font-bold text-sm">
             {language === 'en' ? 'Basket Progress' : 'Kesiapan Belanja'}:{' '}
-            <span className="font-mono text-[#C85A32]">
+            <span className="font-mono text-primary">
               {totalChecked} / {totalAllItems} {language === 'en' ? 'Items' : 'Bahan'}
             </span>
           </span>
-          <span className="font-mono font-black text-xs text-[#4A7C59]">
+          <span className="font-display font-bold text-xl text-secondary">
             {progressPercent}%
           </span>
         </div>
 
-        <div className="w-full h-2.5 rounded-full bg-[#EFE4CE] dark:bg-[#1C1410] border border-[#5C3A21]/30 overflow-hidden">
+        <div
+          className="w-full h-3 rounded-full bg-surface-container overflow-hidden"
+          role="progressbar"
+          aria-valuenow={progressPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={language === 'en' ? 'Basket progress' : 'Kesiapan belanja'}
+        >
           <div
-            className="h-full bg-[#4A7C59] transition-all duration-300"
+            className="h-full rounded-full bg-secondary transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
         {/* View Mode Toggle: Per Recipe vs Per Market Stall */}
-        <div className="pt-2 flex items-center justify-between flex-wrap gap-2 border-t border-[#5C3A21]/20">
-          <span className="text-[11px] font-bold text-[#5C3A21] dark:text-[#D9C8AA]">
+        <div className="pt-3 flex items-center justify-between flex-wrap gap-2 border-t border-outline-variant">
+          <span className="archive-kicker text-on-surface-variant">
             {language === 'en' ? 'Grouping Mode' : 'Mode Tampilan'}:
           </span>
-          <div className="flex items-center gap-1.5 bg-[#EFE4CE] dark:bg-[#1C1410] p-1 rounded-xl border border-[#5C3A21]/40 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 bg-surface-container p-1.5 rounded-full w-full sm:w-auto">
             <button
               onClick={() => {
                 playClickSound();
                 setViewMode('recipe');
               }}
-              className={`flex-1 min-h-11 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              aria-pressed={viewMode === 'recipe'}
+              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors flex items-center justify-center gap-1.5 ${
                 viewMode === 'recipe'
-                  ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
-                  : 'text-[#5C3A21] dark:text-[#D9C8AA]'
+                  ? 'bg-primary text-on-primary shadow-soft'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
               <Scroll className="w-3.5 h-3.5" />
@@ -273,10 +281,11 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                 playClickSound();
                 setViewMode('market');
               }}
-              className={`flex-1 min-h-11 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              aria-pressed={viewMode === 'market'}
+              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors flex items-center justify-center gap-1.5 ${
                 viewMode === 'market'
-                  ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
-                  : 'text-[#5C3A21] dark:text-[#D9C8AA]'
+                  ? 'bg-primary text-on-primary shadow-soft'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
               <Store className="w-3.5 h-3.5" />
@@ -289,7 +298,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
       {/* Add Custom Ingredient Form */}
       <form
         onSubmit={handleAddCustom}
-        className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-2 border-[#5C3A21]/40 shadow-[3px_3px_0px_#2C1E16]"
+        className="card-archive flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-3 sm:p-4"
       >
         <input
           type="text"
@@ -300,7 +309,8 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
               ? 'Add extra item (e.g. eggs, frying oil)...'
               : 'Tambah bahan tambahan (misal: telur, minyak goreng)...'
           }
-          className="flex-1 min-w-0 w-full min-h-12 bg-[#EFE4CE]/50 dark:bg-[#1C1410] px-3 py-2 rounded-xl text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 border border-[#5C3A21]/30 focus:outline-none focus:border-[#C85A32]"
+          aria-label={language === 'en' ? 'Item name' : 'Nama bahan'}
+          className="input-archive flex-1 min-w-0 min-h-12 text-sm"
         />
         <input
           type="text"
@@ -309,12 +319,13 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
           placeholder={
             language === 'en' ? 'Amount (e.g. 1 kg)' : 'Jumlah (misal: 1 kg)'
           }
-          className="w-full sm:w-36 min-h-12 bg-[#EFE4CE]/50 dark:bg-[#1C1410] px-3 py-2 rounded-xl text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 border border-[#5C3A21]/30 focus:outline-none focus:border-[#C85A32]"
+          aria-label={language === 'en' ? 'Amount' : 'Jumlah'}
+          className="input-archive sm:w-36 min-h-12 text-sm"
         />
         <button
           type="submit"
           disabled={!customName.trim()}
-          className="w-full sm:w-auto min-h-12 px-4 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-bold hover:bg-[#A64422] disabled:opacity-40 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 flex items-center justify-center gap-1 shrink-0"
+          className="btn-primary w-full sm:w-auto min-h-12 text-sm disabled:opacity-40 shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{t('Tambah')}</span>
@@ -327,56 +338,70 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
           {activeGroups.map((group, gIdx) => (
             <div
               key={gIdx}
-              className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[4px_4px_0px_#2C1E16] overflow-hidden"
+              className="card-archive overflow-hidden"
             >
-              <div className="p-3.5 sm:p-4 bg-[#EFE4CE] dark:bg-[#2C1E16] border-b-2 border-[#5C3A21]/40 flex items-center justify-between">
+              <div className="px-4 sm:px-5 py-3.5 bg-surface-container/60 border-b border-outline-variant flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <h3 className="font-display font-black text-xs sm:text-base text-[#2C1E16] dark:text-[#F6EFE2] truncate">
+                  <h3 className="font-display font-bold text-base sm:text-lg truncate">
                     {group.title}
                   </h3>
                   {group.isComplete && (
-                    <span className="px-2 py-0.5 rounded-md bg-[#4A7C59] text-white text-[10px] font-black border border-[#2C1E16] shrink-0">
+                    <span className="stamp-label text-secondary shrink-0">
                       ✓ {language === 'en' ? 'Complete' : 'Lengkap'}
                     </span>
                   )}
                 </div>
-                <span className="font-mono text-xs font-bold text-[#8C6239] shrink-0 ml-2">
+                <span className="font-mono text-sm font-bold text-on-surface-variant shrink-0">
                   {group.checked}/{group.total}
                 </span>
               </div>
 
-              <div className="p-2 sm:p-4 divide-y divide-[#5C3A21]/15">
+              <div className="px-2 sm:px-3 py-1.5 divide-y divide-outline-variant/60">
                 {group.list.map((item) => (
                   <div
                     key={item.id}
                     onClick={() => handleToggleCheck(item)}
-                    className="min-h-14 py-2 px-2 flex items-center justify-between gap-2 hover:bg-[#EFE4CE]/50 dark:hover:bg-[#2C1E16]/50 rounded-xl transition-colors cursor-pointer"
+                    className="min-h-14 py-1.5 px-1.5 flex items-center justify-between gap-1 hover:bg-surface-container/50 rounded-xl transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <button
                         type="button"
-                        aria-label="Tandai bahan"
-                        className={`w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 ${
+                        aria-pressed={item.checked}
+                        aria-label={
                           item.checked
-                            ? 'bg-[#4A7C59] border-[#2C1E16] text-white'
-                            : 'bg-white dark:bg-[#2C1E16] border-[#5C3A21]/50 text-transparent'
-                        }`}
+                            ? language === 'en'
+                              ? `Mark ${item.name} as not bought`
+                              : `Tandai ${item.name} belum dibeli`
+                            : language === 'en'
+                              ? `Mark ${item.name} as bought`
+                              : `Tandai ${item.name} sudah dibeli`
+                        }
+                        className="w-11 h-11 grid place-items-center shrink-0 rounded-full"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span
+                          aria-hidden="true"
+                          className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-colors ${
+                            item.checked
+                              ? 'bg-secondary border-secondary text-on-secondary'
+                              : 'bg-surface-container-lowest border-outline text-transparent'
+                          }`}
+                        >
+                          <CheckCircle2 className="w-4 h-4" />
+                        </span>
                       </button>
 
                       <div className="min-w-0 flex-1">
                         <span
-                          className={`text-xs sm:text-sm font-bold block truncate ${
+                          className={`text-sm sm:text-base font-semibold block truncate ${
                             item.checked
-                              ? 'line-through text-[#8C6239] opacity-60'
-                              : 'text-[#2C1E16] dark:text-[#F6EFE2]'
+                              ? 'line-through decoration-2 decoration-secondary text-on-surface-variant opacity-70'
+                              : ''
                           }`}
                         >
                           {item.name}
                         </span>
                         {item.detail && (
-                          <span className="text-[11px] font-mono text-[#C85A32] block truncate">
+                          <span className={`text-xs font-mono block truncate ${item.checked ? 'text-on-surface-variant line-through opacity-70' : 'text-primary'}`}>
                             {item.detail}
                           </span>
                         )}
@@ -389,9 +414,9 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                         e.stopPropagation();
                         handleDeleteItem(item.id);
                       }}
-                      className="w-11 h-11 grid place-items-center text-[#8C6239] hover:text-[#B83B2B] transition-colors shrink-0"
+                      className="w-11 h-11 grid place-items-center rounded-full text-on-surface-variant hover:text-[#B83B2B] dark:hover:text-[#F0937F] transition-colors shrink-0"
                       title={language === 'en' ? 'Delete' : 'Hapus'}
-                      aria-label="Hapus bahan"
+                      aria-label={language === 'en' ? `Delete ${item.name}` : `Hapus ${item.name}`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -402,14 +427,14 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 sm:py-20 px-4 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-dashed border-[#5C3A21]/40 space-y-3">
-          <div className="w-12 h-12 rounded-xl bg-[#EFE4CE] text-[#C85A32] flex items-center justify-center mx-auto border border-[#5C3A21]/30">
-            <ShoppingBag className="w-6 h-6" />
+        <div className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
+          <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center mx-auto">
+            <ShoppingBag className="w-8 h-8" aria-hidden="true" />
           </div>
-          <h3 className="font-display font-bold text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2]">
+          <h3 className="type-h3">
             {language === 'en' ? 'Market basket is empty' : 'Bakul belanja Anda masih kosong'}
           </h3>
-          <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA] max-w-sm mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-on-surface-variant max-w-md mx-auto leading-relaxed">
             {language === 'en'
               ? 'Add ingredients from recipe scroll details to build your traditional market list.'
               : 'Buka lembar resep apa pun dan klik "Masukkan Semua ke Daftar Belanja" untuk mencatat bahan masakan.'}
@@ -417,7 +442,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
           <Link
             href="/eksplorasi"
             onClick={() => playClickSound()}
-            className="inline-flex min-h-11 items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            className="btn-primary text-sm"
           >
             <span>{language === 'en' ? 'Explore Recipe Scrolls' : 'Jelajahi Gulungan Resep'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

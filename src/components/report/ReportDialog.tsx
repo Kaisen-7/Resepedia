@@ -122,16 +122,18 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
       aria-label={en ? 'Report content' : 'Laporkan konten'}
     >
       <div
-        className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#FCF9F2] dark:bg-[#241912] border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] pb-[env(safe-area-inset-bottom)]"
+        className="card-archive w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-t-[1.25rem] sm:rounded-2xl shadow-lift pb-[env(safe-area-inset-bottom)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 p-4 sm:p-5 bg-[#EFE4CE] dark:bg-[#2C1E16] border-b-2 border-[#5C3A21]/30">
-          <h2 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2 min-w-0">
-            <span className="w-9 h-9 shrink-0 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border-2 border-[#2C1E16]">
-              <Flag className="w-4 h-4" />
+        <div className="flex items-center justify-between gap-3 p-4 sm:p-5 bg-surface-container-low border-b border-outline-variant">
+          <h2 className="type-h3 text-lg flex items-center gap-2.5 min-w-0">
+            <span className="w-10 h-10 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center">
+              <Flag className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="truncate">
+            <span className="min-w-0">
+              <span className="archive-kicker block">{en ? 'Content Report' : 'Laporan Konten'}</span>
+              <span className="block truncate">
               {target.type === 'comment'
                 ? en
                   ? 'Report this comment'
@@ -139,13 +141,15 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                 : en
                   ? 'Report this recipe'
                   : 'Laporkan resep ini'}
+              </span>
             </span>
           </h2>
           <button
             type="button"
+            autoFocus
             onClick={onClose}
             aria-label={en ? 'Close' : 'Tutup'}
-            className="w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-[#F6EFE2] dark:bg-[#422B1D] text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/50 active:translate-y-0.5"
+            className="w-11 h-11 shrink-0 grid place-items-center rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -153,26 +157,26 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
 
         <div className="p-4 sm:p-5 space-y-4">
           {target.recipeTitle && (
-            <p className="text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] break-words">
+            <p className="text-sm text-on-surface-variant break-words">
               {en ? 'Recipe: ' : 'Resep: '}
-              <span className="text-[#2C1E16] dark:text-[#F6EFE2]">{target.recipeTitle}</span>
+              <span className="font-bold text-on-surface">{target.recipeTitle}</span>
             </p>
           )}
           {target.type === 'comment' && target.commentText && (
-            <blockquote className="text-xs italic text-[#5C3A21] dark:text-[#D9C8AA] bg-[#EFE4CE] dark:bg-[#2C1E16] border-l-4 border-[#C85A32] rounded-r-xl px-3 py-2.5 break-words line-clamp-3">
+            <blockquote className="text-sm italic text-on-surface-variant bg-surface-container border-l-4 border-primary rounded-r-xl px-3.5 py-2.5 break-words line-clamp-3">
               “{target.commentText.slice(0, 200)}”
             </blockquote>
           )}
 
           {authLoading ? (
-            <p className="text-sm font-bold text-[#8C6239] text-center py-4">
+            <p className="text-sm font-semibold text-on-surface-variant text-center py-4" role="status">
               {en ? 'Checking your sign-in…' : 'Memeriksa status masuk…'}
             </p>
           ) : !user ? (
             /* Tamu: ajakan login ramah mengikuti pola login Google existing,
                tanpa redirect paksa. */
             <div className="space-y-3 text-center py-1">
-              <p className="text-sm text-[#5C3A21] dark:text-[#D9C8AA] leading-relaxed">
+              <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
                 {en
                   ? 'Please sign in first so we know who sent the report and can follow up. It only takes a moment.'
                   : 'Masuk dulu ya, agar kami tahu siapa pengirim laporan dan bisa menindaklanjutinya. Sebentar saja kok.'}
@@ -183,14 +187,14 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                   playClickSound();
                   signInWithGoogle();
                 }}
-                className="w-full min-h-12 px-5 py-3 rounded-xl bg-[#C85A32] hover:bg-[#A64422] text-white font-black text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+                className="btn-primary w-full min-h-12 text-sm"
               >
                 {en ? 'Sign in with Google' : 'Masuk dengan Google'}
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full min-h-11 px-5 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#2C1E16] dark:text-[#F6EFE2] font-black text-xs border-2 border-[#5C3A21]/50 active:translate-y-0.5"
+                className="btn-secondary w-full text-sm"
               >
                 {en ? 'Maybe later' : 'Nanti saja'}
               </button>
@@ -198,7 +202,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
           ) : (
             <>
               <fieldset className="space-y-2">
-                <legend className="text-xs font-black uppercase tracking-wide text-[#8C6239] mb-1">
+                <legend className="archive-kicker mb-2">
                   {en ? 'Reason' : 'Alasan laporan'}
                 </legend>
                 {REASONS.map((r) => {
@@ -206,10 +210,10 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                   return (
                     <label
                       key={r.id}
-                      className={`flex min-h-11 items-center gap-2.5 px-3.5 py-2.5 rounded-xl border-2 text-sm font-bold cursor-pointer transition-colors ${
+                      className={`flex min-h-12 items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-sm font-semibold cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-primary/40 ${
                         selected
-                          ? 'bg-[#C85A32]/10 border-[#C85A32] text-[#2C1E16] dark:text-[#F6EFE2]'
-                          : 'bg-[#EFE4CE] dark:bg-[#2C1E16] border-[#5C3A21]/30 text-[#5C3A21] dark:text-[#D9C8AA]'
+                          ? 'bg-primary-fixed border-primary text-on-surface'
+                          : 'bg-surface-container-low border-outline-variant text-on-surface-variant hover:border-outline'
                       }`}
                     >
                       <input
@@ -218,7 +222,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                         value={r.id}
                         checked={selected}
                         onChange={() => setReasonChoice(r.id)}
-                        className="w-4 h-4 shrink-0 accent-[#C85A32]"
+                        className="w-5 h-5 shrink-0 accent-[#A64422]"
                       />
                       {en ? r.en : r.id}
                     </label>
@@ -229,7 +233,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="report-detail"
-                  className="text-xs font-black uppercase tracking-wide text-[#8C6239] block"
+                  className="archive-kicker block"
                 >
                   {en ? 'Extra details (optional)' : 'Detail tambahan (opsional)'}
                 </label>
@@ -244,9 +248,9 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                       ? 'Tell us briefly what is wrong…'
                       : 'Ceritakan singkat apa yang bermasalah…'
                   }
-                  className="w-full p-3.5 rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/40 text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
+                  className="input-archive text-sm"
                 />
-                <p className="text-[11px] font-bold text-[#8C6239] text-right">
+                <p className="text-xs font-mono text-on-surface-variant text-right">
                   {reasonText.length}/500
                 </p>
               </div>
@@ -256,7 +260,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                   type="button"
                   onClick={onClose}
                   disabled={isSubmitting}
-                  className="flex-1 min-h-11 px-4 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#2C1E16] dark:text-[#F6EFE2] font-black text-sm border-2 border-[#5C3A21]/50 disabled:opacity-50 active:translate-y-0.5"
+                  className="btn-secondary flex-1 min-h-12 text-sm disabled:opacity-50"
                 >
                   {en ? 'Cancel' : 'Batal'}
                 </button>
@@ -264,7 +268,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                   type="button"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
-                  className="flex-1 min-h-11 px-4 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#A64422] text-white font-black text-sm border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] disabled:opacity-50 active:translate-y-0.5 inline-flex items-center justify-center gap-2"
+                  className="btn-primary flex-1 min-h-12 text-sm disabled:opacity-50"
                 >
                   <Flag className="w-4 h-4" />
                   {isSubmitting

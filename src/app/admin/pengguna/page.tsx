@@ -54,7 +54,7 @@ export default function AdminUsersPage() {
 
       <form
         onSubmit={handleSearch}
-        className="flex items-center gap-2 rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] px-3 shadow-[3px_3px_0px_#2C1E16]"
+        className="flex items-center gap-2 rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] px-3 shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]"
       >
         <Search className="w-4 h-4 text-[#8C6239] shrink-0" />
         <input
@@ -79,11 +79,11 @@ export default function AdminUsersPage() {
       )}
 
       {loading ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <p className="font-display font-black text-xl">Memuat pengguna…</p>
         </div>
       ) : users.length === 0 ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <p className="font-display font-black text-xl">Tidak ada pengguna yang cocok</p>
           <p className="text-sm font-bold text-[#8C6239] mt-1">Coba kata kunci lain.</p>
         </div>
@@ -91,7 +91,7 @@ export default function AdminUsersPage() {
         <>
         <div className="md:hidden space-y-3">
           {users.map((u) => (
-            <article key={u.id} className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[4px_4px_0px_#2C1E16] space-y-3">
+            <article key={u.id} className="rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] space-y-3">
               <div className="min-w-0">
                 <h2 className="font-bold break-words">{u.displayName}</h2>
                 {u.role === 'admin' && <span className="inline-block mt-1 text-[10px] font-black uppercase tracking-wider bg-[#C85A32]/15 text-[#C85A32] border border-[#C85A32]/50 rounded px-1.5 py-0.5">Admin</span>}
@@ -107,7 +107,7 @@ export default function AdminUsersPage() {
           ))}
           <p className="text-xs font-bold text-[#8C6239]">Menampilkan {users.length} pengguna (maksimal 100 terbaru).</p>
         </div>
-        <div className="hidden md:block rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
+        <div className="hidden md:block rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm min-w-[720px]">
               <thead>

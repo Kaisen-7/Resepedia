@@ -5,9 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Compass,
-  Bookmark,
-  ShoppingBag,
   Plus,
   Search,
   User,
@@ -17,7 +14,6 @@ import {
   BookOpen,
   Volume2,
   VolumeX,
-  Award,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -25,6 +21,10 @@ import { useAI } from '@/contexts/AIContext';
 import SpiceAlmanacDrawer from '@/components/recipe/SpiceAlmanacDrawer';
 import { isSoundEnabled, setSoundEnabled, playClickSound } from '@/lib/utils/sound-effects';
 import { getLocalMastery, UserMastery } from '@/lib/utils/mastery-storage';
+
+/* Tombol ikon chrome: satu ukuran (44px), satu bahasa visual di semua aksi. */
+const iconButtonClass =
+  'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -118,41 +118,40 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#F6EFE2]/95 dark:bg-[#1C1410]/95 backdrop-blur-md border-b-2 border-[#5C3A21]/30 dark:border-[#8C6239]/40 shadow-[0px_4px_0px_rgba(44,30,22,0.06)]'
-            : 'bg-[#F6EFE2] dark:bg-[#1C1410] border-b border-[#5C3A21]/20'
+        className={`sticky top-0 z-40 border-b border-outline-variant bg-surface/90 backdrop-blur-md transition-shadow duration-300 ${
+          isScrolled ? 'shadow-soft' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2 min-h-16 sm:h-20 py-1.5 sm:py-0">
-            {/* Brand Logo - Papan Nama Kedai */}
+        <div className="container-archive">
+          <div className="flex min-h-16 items-center justify-between gap-2 py-1.5 sm:h-[4.5rem] sm:py-0">
+            {/* Kop arsip: logo + wordmark Fraunces */}
             <Link
               href="/"
               onClick={() => playClickSound()}
-              className="flex items-center gap-2 group shrink min-w-0 min-h-11"
+              className="group flex min-h-11 min-w-0 shrink items-center gap-2.5"
             >
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform group-hover:scale-105 overflow-hidden">
+              <span className="block h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-outline-variant">
                 <Image
                   src="/logo.png"
                   alt="Logo Resepedia"
                   width={512}
                   height={512}
-                  className="w-full h-full object-cover"
+                  sizes="44px"
+                  className="h-full w-full object-cover"
                 />
-              </div>
-              <div>
-                <span className="font-display font-black text-lg sm:text-2xl truncate tracking-tight text-[#2C1E16] dark:text-[#F6EFE2]">
+              </span>
+              <span className="min-w-0">
+                <span className="font-display block truncate text-xl font-extrabold leading-none tracking-tight text-on-surface sm:text-2xl">
                   Resepedia
                 </span>
-                <span className="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-[#C85A32] dark:text-[#E26E45] -mt-1">
-                  {language === 'en' ? 'Archipelago Tavern' : 'Kedai Kuliner Nusantara'}
+                <span className="mt-1 hidden font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary sm:block">
+                  {language === 'en' ? 'Archipelago Kitchen Archive' : 'Arsip Dapur Nusantara'}
                 </span>
-              </div>
+              </span>
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-1.5 bg-[#EFE4CE] dark:bg-[#2C1E16] p-1.5 rounded-2xl border-2 border-[#5C3A21]/50 dark:border-[#8C6239]/50 shadow-[2px_2px_0px_#2C1E16]">
+            {/* Menu teks editorial, indikator aktif garis bawah terracotta */}
+            <nav aria-label={language === 'en' ? 'Main' : 'Utama'} className="hidden items-center gap-1 md:flex">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
@@ -160,50 +159,56 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => playClickSound()}
-                    className={`px-3.5 lg:px-4 min-h-11 inline-flex items-center rounded-xl text-xs font-bold transition-all ${
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`group relative inline-flex min-h-11 items-center px-3 text-sm transition-colors lg:px-3.5 ${
                       isActive
-                        ? 'bg-[#C85A32] text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-                        : 'text-[#5C3A21] dark:text-[#D9C8AA] hover:text-[#2C1E16] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D]'
+                        ? 'font-bold text-primary'
+                        : 'font-semibold text-on-surface-variant hover:text-on-surface'
                     }`}
                   >
                     {link.name}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-primary transition-transform duration-200 lg:inset-x-3.5 ${
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
+                    />
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Right Action Icons */}
-            <div className="flex items-center gap-1 sm:gap-2">
-              {/* Search Trigger */}
+            {/* Aksi kanan — semua 44px */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 onClick={() => {
                   playClickSound();
                   setIsSearchOpen(true);
                 }}
-                className="min-w-11 min-h-11 sm:min-h-11 p-2 sm:px-3 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] text-xs font-bold border-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 hover:border-[#5C3A21] transition-colors shrink-0 flex items-center justify-center"
-                title={language === 'en' ? 'Search scrolls' : 'Cari Resep'}
-                aria-label="Cari Resep"
+                className={`${iconButtonClass} xl:px-4`}
+                title={language === 'en' ? 'Search recipes' : 'Cari Resep'}
+                aria-label={language === 'en' ? 'Search recipes' : 'Cari Resep'}
               >
-                <Search className="w-4 h-4 text-[#8C6239]" />
-                <span className="hidden xl:inline text-[#8C6239] ml-1.5">
-                  {language === 'en' ? 'Search scrolls...' : 'Cari gulungan...'}
+                <Search className="h-[18px] w-[18px]" />
+                <span className="hidden xl:inline">
+                  {language === 'en' ? 'Search recipes…' : 'Cari resep…'}
                 </span>
-                <kbd className="hidden xl:inline ml-1 px-1.5 py-0.5 text-[10px] font-mono bg-[#E2D1B0] dark:bg-[#422B1D] rounded text-[#5C3A21] dark:text-[#E2D1B0]">
+                <kbd className="hidden rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant xl:inline">
                   ⌘K
                 </kbd>
               </button>
 
-              {/* Kitab Rempah & Almanak Substitusi (Zero AI, Pure Craft) */}
+              {/* Kitab Rempah & Almanak Substitusi */}
               <button
                 onClick={() => {
                   playClickSound();
                   setIsAlmanacOpen(true);
                 }}
-                className="hidden sm:flex min-w-11 min-h-11 items-center justify-center gap-1.5 p-2 sm:px-3.5 rounded-xl bg-[#4A7C59] text-white hover:bg-[#365C41] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
+                className={`${iconButtonClass} hidden hover:border-secondary hover:text-secondary sm:inline-flex xl:px-4`}
                 title={language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah & Substitusi'}
-                aria-label="Kitab Rempah"
+                aria-label={language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}
               >
-                <BookOpen className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <BookOpen className="h-[18px] w-[18px]" />
                 <span className="hidden xl:inline">
                   {language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}
                 </span>
@@ -215,123 +220,146 @@ export default function Navbar() {
                   playClickSound();
                   openAI();
                 }}
-                className="group hidden sm:flex min-w-11 min-h-11 items-center justify-center gap-1.5 p-1.5 sm:pr-3.5 rounded-full bg-gradient-to-r from-[#F3D9B8] to-[#D99B26] text-[#2C1E16] hover:-translate-y-0.5 hover:shadow-[3px_4px_0px_#2C1E16] text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-all duration-200 active:scale-95 shrink-0"
+                className="group hidden h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low p-1 text-sm font-bold text-on-surface transition-colors hover:border-accent sm:inline-flex xl:pr-4"
                 title={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
                 aria-label={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
               >
-                <span className="chef-rasa-wiggle-hover relative block w-8 h-8 rounded-full overflow-hidden border-2 border-[#2C1E16] bg-[#F6EFE2] shrink-0">
-                  <Image src="/chef-rasa.png" alt="" width={512} height={512} className="w-full h-full object-cover" />
+                <span className="chef-rasa-wiggle-hover relative block h-8 w-8 shrink-0 overflow-hidden rounded-full border border-outline-variant bg-surface">
+                  <Image
+                    src="/chef-rasa.png"
+                    alt=""
+                    width={512}
+                    height={512}
+                    sizes="32px"
+                    className="h-full w-full object-cover"
+                  />
                 </span>
                 <span className="hidden xl:inline">Chef Rasa</span>
               </button>
 
-              {/* Add Recipe Button (Always visible) */}
+              {/* Tulis Resep — satu-satunya tombol primer di chrome */}
               <Link
                 href="/resep/tambah"
                 onClick={() => playClickSound()}
-                className="hidden min-[420px]:flex min-w-11 min-h-11 items-center justify-center gap-1 p-2 sm:px-3.5 rounded-xl bg-[#C85A32] text-white hover:bg-[#A64422] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0"
+                className="btn-primary hidden min-[420px]:inline-flex px-3 text-sm xl:px-5"
                 title={t('Tulis Resep')}
                 aria-label={t('Tulis Resep')}
               >
-                <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
+                <Plus className="h-[18px] w-[18px] stroke-[2.5]" />
                 <span className="hidden xl:inline">{t('Tulis Resep')}</span>
               </Link>
 
-              {/* Sound Effects Toggle (Hidden on mobile to save space, visible from sm up) */}
               <button
                 onClick={toggleSound}
-                className="hidden lg:flex min-w-11 min-h-11 items-center justify-center p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
+                className={`${iconButtonClass} hidden lg:inline-flex`}
                 title={soundActive ? 'Matikan Suara SFX' : 'Nyalakan Suara SFX'}
                 aria-label="Toggle Sound Effects"
+                aria-pressed={soundActive}
               >
                 {soundActive ? (
-                  <Volume2 className="w-4 h-4 text-[#4A7C59]" />
+                  <Volume2 className="h-[18px] w-[18px] text-secondary" />
                 ) : (
-                  <VolumeX className="w-4 h-4 text-[#8C6239]" />
+                  <VolumeX className="h-[18px] w-[18px]" />
                 )}
               </button>
 
-              {/* Dark Mode Toggle */}
               <button
                 onClick={toggleDarkMode}
-                className="min-w-11 min-h-11 flex items-center justify-center p-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] border-2 border-[#5C3A21]/30 transition-colors shrink-0"
+                className={iconButtonClass}
                 title="Ganti Suasana (Siang / Malam)"
                 aria-label="Toggle Dark Mode"
+                aria-pressed={isDarkMode}
               >
                 {isDarkMode ? (
-                  <Sun className="w-4 h-4 text-[#D99B26]" />
+                  <Sun className="h-[18px] w-[18px] text-accent" />
                 ) : (
-                  <Moon className="w-4 h-4 text-[#5C3A21]" />
+                  <Moon className="h-[18px] w-[18px]" />
                 )}
               </button>
 
-              {/* Profile / Guild Rank Badge */}
+              {/* Profil / lencana penguasaan */}
               <Link
                 href="/profil"
                 onClick={() => playClickSound()}
-                className="flex items-center gap-1.5 min-w-11 min-h-11 justify-center p-1.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] transition-colors shrink-0"
+                className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low p-1 transition-colors hover:border-primary xl:pr-3"
                 title={mastery ? `${mastery.title} (Level ${mastery.level})` : 'Profil Pengguna'}
                 aria-label="Profil Pengguna"
               >
                 {user?.photoURL ? (
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={user.photoURL}
                     alt={user.displayName || 'Profile'}
-                    className="w-8 h-8 rounded-lg object-cover border border-[#2C1E16]"
+                    className="h-8 w-8 rounded-full border border-outline-variant object-cover"
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-lg bg-[#E2D1B0] dark:bg-[#422B1D] flex items-center justify-center text-[#5C3A21] dark:text-[#E2D1B0]">
-                    <User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  </div>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-container text-on-surface-variant">
+                    <User className="h-4 w-4" />
+                  </span>
                 )}
                 {mastery && (
-                  <div className="hidden xl:flex flex-col pr-1 text-left">
-                    <span className="text-[10px] font-black text-[#C85A32] leading-tight">
+                  <span className="hidden flex-col text-left xl:flex">
+                    <span className="font-mono text-[10px] font-bold leading-tight text-primary">
                       Lv. {mastery.level}
                     </span>
-                    <span className="text-[9px] font-semibold text-[#5C3A21] dark:text-[#D9C8AA] leading-none line-clamp-1">
+                    <span className="line-clamp-1 text-[10px] font-semibold leading-none text-on-surface-variant">
                       {mastery.title}
                     </span>
-                  </div>
+                  </span>
                 )}
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Global Command / Search Modal */}
+        {/* Panel pencarian */}
         {isSearchOpen && (
-          <div className="fixed inset-0 z-50 flex items-start justify-center pt-[max(1rem,env(safe-area-inset-top))] sm:pt-20 px-3 sm:px-4 pb-4 overflow-y-auto bg-black/60 backdrop-blur-sm">
-            <div className="w-full max-w-[min(36rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-[#FCF9F2] dark:bg-[#1C1410] rounded-2xl p-4 shadow-[6px_6px_0px_#2C1E16] border-[3px] border-[#5C3A21] dark:border-[#8C6239]">
-              <form
-                onSubmit={handleSearchSubmit}
-                className="flex items-center gap-3 border-b-2 border-[#5C3A21]/20 dark:border-[#8C6239]/40 pb-3"
-              >
-                <Search className="w-5 h-5 text-[#C85A32]" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={
-                    language === 'en'
-                      ? 'Search recipes, spices (candlenut, ginger, coconut), or regions...'
-                      : 'Cari masakan, bahan (ayam, santan, tahu), atau daerah...'
-                  }
-                  autoFocus
-                  className="flex-1 min-w-0 min-h-11 bg-transparent text-base text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none"
-                />
+          <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-wood-950/60 px-3 pb-4 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-sm sm:px-4 sm:pt-20">
+            <div className="card-archive w-full max-w-[min(36rem,calc(100vw-1.5rem))] overflow-y-auto p-5 sm:p-6">
+              <div className="mb-4 flex items-start justify-between gap-3">
+                <div>
+                  <p className="archive-kicker">
+                    {language === 'en' ? 'Catalog — Search' : 'Katalog — Pencarian'}
+                  </p>
+                  <p className="font-display mt-1.5 text-xl font-bold text-on-surface">
+                    {language === 'en' ? 'Find a recipe' : 'Cari resep'}
+                  </p>
+                </div>
                 <button
                   type="button"
                   onClick={() => setIsSearchOpen(false)}
-                  className="min-w-11 min-h-11 grid place-items-center text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-white rounded-lg shrink-0" aria-label="Tutup pencarian"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+                  aria-label={language === 'en' ? 'Close search' : 'Tutup pencarian'}
                 >
-                  <X className="w-5 h-5" />
+                  <X className="h-5 w-5" />
                 </button>
-              </form>
-              <div className="mt-3 flex items-center justify-between text-xs text-[#8C6239] px-1 font-mono">
-                <span>{language === 'en' ? 'Press Enter to explore' : 'Tekan Enter untuk mencari'}</span>
-                <span>{language === 'en' ? 'Resepedia Grimoire' : 'Katalog Resepedia'}</span>
               </div>
+              <form onSubmit={handleSearchSubmit}>
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={
+                      language === 'en'
+                        ? 'Recipes, spices, or regions…'
+                        : 'Masakan, bahan, atau daerah…'
+                    }
+                    autoFocus
+                    className="input-archive pl-11 text-base"
+                  />
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">
+                    {language === 'en' ? 'Press Enter to explore' : 'Tekan Enter untuk mencari'}
+                  </p>
+                  <button type="submit" className="btn-primary text-sm">
+                    {language === 'en' ? 'Search' : 'Cari'}
+                    <Search className="h-4 w-4" />
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         )}

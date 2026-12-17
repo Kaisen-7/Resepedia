@@ -48,10 +48,10 @@ export default function PortionScaler({
   };
 
   return (
-    <div className="p-3.5 bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-2xl border-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 shadow-[3px_3px_0px_#2C1E16] space-y-3">
+    <div className="p-3.5 bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-2xl border border-[#5C3A21]/30 dark:border-[#8C6239]/50 shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]">
+          <div className="w-8 h-8 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]">
             <Users className="w-4 h-4" />
           </div>
           <div>
@@ -97,7 +97,7 @@ export default function PortionScaler({
               onClick={() => handleSelectPreset(p.mult)}
               className={`min-h-11 py-2 px-1 rounded-xl text-[11px] font-bold text-center border transition-all ${
                 isSelected
-                  ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
+                  ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]'
                   : 'bg-[#FCF9F2] dark:bg-[#241912] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
               }`}
               title={p.desc}

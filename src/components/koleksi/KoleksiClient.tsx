@@ -86,41 +86,44 @@ export default function KoleksiClient({
   }, [allRecipes, cloudAuthoredRecipes, localMyRecipes, currentUserId]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-6 sm:space-y-8 pb-28 md:pb-14">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#5C3A21]/20 pb-5 sm:pb-6">
-        <div>
-          <div className="flex items-center gap-2 text-[#C85A32] font-black text-xs uppercase tracking-wider mb-1">
-            <BookOpen className="w-4 h-4" /> {language === 'en' ? 'Chef Grimoire' : 'Kitab Koleksi Pribadi'}
+    <div className="container-archive pt-8 sm:pt-14 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+      {/* Header editorial */}
+      <header>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div className="min-w-0">
+            <p className="archive-kicker flex items-center gap-2">
+              <BookOpen className="w-4 h-4" aria-hidden="true" />
+              {language === 'en' ? 'Chef Grimoire' : 'Kitab Koleksi Pribadi'}
+            </p>
+            <h1 className="type-h2 mt-2">{t('Koleksi & Resep Saya')}</h1>
+            <p className="type-lede text-on-surface-variant mt-2 max-w-2xl">
+              {t('Akses cepat resep masakan favorit Anda dan kelola resep yang telah Anda bagikan.')}
+            </p>
           </div>
-          <h1 className="font-display font-black text-2xl sm:text-4xl text-[#2C1E16] dark:text-[#F6EFE2]">
-            {t('Koleksi & Resep Saya')}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
-            {t('Akses cepat resep masakan favorit Anda dan kelola resep yang telah Anda bagikan.')}
-          </p>
-        </div>
 
-        <Link
-          href="/resep/tambah"
-          onClick={() => playClickSound()}
-          className="min-h-11 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 w-full sm:w-auto transition-transform active:translate-y-0.5"
-        >
-          <Plus className="w-4 h-4 stroke-[2.5]" /> {t('Tulis Resep Baru')}
-        </Link>
-      </div>
+          <Link
+            href="/resep/tambah"
+            onClick={() => playClickSound()}
+            className="btn-primary w-full sm:w-auto shrink-0 text-sm"
+          >
+            <Plus className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> {t('Tulis Resep Baru')}
+          </Link>
+        </div>
+        <div className="archive-rule mt-6" aria-hidden="true" />
+      </header>
 
       {/* Tabs Switcher */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 w-full">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-fit rounded-full bg-surface-container p-1.5" role="group" aria-label={language === 'en' ? 'Collection tabs' : 'Tab koleksi'}>
         <button
           onClick={() => {
             playClickSound();
             setActiveTab('saved');
           }}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all whitespace-nowrap shrink-0 border-2 active:translate-y-0.5 ${
+          aria-pressed={activeTab === 'saved'}
+          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'saved'
-              ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-              : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
+              ? 'bg-primary text-on-primary shadow-soft'
+              : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
           <Bookmark className="w-4 h-4" />
@@ -134,10 +137,11 @@ export default function KoleksiClient({
             playClickSound();
             setActiveTab('my-recipes');
           }}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all whitespace-nowrap shrink-0 border-2 active:translate-y-0.5 ${
+          aria-pressed={activeTab === 'my-recipes'}
+          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
             activeTab === 'my-recipes'
-              ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-              : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
+              ? 'bg-primary text-on-primary shadow-soft'
+              : 'text-on-surface-variant hover:text-on-surface'
           }`}
         >
           <ChefHat className="w-4 h-4" />
@@ -151,26 +155,26 @@ export default function KoleksiClient({
       {activeTab === 'saved' ? (
         <div>
           {savedRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
               {savedRecipes.map((recipe) => (
                 <RecipeCard key={recipe.id} recipe={recipe} isSaved={true} />
               ))}
             </div>
           ) : (
-            <div className="text-center py-16 sm:py-20 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-dashed border-[#5C3A21]/40 p-6 sm:p-8 space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#EFE4CE] text-[#C85A32] flex items-center justify-center mx-auto border border-[#5C3A21]/30">
+            <div className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
+              <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center mx-auto">
                 <Bookmark className="w-8 h-8" />
               </div>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2]">
+              <h3 className="type-h3">
                 {t('Belum ada resep yang disimpan')}
               </h3>
-              <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] max-w-md mx-auto">
+              <p className="text-sm sm:text-base text-on-surface-variant max-w-md mx-auto leading-relaxed">
                 {t('Jelajahi resep Nusantara dan klik tombol bookmark untuk menyimpannya di sini.')}
               </p>
               <Link
                 href="/eksplorasi"
                 onClick={() => playClickSound()}
-                className="inline-flex items-center gap-1.5 min-h-11 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                className="btn-primary text-sm"
               >
                 {t('Jelajahi Resep Sekarang')} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -180,14 +184,14 @@ export default function KoleksiClient({
       ) : (
         <div>
           {!currentUserId ? (
-            <div className="text-center py-16 sm:py-20 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-[#5C3A21] dark:border-[#8C6239] p-6 sm:p-8 space-y-4 shadow-[4px_4px_0px_#2C1E16]">
-              <div className="w-16 h-16 rounded-2xl bg-[#EFE4CE] text-[#C85A32] flex items-center justify-center mx-auto border border-[#5C3A21]/30">
+            <div className="card-archive text-center px-6 py-14 sm:py-20 space-y-4">
+              <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center mx-auto">
                 <ChefHat className="w-8 h-8" />
               </div>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2]">
+              <h3 className="type-h3">
                 {language === 'en' ? 'Sign In to View Your Recipes' : 'Masuk untuk Melihat Resep Anda'}
               </h3>
-              <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] max-w-md mx-auto">
+              <p className="text-sm sm:text-base text-on-surface-variant max-w-md mx-auto leading-relaxed">
                 {language === 'en'
                   ? 'Sign in with your Google account to start publishing and editing your own recipes.'
                   : 'Masuk dengan akun Google Anda untuk mulai mempublikasikan dan mengedit resep masakan Anda sendiri.'}
@@ -197,13 +201,13 @@ export default function KoleksiClient({
                   playClickSound();
                   signInWithGoogle();
                 }}
-                className="px-6 py-3 rounded-xl bg-[#C85A32] text-white text-xs font-black hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+                className="btn-primary text-sm"
               >
                 {t('Masuk dengan Google')}
               </button>
             </div>
           ) : myRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
               {myRecipes.map((recipe) => (
                 <RecipeCard
                   key={recipe.id}
@@ -214,20 +218,20 @@ export default function KoleksiClient({
               ))}
             </div>
           ) : (
-            <div className="text-center py-16 sm:py-20 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-dashed border-[#5C3A21]/40 p-6 sm:p-8 space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#EFE4CE] text-[#C85A32] flex items-center justify-center mx-auto border border-[#5C3A21]/30">
+            <div className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
+              <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center mx-auto">
                 <ChefHat className="w-8 h-8" />
               </div>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2]">
+              <h3 className="type-h3">
                 {t('Belum ada resep buatan Anda')}
               </h3>
-              <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] max-w-md mx-auto">
+              <p className="text-sm sm:text-base text-on-surface-variant max-w-md mx-auto leading-relaxed">
                 {t('Bagikan resep keluarga atau kreasi kuliner Nusantara Anda kepada komunitas.')}
               </p>
               <Link
                 href="/resep/tambah"
                 onClick={() => playClickSound()}
-                className="inline-flex items-center gap-1.5 min-h-11 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                className="btn-primary text-sm"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" /> {t('Tulis Resep Baru')}
               </Link>

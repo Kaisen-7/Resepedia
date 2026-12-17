@@ -63,7 +63,7 @@ export default function AdminLoginPage() {
     <div className="min-h-dvh bg-[#F6EFE2] dark:bg-[#1C1410] flex items-center justify-center px-3 min-[420px]:px-4 py-8 sm:py-10">
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] overflow-hidden">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] overflow-hidden">
             <Image
               src="/logo.png"
               alt="Logo Resepedia"
@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-2 border-[#5C3A21]/50 p-4 min-[420px]:p-6 shadow-[4px_4px_0px_#2C1E16] space-y-4"
+          className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border border-[#5C3A21]/35 p-4 min-[420px]:p-6 shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] space-y-4"
         >
           {error && (
             <div className="rounded-xl border-2 border-[#B83B2B] bg-[#feece8] dark:bg-[#3d1409] px-4 py-3 text-sm font-bold text-[#B83B2B] dark:text-[#ffd3c7]">
@@ -94,7 +94,7 @@ export default function AdminLoginPage() {
             <label htmlFor="admin-email" className="block text-xs font-bold uppercase tracking-wider text-[#5C3A21] dark:text-[#D9C8AA] mb-1.5">
               Email Admin
             </label>
-            <div className="flex items-center gap-2 rounded-xl border-2 border-[#5C3A21]/40 bg-white dark:bg-[#1C1410] px-3 focus-within:border-[#C85A32]">
+            <div className="flex items-center gap-2 rounded-xl border border-[#5C3A21]/30 bg-white dark:bg-[#1C1410] px-3 focus-within:border-[#C85A32]">
               <Mail className="w-4 h-4 text-[#8C6239] shrink-0" />
               <input
                 id="admin-email"
@@ -113,7 +113,7 @@ export default function AdminLoginPage() {
             <label htmlFor="admin-password" className="block text-xs font-bold uppercase tracking-wider text-[#5C3A21] dark:text-[#D9C8AA] mb-1.5">
               Kata Sandi
             </label>
-            <div className="flex items-center gap-2 rounded-xl border-2 border-[#5C3A21]/40 bg-white dark:bg-[#1C1410] px-3 focus-within:border-[#C85A32]">
+            <div className="flex items-center gap-2 rounded-xl border border-[#5C3A21]/30 bg-white dark:bg-[#1C1410] px-3 focus-within:border-[#C85A32]">
               <Lock className="w-4 h-4 text-[#8C6239] shrink-0" />
               <input
                 id="admin-password"
@@ -139,7 +139,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-12 py-3 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] hover:bg-[#A64422] active:shadow-[1px_1px_0px_#2C1E16] active:translate-x-0.5 active:translate-y-0.5 transition-all disabled:opacity-60"
+            className="w-full min-h-12 py-3 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] hover:bg-[#A64422] active:shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-x-0.5 active:translate-y-0.5 transition-all disabled:opacity-60"
           >
             {loading ? 'Memeriksa…' : 'Masuk ke Admin'}
           </button>

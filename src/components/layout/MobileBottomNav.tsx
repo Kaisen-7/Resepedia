@@ -43,26 +43,28 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Navigasi Utama Bawah"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#F6EFE2]/95 dark:bg-[#1C1410]/95 backdrop-blur-md border-t-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 px-1 sm:px-2 pt-1 shadow-[0px_-4px_0px_rgba(44,30,22,0.08)] pb-[max(env(safe-area-inset-bottom),0.45rem)]"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-outline-variant bg-surface px-1 pt-1 shadow-[0_-8px_24px_-16px_rgba(44,30,22,0.45)] pb-[max(env(safe-area-inset-bottom),0.45rem)] sm:px-2 md:hidden"
     >
-      <div className="flex items-stretch justify-around max-w-md mx-auto w-full">
-        {tabs.map((tab, idx) => {
+      <div className="mx-auto flex w-full max-w-md items-stretch justify-around">
+        {tabs.map((tab) => {
           const isActive = pathname === tab.href;
 
           if (tab.isAction) {
             return (
               <Link
-                key={idx}
+                key={tab.href}
                 href={tab.href}
                 onClick={() => playClickSound()}
-                className="flex flex-1 min-w-0 min-h-14 flex-col items-center justify-center -mt-6 group focus:outline-none rounded-xl"
+                aria-current={isActive ? 'page' : undefined}
+                className="group -mt-5 flex min-h-14 min-w-0 flex-1 flex-col items-center justify-start rounded-xl"
                 title="Tulis Resep Masakan Baru"
                 aria-label={tab.label}
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#C85A32] text-white flex items-center justify-center border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] transition-transform active:translate-y-0.5 group-hover:scale-105">
-                  <Feather className="w-5 h-5 stroke-[2.5]" />
-                </div>
-                <span className="text-[11px] leading-tight font-black text-[#C85A32] mt-0.5 tracking-tight">
+                {/* Tombol primer: satu-satunya hard shadow di nav bawah */}
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-wood-900 bg-primary text-on-primary shadow-[3px_3px_0_0_var(--color-wood-900)] ring-4 ring-surface transition-transform group-active:translate-y-0.5">
+                  <Feather className="h-5 w-5 stroke-[2.5]" />
+                </span>
+                <span className="mt-1 text-[11px] font-bold leading-tight tracking-tight text-primary">
                   {tab.label}
                 </span>
               </Link>
@@ -73,18 +75,28 @@ export default function MobileBottomNav() {
 
           return (
             <Link
-              key={idx}
+              key={tab.href}
               href={tab.href}
               onClick={() => playClickSound()}
               aria-label={tab.label}
-              className={`flex flex-1 min-w-0 min-h-14 flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95 ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center rounded-xl px-1 py-1.5 transition-colors active:scale-95 ${
                 isActive
-                  ? 'text-[#C85A32] bg-[#EFE4CE] dark:bg-[#2C1E16] border border-[#5C3A21]/40 shadow-[1px_1px_0px_#2C1E16] font-black'
-                  : 'text-[#5C3A21] dark:text-[#D9C8AA] hover:text-[#2C1E16]'
+                  ? 'font-bold text-primary'
+                  : 'font-semibold text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-2'}`} />
-              <span className="text-[11px] leading-tight mt-0.5 tracking-tight truncate max-w-full">{tab.label}</span>
+              {/* Indikator aktif: garis terracotta di tepi atas */}
+              <span
+                aria-hidden="true"
+                className={`absolute -top-1 h-0.5 w-8 rounded-full bg-primary transition-opacity ${
+                  isActive ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+              <Icon className={`h-5 w-5 ${isActive ? 'stroke-[2.5]' : 'stroke-2'}`} />
+              <span className="mt-0.5 max-w-full truncate text-[11px] leading-tight tracking-tight">
+                {tab.label}
+              </span>
             </Link>
           );
         })}

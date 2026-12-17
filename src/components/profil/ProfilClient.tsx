@@ -254,7 +254,7 @@ export default function ProfilClient({
     {
       id: 'kolektor',
       icon: Bookmark,
-      color: '#C85A32',
+      color: '#A64422',
       name: en ? 'Collector' : 'Kolektor',
       requirement: en ? 'Save 5 recipes to your collection' : 'Simpan 5 resep ke koleksi',
       current: displayedSavedCount,
@@ -301,7 +301,7 @@ export default function ProfilClient({
           {
             id: 'penilai',
             icon: Star,
-            color: '#C85A32',
+            color: '#A64422',
             name: en ? 'Taste Judge' : 'Penilai',
             requirement: en ? 'Rate 5 recipes with stars' : 'Beri rating bintang ke 5 resep',
             current: myRatingCount,
@@ -312,40 +312,54 @@ export default function ProfilClient({
   ];
 
   return (
-    <div className="max-w-4xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+    <div className="max-w-4xl mx-auto w-full min-w-0 px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+      {/* Header editorial */}
+      <header>
+        <p className="archive-kicker">{en ? 'Chef Profile' : 'Profil Koki'}</p>
+        <h1 className="type-h2 mt-2">{en ? 'My Profile' : 'Profil Saya'}</h1>
+        <p className="type-lede text-on-surface-variant mt-2 max-w-2xl">
+          {en
+            ? 'Your collection, badges, and kitchen preferences in one archive page.'
+            : 'Koleksi, lencana, dan preferensi dapur Anda dalam satu halaman arsip.'}
+        </p>
+        <div className="archive-rule mt-6" aria-hidden="true" />
+      </header>
+
       {/* Profile Header & Guild License Card */}
-      <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-5 sm:p-8 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5 sm:gap-6 text-center sm:text-left">
+      <div className="card-archive p-5 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5 sm:gap-6 text-center sm:text-left">
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
           {user?.photoURL ? (
             <img
               src={user.photoURL}
               alt="Avatar"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16]"
+              width={80}
+              height={80}
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-outline-variant shadow-soft"
             />
           ) : (
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#C85A32] flex items-center justify-center font-display font-black text-2xl sm:text-3xl border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16]">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-surface-container text-primary flex items-center justify-center shadow-soft">
               <User className="w-8 h-8 sm:w-10 sm:h-10" />
             </div>
           )}
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-              <h1 className="font-display font-black text-xl sm:text-2xl text-[#2C1E16] dark:text-[#F6EFE2]">
+              <h2 className="type-h3">
                 {user?.displayName || t('Pengguna Tamu')}
-              </h1>
+              </h2>
               {user && (
-                <span className="px-2 py-0.5 rounded-md bg-[#4A7C59] text-white text-[10px] font-black border border-[#2C1E16]">
+                <span className="stamp-label text-secondary">
                   {language === 'en' ? 'Verified Chef' : 'Terverifikasi'}
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] break-all">
+            <p className="text-sm text-on-surface-variant break-all">
               {user?.email || (language === 'en' ? 'Guest Adventurer Account' : 'Akun Tamu Petualang')}
             </p>
 
             {/* Chef Guild Rank Badge */}
             {mastery && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EFE4CE] dark:bg-[#2C1E16] border border-[#D99B26] text-xs font-black text-[#9E6E12] dark:text-[#E9B858]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container border border-accent/60 text-xs font-bold text-accent">
                 <Award className="w-3.5 h-3.5" />
                 <span>
                   Lv. {mastery.level} — {mastery.title}
@@ -362,7 +376,7 @@ export default function ProfilClient({
                 playClickSound();
                 logout();
               }}
-              className="w-full sm:w-auto min-h-11 px-5 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#B83B2B] hover:text-white text-xs font-black text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 transition-all flex items-center justify-center gap-2"
+              className="btn-secondary w-full sm:w-auto text-sm text-[#B83B2B] dark:text-[#F0937F]"
             >
               <LogOut className="w-4 h-4" /> {t('Keluar')}
             </button>
@@ -372,7 +386,7 @@ export default function ProfilClient({
                 playClickSound();
                 signInWithGoogle();
               }}
-              className="w-full sm:w-auto min-h-12 px-6 py-3 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+              className="btn-primary w-full sm:w-auto min-h-12 text-sm"
             >
               {t('Masuk dengan Google')}
             </button>
@@ -382,17 +396,17 @@ export default function ProfilClient({
 
       {/* Chef Mastery & Experience Card */}
       {mastery && (
-        <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-6 border-[3px] border-[#D99B26] shadow-[5px_5px_0px_#2C1E16] space-y-3">
+        <div className="card-archive p-4 sm:p-6 space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[#D99B26] text-[#2C1E16] flex items-center justify-center border border-[#2C1E16] font-black">
+              <div className="w-10 h-10 rounded-full bg-accent-light dark:bg-surface-container text-accent flex items-center justify-center font-black shrink-0" aria-hidden="true">
                 ★
               </div>
               <div>
-                <h3 className="font-display font-black text-sm sm:text-base text-[#2C1E16] dark:text-[#F6EFE2]">
+                <h3 className="font-display font-bold text-base sm:text-lg">
                   {language === 'en' ? 'Culinary Grimoire & Mastery' : 'Buku Kemahiran Koki Nusantara'}
                 </h3>
-                <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
+                <p className="text-sm text-on-surface-variant">
                   {language === 'en'
                     ? 'Earn XP by finishing recipes in Hearth Mode'
                     : 'Kumpulkan XP dengan menyelesaikan masakan di Mode Perapian'}
@@ -401,10 +415,10 @@ export default function ProfilClient({
             </div>
 
             <div className="text-right">
-              <span className="font-mono font-black text-xs sm:text-sm text-[#C85A32]">
+              <span className="font-display font-bold text-xl text-primary">
                 {mastery.xp} XP
               </span>
-              <span className="text-[10px] sm:text-[11px] text-[#8C6239] block">
+              <span className="text-xs text-on-surface-variant block">
                 {language === 'en'
                   ? `Next Level at ${mastery.nextLevelXp} XP`
                   : `Level Berikutnya: ${mastery.nextLevelXp} XP`}
@@ -413,9 +427,16 @@ export default function ProfilClient({
           </div>
 
           {/* XP Progress Bar */}
-          <div className="w-full h-3 rounded-full bg-[#EFE4CE] dark:bg-[#1C1410] border border-[#5C3A21]/40 overflow-hidden">
+          <div
+            className="w-full h-3 rounded-full bg-surface-container overflow-hidden"
+            role="progressbar"
+            aria-valuenow={mastery.progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={language === 'en' ? 'Cooking XP progress' : 'Progres XP memasak'}
+          >
             <div
-              className="h-full bg-linear-to-r from-[#D99B26] to-[#C85A32] transition-all duration-300"
+              className="h-full rounded-full bg-linear-to-r from-accent to-primary transition-all duration-300"
               style={{ width: `${mastery.progressPercent}%` }}
             />
           </div>
@@ -427,15 +448,15 @@ export default function ProfilClient({
         <Link
           href="/koleksi"
           onClick={() => playClickSound()}
-          className="bg-[#FCF9F2] dark:bg-[#241912] p-3 sm:p-4 rounded-2xl border-2 border-[#5C3A21] dark:border-[#8C6239] text-center shadow-[3px_3px_0px_#2C1E16] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform group"
+          className="card-archive-interactive p-4 sm:p-5 text-center min-h-11"
         >
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#C85A32]/15 text-[#C85A32] flex items-center justify-center mx-auto mb-1.5 sm:mb-2 border border-[#C85A32]/40">
+          <div className="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center mx-auto mb-2">
             <Bookmark className="w-4 h-4" />
           </div>
-          <span className="font-mono font-black text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2] block">
+          <span className="font-display font-bold text-2xl sm:text-3xl block leading-none">
             {displayedSavedCount}
           </span>
-          <span className="text-[10px] sm:text-[11px] font-bold text-[#5C3A21] dark:text-[#D9C8AA] line-clamp-1">
+          <span className="archive-kicker text-on-surface-variant block mt-1.5">
             {t('Resep Disimpan')}
           </span>
         </Link>
@@ -443,15 +464,15 @@ export default function ProfilClient({
         <Link
           href="/belanja"
           onClick={() => playClickSound()}
-          className="bg-[#FCF9F2] dark:bg-[#241912] p-3 sm:p-4 rounded-2xl border-2 border-[#5C3A21] dark:border-[#8C6239] text-center shadow-[3px_3px_0px_#2C1E16] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform group"
+          className="card-archive-interactive p-4 sm:p-5 text-center min-h-11"
         >
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#4A7C59]/15 text-[#4A7C59] flex items-center justify-center mx-auto mb-1.5 sm:mb-2 border border-[#4A7C59]/40">
+          <div className="w-10 h-10 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center mx-auto mb-2">
             <ShoppingBag className="w-4 h-4" />
           </div>
-          <span className="font-mono font-black text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2] block">
+          <span className="font-display font-bold text-2xl sm:text-3xl block leading-none">
             {localShoppingCount}
           </span>
-          <span className="text-[10px] sm:text-[11px] font-bold text-[#5C3A21] dark:text-[#D9C8AA] line-clamp-1">
+          <span className="archive-kicker text-on-surface-variant block mt-1.5">
             {t('Bahan Belanja')}
           </span>
         </Link>
@@ -459,27 +480,27 @@ export default function ProfilClient({
         <Link
           href="/koleksi"
           onClick={() => playClickSound()}
-          className="bg-[#FCF9F2] dark:bg-[#241912] p-3 sm:p-4 rounded-2xl border-2 border-[#5C3A21] dark:border-[#8C6239] text-center shadow-[3px_3px_0px_#2C1E16] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform group"
+          className="card-archive-interactive p-4 sm:p-5 text-center min-h-11"
         >
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#D99B26]/15 text-[#D99B26] flex items-center justify-center mx-auto mb-1.5 sm:mb-2 border border-[#D99B26]/40">
+          <div className="w-10 h-10 rounded-full bg-accent-light dark:bg-surface-container text-accent flex items-center justify-center mx-auto mb-2">
             <ChefHat className="w-4 h-4" />
           </div>
-          <span className="font-mono font-black text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2] block">
+          <span className="font-display font-bold text-2xl sm:text-3xl block leading-none">
             {localMyRecipesCount}
           </span>
-          <span className="text-[10px] sm:text-[11px] font-bold text-[#5C3A21] dark:text-[#D9C8AA] line-clamp-1">
+          <span className="archive-kicker text-on-surface-variant block mt-1.5">
             {t('Resep Saya')}
           </span>
         </Link>
 
-        <div className="bg-[#FCF9F2] dark:bg-[#241912] p-3 sm:p-4 rounded-2xl border-2 border-[#5C3A21] dark:border-[#8C6239] text-center shadow-[3px_3px_0px_#2C1E16]">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#4A7C59]/15 text-[#4A7C59] flex items-center justify-center mx-auto mb-1.5 sm:mb-2 border border-[#4A7C59]/40">
+        <div className="card-archive p-4 sm:p-5 text-center">
+          <div className="w-10 h-10 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center mx-auto mb-2">
             <CheckCircle2 className="w-4 h-4" />
           </div>
-          <span className="font-mono font-black text-lg sm:text-xl text-[#2C1E16] dark:text-[#F6EFE2] block">
+          <span className="font-display font-bold text-2xl sm:text-3xl block leading-none">
             {mastery?.cookedRecipeIds.length || 0}
           </span>
-          <span className="text-[10px] sm:text-[11px] font-bold text-[#5C3A21] dark:text-[#D9C8AA] line-clamp-1">
+          <span className="archive-kicker text-on-surface-variant block mt-1.5">
             {language === 'en' ? 'Quests Mastered' : 'Dikuasai'}
           </span>
         </div>
@@ -488,14 +509,15 @@ export default function ProfilClient({
       {/* Lencana Profil (Paket 4) */}
       <section
         aria-label={en ? 'Profile badges' : 'Lencana profil'}
-        className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-7 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-4"
+        className="card-archive p-4 sm:p-7 space-y-5"
       >
         <div>
-          <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
-            <Award className="w-5 h-5 text-[#D99B26]" />
+          <p className="archive-kicker">{en ? 'Achievements' : 'Pencapaian'}</p>
+          <h3 className="type-h3 mt-1.5 flex items-center gap-2">
+            <Award className="w-5 h-5 text-accent" aria-hidden="true" />
             {en ? 'Chef Badges' : 'Lencana Koki'}
           </h3>
-          <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA] mt-0.5">
+          <p className="text-sm text-on-surface-variant mt-1 leading-relaxed">
             {en
               ? 'Earned from your real activity: saved recipes, your own recipes, mastered quests, shopping list, and XP.'
               : 'Didapat dari aktivitas nyatamu: resep tersimpan, resep buatanmu, quest yang dikuasai, daftar belanja, dan XP.'}
@@ -503,8 +525,8 @@ export default function ProfilClient({
         </div>
 
         {!user && (
-          <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center gap-3 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] border-2 border-[#D99B26] px-4 py-3">
-            <p className="text-xs sm:text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] flex-1">
+          <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center gap-3 rounded-xl bg-surface-container border border-accent/50 px-4 py-3">
+            <p className="text-sm font-semibold flex-1">
               {en
                 ? 'Sign in so your badges and progress are saved to your account.'
                 : 'Masuk agar lencana dan progresmu tersimpan di akunmu.'}
@@ -515,7 +537,7 @@ export default function ProfilClient({
                 playClickSound();
                 signInWithGoogle();
               }}
-              className="min-h-11 px-4 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#A64422] text-white font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 shrink-0"
+              className="btn-primary text-sm shrink-0"
             >
               {t('Masuk dengan Google')}
             </button>
@@ -533,39 +555,52 @@ export default function ProfilClient({
             return (
               <div
                 key={badge.id}
-                className={`rounded-2xl border-2 p-3.5 space-y-2.5 ${
+                className={`rounded-2xl border p-4 space-y-3 ${
                   achieved
-                    ? 'bg-[#FCF9F2] dark:bg-[#2C1E16] shadow-[3px_3px_0px_#2C1E16]'
-                    : 'bg-[#EFE4CE]/60 dark:bg-[#1C1410] opacity-75'
+                    ? 'bg-surface-container-low shadow-soft'
+                    : 'bg-surface-container/50'
                 }`}
-                style={{ borderColor: achieved ? badge.color : 'rgba(92,58,33,0.35)' }}
+                style={{ borderColor: achieved ? badge.color : undefined }}
               >
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border-2 border-[#2C1E16] text-white"
+                    className="w-11 h-11 shrink-0 rounded-full flex items-center justify-center text-white"
                     style={{
                       backgroundColor: achieved ? badge.color : '#8C6239',
-                      filter: achieved ? undefined : 'grayscale(0.7)',
+                      filter: achieved ? undefined : 'grayscale(0.85)',
+                      opacity: achieved ? undefined : 0.65,
                     }}
                   >
                     <Icon className="w-5 h-5" />
                   </span>
                   <span className="min-w-0">
-                    <span className="flex items-center gap-1.5 font-black text-sm text-[#2C1E16] dark:text-[#F6EFE2]">
+                    <span className={`flex items-center gap-1.5 font-bold text-sm ${achieved ? '' : 'text-on-surface-variant'}`}>
                       <span className="truncate">{badge.name}</span>
-                      {!achieved && <Lock className="w-3.5 h-3.5 shrink-0 text-[#8C6239]" />}
+                      {!achieved && <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
                       {achieved && (
-                        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#4A7C59]" />
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-secondary" aria-hidden="true" />
                       )}
                     </span>
-                    <span className="block text-[11px] font-bold text-[#8C6239] dark:text-[#D1A67B] leading-snug">
+                    <span className="block text-xs text-on-surface-variant leading-relaxed">
                       {badge.requirement}
+                    </span>
+                    <span
+                      className={`archive-kicker block mt-1 ${achieved ? '' : 'text-on-surface-variant'}`}
+                      style={{ color: achieved ? badge.color : undefined }}
+                    >
+                      {achieved
+                        ? en
+                          ? 'Earned'
+                          : 'Tercapai'
+                        : en
+                          ? 'Locked'
+                          : 'Terkunci'}
                     </span>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div
-                    className="flex-1 h-2.5 rounded-full bg-[#EFE4CE] dark:bg-[#1C1410] border border-[#5C3A21]/40 overflow-hidden"
+                    className="flex-1 h-2.5 rounded-full bg-surface-container overflow-hidden"
                     role="progressbar"
                     aria-valuenow={Math.min(badge.current, badge.target)}
                     aria-valuemin={0}
@@ -573,14 +608,14 @@ export default function ProfilClient({
                     aria-label={badge.name}
                   >
                     <div
-                      className="h-full transition-all duration-300"
+                      className="h-full rounded-full transition-all duration-300"
                       style={{
                         width: `${progressPercent}%`,
                         backgroundColor: achieved ? badge.color : '#8C6239',
                       }}
                     />
                   </div>
-                  <span className="font-mono font-black text-xs text-[#5C3A21] dark:text-[#D9C8AA] shrink-0">
+                  <span className="font-mono font-bold text-xs text-on-surface-variant shrink-0">
                     {Math.min(badge.current, badge.target)}/{badge.target}
                   </span>
                 </div>
@@ -591,13 +626,13 @@ export default function ProfilClient({
       </section>
 
       {/* Quick Action: Recipe Management */}
-      <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-7 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="card-archive p-4 sm:p-7 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
-              <ChefHat className="w-5 h-5 text-[#C85A32]" /> {t('Kelola Resep Masakan Anda')}
+            <h3 className="type-h3 flex items-center gap-2">
+              <ChefHat className="w-5 h-5 text-primary" aria-hidden="true" /> {t('Kelola Resep Masakan Anda')}
             </h3>
-            <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA] mt-0.5">
+            <p className="text-sm text-on-surface-variant mt-1">
               {t('Tulis resep baru atau perbarui resep masakan yang telah Anda publikasikan.')}
             </p>
           </div>
@@ -605,14 +640,14 @@ export default function ProfilClient({
             <Link
               href="/resep/tambah"
               onClick={() => playClickSound()}
-              className="min-h-11 px-4 py-2.5 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+              className="btn-primary text-sm"
             >
               <Plus className="w-4 h-4" /> {t('Tulis Resep')}
             </Link>
             <Link
               href="/koleksi"
               onClick={() => playClickSound()}
-              className="min-h-11 px-4 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#2C1E16] dark:text-[#F6EFE2] font-black text-xs hover:bg-[#E2D1B0] border-2 border-[#5C3A21] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+              className="btn-secondary text-sm"
             >
               <Edit3 className="w-4 h-4" /> {t('Buka Koleksi Saya')}
             </Link>
@@ -621,26 +656,30 @@ export default function ProfilClient({
       </div>
 
       {/* Preferences Section */}
-      <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-7 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-6">
-        <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] pb-3 border-b-2 border-[#5C3A21]/20 flex items-center gap-2">
-          <Settings className="w-5 h-5 text-[#C85A32]" /> {t('Pengaturan & Preferensi')}
-        </h3>
+      <div className="card-archive p-4 sm:p-7 space-y-6">
+        <div className="pb-4 border-b border-outline-variant">
+          <p className="archive-kicker">{en ? 'Preferences' : 'Preferensi'}</p>
+          <h3 className="type-h3 mt-1.5 flex items-center gap-2">
+            <Settings className="w-5 h-5 text-primary" aria-hidden="true" /> {t('Pengaturan & Preferensi')}
+          </h3>
+        </div>
 
         {/* Dark Mode Switch */}
         <div className="flex items-center justify-between gap-4">
           <div>
-            <span className="font-bold text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] block">
+            <span className="font-bold text-sm sm:text-base block">
               {t('Tampilan Gelap (Dark Mode)')}
             </span>
-            <span className="text-[11px] sm:text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
+            <span className="text-sm text-on-surface-variant leading-relaxed">
               {t('Menyesuaikan pencahayaan layar agar nyaman saat memasak di dapur')}
             </span>
           </div>
           <button
             onClick={handleToggleDark}
-            className={`w-16 h-11 rounded-full p-1.5 flex items-center transition-colors shrink-0 border-2 border-[#2C1E16] ${
-              darkMode ? 'bg-[#C85A32]' : 'bg-[#EFE4CE] dark:bg-[#2C1E16]'
+            className={`w-16 h-11 rounded-full p-1.5 flex items-center transition-colors shrink-0 border border-outline-variant ${
+              darkMode ? 'bg-primary' : 'bg-surface-container'
             }`}
+            aria-pressed={darkMode}
             aria-label="Toggle Dark Mode"
           >
             <div
@@ -649,21 +688,21 @@ export default function ProfilClient({
               } flex items-center justify-center`}
             >
               {darkMode ? (
-                <Moon className="w-3.5 h-3.5 text-[#C85A32]" />
+                <Moon className="w-3.5 h-3.5 text-primary" />
               ) : (
-                <Sun className="w-3.5 h-3.5 text-[#D99B26]" />
+                <Sun className="w-3.5 h-3.5 text-accent" />
               )}
             </div>
           </button>
         </div>
 
         {/* Procedural Sound Effects Toggle */}
-        <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#5C3A21]/20">
+        <div className="flex items-center justify-between gap-4 pt-5 border-t border-outline-variant">
           <div>
-            <span className="font-bold text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] block">
+            <span className="font-bold text-sm sm:text-base block">
               {language === 'en' ? 'Procedural Sound Effects' : 'Efek Suara Taktil (Web Audio SFX)'}
             </span>
-            <span className="text-[11px] sm:text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
+            <span className="text-sm text-on-surface-variant leading-relaxed">
               {language === 'en'
                 ? 'Woodblock taps, page turns, and victory fanfares without external audio downloads'
                 : 'Suara ketukan kayu lembut, gesekan perkamen, dan fanfare gamelan pentatonik'}
@@ -671,9 +710,10 @@ export default function ProfilClient({
           </div>
           <button
             onClick={handleToggleSound}
-            className={`w-16 h-11 rounded-full p-1.5 flex items-center transition-colors shrink-0 border-2 border-[#2C1E16] ${
-              soundActive ? 'bg-[#4A7C59]' : 'bg-[#EFE4CE] dark:bg-[#2C1E16]'
+            className={`w-16 h-11 rounded-full p-1.5 flex items-center transition-colors shrink-0 border border-outline-variant ${
+              soundActive ? 'bg-secondary' : 'bg-surface-container'
             }`}
+            aria-pressed={soundActive}
             aria-label="Toggle Sound Effects"
           >
             <div
@@ -682,41 +722,43 @@ export default function ProfilClient({
               } flex items-center justify-center`}
             >
               {soundActive ? (
-                <Volume2 className="w-3.5 h-3.5 text-[#4A7C59]" />
+                <Volume2 className="w-3.5 h-3.5 text-secondary" />
               ) : (
-                <VolumeX className="w-3.5 h-3.5 text-[#8C6239]" />
+                <VolumeX className="w-3.5 h-3.5 text-on-surface-variant" />
               )}
             </div>
           </button>
         </div>
 
         {/* Language Selection */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#5C3A21]/20">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-5 border-t border-outline-variant">
           <div>
-            <span className="font-bold text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] block">
+            <span className="font-bold text-sm sm:text-base block">
               {t('Bahasa Antarmuka')}
             </span>
-            <span className="text-[11px] sm:text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
+            <span className="text-sm text-on-surface-variant leading-relaxed">
               {t('Pilih bahasa yang digunakan di aplikasi')}
             </span>
           </div>
-          <div className="flex items-center justify-center gap-1.5 bg-[#EFE4CE] dark:bg-[#1C1410] p-1.5 rounded-xl border border-[#5C3A21]/40 w-full sm:w-auto">
+          <div className="flex items-center justify-center gap-1.5 bg-surface-container p-1.5 rounded-full w-full sm:w-auto">
             <button
               onClick={() => handleLanguageChange('id')}
-              className={`flex-1 min-h-11 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-center ${
+              aria-pressed={language === 'id'}
+              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors text-center ${
                 language === 'id'
-                  ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
-                  : 'text-[#5C3A21] dark:text-[#D9C8AA] hover:text-[#2C1E16]'
+                  ? 'bg-primary text-on-primary shadow-soft'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
               ID (Indonesia)
             </button>
             <button
               onClick={() => handleLanguageChange('en')}
-              className={`flex-1 min-h-11 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-center ${
+              aria-pressed={language === 'en'}
+              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors text-center ${
                 language === 'en'
-                  ? 'bg-[#C85A32] text-white border border-[#2C1E16] shadow-[1px_1px_0px_#2C1E16]'
-                  : 'text-[#5C3A21] dark:text-[#D9C8AA] hover:text-[#2C1E16]'
+                  ? 'bg-primary text-on-primary shadow-soft'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
               EN (English)
@@ -725,12 +767,12 @@ export default function ProfilClient({
         </div>
 
         {/* Dietary Preferences Chips */}
-        <div className="space-y-3 pt-4 border-t border-[#5C3A21]/20">
+        <div className="space-y-3 pt-5 border-t border-outline-variant">
           <div>
-            <span className="font-bold text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] block">
+            <span className="font-bold text-sm sm:text-base block">
               {t('Preferensi Diet & Pantangan')}
             </span>
-            <span className="text-[11px] sm:text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
+            <span className="text-sm text-on-surface-variant leading-relaxed">
               {t('Resepedia akan memprioritaskan resep yang sesuai dengan gaya makan Anda')}
             </span>
           </div>
@@ -739,10 +781,11 @@ export default function ProfilClient({
               <button
                 key={opt}
                 onClick={() => handleDietChange(opt)}
-                className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border active:translate-y-0.5 ${
+                aria-pressed={selectedDiet === opt}
+                className={`min-h-11 px-4 py-2 rounded-full text-sm font-bold transition-colors border ${
                   selectedDiet === opt
-                    ? 'bg-[#4A7C59] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-                    : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
+                    ? 'bg-secondary text-on-secondary border-secondary shadow-soft'
+                    : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-outline hover:text-on-surface'
                 }`}
               >
                 {opt}

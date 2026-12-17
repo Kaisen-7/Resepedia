@@ -66,13 +66,13 @@ export default function SpiceAlmanacDrawer({
   return (
     <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="w-full max-w-[calc(100vw)] sm:max-w-4xl h-dvh max-h-dvh sm:h-auto sm:max-h-[92dvh] flex flex-col rounded-none sm:rounded-2xl bg-[#FCF9F2] dark:bg-[#1C1410] border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] overflow-hidden"
+        className="w-full max-w-[calc(100vw)] sm:max-w-4xl h-dvh max-h-dvh sm:h-auto sm:max-h-[92dvh] flex flex-col rounded-none sm:rounded-2xl bg-[#FCF9F2] dark:bg-[#1C1410] border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header - Papan Kitab Rempah */}
         <div className="p-3 min-[420px]:p-4 sm:p-5 bg-[#EFE4CE] dark:bg-[#2C1E16] border-b-2 border-[#5C3A21] dark:border-[#8C6239] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]">
+            <div className="w-10 h-10 rounded-xl bg-[#C85A32] text-white flex items-center justify-center border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
@@ -133,7 +133,7 @@ export default function SpiceAlmanacDrawer({
                 }}
                 className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all border ${
                   selectedCategory === cat.id
-                    ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
+                    ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]'
                     : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#E2D1B0] border-[#5C3A21]/40 hover:bg-[#E2D1B0]'
                 }`}
               >
@@ -165,7 +165,7 @@ export default function SpiceAlmanacDrawer({
                     }}
                     className={`w-full min-h-11 text-left p-3 rounded-xl border-2 transition-all flex items-start justify-between gap-2 ${
                       isSelected
-                        ? 'bg-[#EFE4CE] dark:bg-[#422B1D] border-[#C85A32] shadow-[3px_3px_0px_#2C1E16] translate-x-1'
+                        ? 'bg-[#EFE4CE] dark:bg-[#422B1D] border-[#C85A32] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] translate-x-1'
                         : 'bg-white dark:bg-[#241912] border-[#5C3A21]/40 hover:border-[#5C3A21]'
                     }`}
                   >
@@ -239,7 +239,7 @@ export default function SpiceAlmanacDrawer({
                 </div>
 
                 {/* Emergency Substitutes Box (High Value RPG Feature) */}
-                <div className="p-4 rounded-xl bg-[#EFE4CE] dark:bg-[#241912] border-2 border-[#D99B26] shadow-[3px_3px_0px_#2C1E16] space-y-3">
+                <div className="p-4 rounded-xl bg-[#EFE4CE] dark:bg-[#241912] border-2 border-[#D99B26] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] space-y-3">
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 rounded-md bg-[#D99B26] text-white flex items-center justify-center font-bold text-xs">
                       ★
@@ -298,7 +298,7 @@ export default function SpiceAlmanacDrawer({
               playClickSound();
               onClose();
             }}
-            className="min-h-11 px-4 py-2 rounded-xl bg-[#C85A32] text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            className="min-h-11 px-4 py-2 rounded-xl bg-[#C85A32] text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5"
           >
             {language === 'en' ? 'Close Almanac' : 'Tutup Kitab'}
           </button>

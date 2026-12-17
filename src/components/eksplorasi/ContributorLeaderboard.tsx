@@ -44,8 +44,8 @@ export function topContributors(recipes: Recipe[], limit = 5): ContributorRow[] 
 }
 
 const RANK_STYLES = [
-  { icon: Crown, badge: 'bg-[#D99B26] text-[#2C1E16]' },
-  { icon: Medal, badge: 'bg-[#C0C7CE] text-[#2C1E16]' },
+  { icon: Crown, badge: 'bg-kunyit-500 text-wood-900' },
+  { icon: Medal, badge: 'bg-[#C0C7CE] text-wood-900' },
   { icon: Medal, badge: 'bg-[#C08552] text-white' },
 ];
 
@@ -60,17 +60,20 @@ export default function ContributorLeaderboard({ recipes }: { recipes: Recipe[] 
   return (
     <section
       aria-label={en ? 'Top recipe contributors' : 'Kontributor resep teratas'}
-      className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-6 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-4"
+      className="card-archive space-y-5 p-5 sm:p-6"
     >
-      <div className="flex items-center gap-2.5">
-        <div className="w-9 h-9 shrink-0 rounded-xl bg-[#D99B26] text-[#2C1E16] flex items-center justify-center border-2 border-[#2C1E16]">
-          <Trophy className="w-4.5 h-4.5" />
+      <div className="flex items-start gap-3">
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface-container text-accent">
+          <Trophy className="h-5 w-5" aria-hidden />
         </div>
         <div className="min-w-0">
-          <h2 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2]">
+          <p className="archive-kicker">
+            {en ? 'Archive · Contributors' : 'Arsip · Kontributor'}
+          </p>
+          <h2 className="type-h3 mt-1 text-on-surface">
             {en ? 'Top Contributors' : 'Papan Peringkat Kontributor'}
           </h2>
-          <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
+          <p className="mt-1 text-sm text-on-surface-variant">
             {en
               ? 'Community chefs with the most published recipes.'
               : 'Koki komunitas dengan resep terbit terbanyak.'}
@@ -78,28 +81,28 @@ export default function ContributorLeaderboard({ recipes }: { recipes: Recipe[] 
         </div>
       </div>
 
-      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {contributors.map((contributor, idx) => {
           const rank = RANK_STYLES[idx];
           const RankIcon = rank?.icon || ChefHat;
           return (
             <li
               key={contributor.key}
-              className="flex items-center gap-3 p-3 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] border-2 border-[#5C3A21]/30 min-w-0"
+              className="flex min-w-0 items-center gap-3 rounded-xl border border-outline-variant/70 bg-surface-container/50 p-3"
             >
               <span
-                className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center border-2 border-[#2C1E16] font-black text-xs ${
-                  rank ? rank.badge : 'bg-[#FCF9F2] dark:bg-[#422B1D] text-[#5C3A21] dark:text-[#D9C8AA]'
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-mono text-sm font-bold ${
+                  rank ? rank.badge : 'bg-surface-container-low text-on-surface-variant'
                 }`}
                 aria-label={en ? `Rank ${idx + 1}` : `Peringkat ${idx + 1}`}
               >
-                {rank ? <RankIcon className="w-4 h-4" /> : idx + 1}
+                {rank ? <RankIcon className="h-4 w-4" aria-hidden /> : idx + 1}
               </span>
               <span className="min-w-0">
-                <span className="block font-black text-sm text-[#2C1E16] dark:text-[#F6EFE2] truncate">
+                <span className="block truncate text-sm font-bold text-on-surface">
                   {contributor.name}
                 </span>
-                <span className="block text-xs font-bold text-[#8C6239] dark:text-[#D1A67B]">
+                <span className="block font-mono text-[11px] font-semibold uppercase tracking-wide text-on-surface-variant">
                   {contributor.count} {en ? (contributor.count === 1 ? 'recipe' : 'recipes') : 'resep'}
                 </span>
               </span>

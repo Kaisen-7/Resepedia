@@ -85,15 +85,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (checking) {
     return (
-      <div className="min-h-dvh bg-[#F6EFE2] dark:bg-[#1C1410] flex items-center justify-center px-4">
-        <div className="text-center">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] animate-pulse">
-            <ChefHat className="w-6 h-6" />
+      <div className="min-h-dvh bg-surface text-on-surface flex items-center justify-center px-4">
+        <div className="card-archive text-center px-8 py-10">
+          <div className="w-12 h-12 mx-auto rounded-full bg-primary text-on-primary flex items-center justify-center animate-pulse">
+            <ChefHat className="w-6 h-6" aria-hidden="true" />
           </div>
-          <p className="font-display font-black text-lg text-[#2C1E16] dark:text-[#F6EFE2] mt-4">
-            Memeriksa akses admin…
-          </p>
-          <p className="text-sm font-bold text-[#8C6239] mt-1">Mohon tunggu sebentar.</p>
+          <p className="archive-kicker mt-4">Panel Admin</p>
+          <p className="type-h3 mt-1.5">Memeriksa akses admin…</p>
+          <p className="text-sm text-on-surface-variant mt-1">Mohon tunggu sebentar.</p>
         </div>
       </div>
     );
@@ -101,19 +100,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const sidebar = (
     <div className="flex flex-col h-full">
-      <Link href="/admin" className="flex min-h-11 items-center gap-2 px-4 py-3 border-b-2 border-[#5C3A21]/30">
-        <div className="w-9 h-9 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#F6EFE2]/80 shrink-0 overflow-hidden">
+      <Link href="/admin" className="flex min-h-11 items-center gap-2.5 px-4 py-4 border-b border-white/10">
+        <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shrink-0 overflow-hidden">
           <Image
             src="/logo.png"
             alt="Logo Resepedia"
             width={512}
             height={512}
+            sizes="36px"
             className="w-full h-full object-cover"
           />
         </div>
         <div className="min-w-0">
-          <p className="font-display font-black text-lg leading-none text-[#F6EFE2]">Resepedia</p>
-          <p className="text-[10px] uppercase font-bold tracking-widest text-[#D9C8AA] mt-1">Panel Admin</p>
+          <p className="font-display font-bold text-lg leading-none text-[#F6EFE2]">Resepedia</p>
+          <p className="archive-kicker text-[#D9C8AA] mt-1.5">Panel Admin</p>
         </div>
       </Link>
 
@@ -126,10 +126,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className={`flex min-h-11 items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold border-2 transition-colors ${
+              aria-current={active ? 'page' : undefined}
+              className={`flex min-h-11 items-center gap-2.5 px-3.5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
                 active
-                  ? 'bg-[#C85A32] text-white border-[#F6EFE2]/60'
-                  : 'text-[#D9C8AA] border-transparent hover:bg-[#422B1D] hover:text-[#F6EFE2]'
+                  ? 'bg-primary text-on-primary shadow-soft'
+                  : 'text-[#D9C8AA] hover:bg-wood-800 hover:text-[#F6EFE2]'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -142,7 +143,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="px-3 pb-4 space-y-1.5">
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-[#D9C8AA] hover:bg-[#422B1D] hover:text-[#F6EFE2] transition-colors"
+          className="flex min-h-11 items-center gap-2.5 px-3.5 py-2.5 rounded-full text-sm font-semibold text-[#D9C8AA] hover:bg-wood-800 hover:text-[#F6EFE2] transition-colors"
         >
           <Eye className="w-4 h-4 shrink-0" />
           Lihat Situs
@@ -150,58 +151,63 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex min-h-11 items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-[#ffd3c7] bg-[#B83B2B]/20 border-2 border-[#B83B2B]/40 hover:bg-[#B83B2B]/40 transition-colors text-left"
+          className="w-full flex min-h-11 items-center gap-2.5 px-3.5 py-2.5 rounded-full text-sm font-semibold text-[#ffd3c7] bg-[#B83B2B]/20 border border-[#B83B2B]/40 hover:bg-[#B83B2B]/40 transition-colors text-left"
         >
           <LogOut className="w-4 h-4 shrink-0" />
           Keluar
         </button>
         {adminEmail && (
-          <p className="px-3 pt-2 text-[11px] font-bold text-[#8C6239] break-all">Masuk sebagai {adminEmail}</p>
+          <p className="px-3.5 pt-2 text-xs text-[#B08A5E] break-all">Masuk sebagai {adminEmail}</p>
         )}
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-dvh min-w-0 bg-[#F6EFE2] dark:bg-[#1C1410] text-[#2C1E16] dark:text-[#F6EFE2]">
+    <div className="min-h-dvh min-w-0 bg-surface text-on-surface">
       {/* Sidebar desktop */}
-      <aside className="hidden md:flex fixed inset-y-0 left-0 w-64 bg-[#2C1E16] flex-col z-40">
+      <aside className="hidden md:flex fixed inset-y-0 left-0 w-64 bg-wood-900 flex-col z-40">
         {sidebar}
       </aside>
 
       {/* Header mobile */}
-      <header className="md:hidden sticky top-0 z-40 bg-[#2C1E16] text-[#F6EFE2] border-b-2 border-[#5C3A21]/50">
+      <header className="md:hidden sticky top-0 z-40 bg-wood-900 text-[#F6EFE2] border-b border-white/10 pt-[env(safe-area-inset-top)]">
         <div className="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-16 py-2">
           <Link href="/admin" className="flex min-h-11 min-w-0 items-center gap-2">
-            <div className="w-10 h-10 shrink-0 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#F6EFE2]/60 overflow-hidden">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-primary flex items-center justify-center text-on-primary overflow-hidden">
               <Image
                 src="/logo.png"
                 alt="Logo Resepedia"
                 width={512}
                 height={512}
+                sizes="40px"
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="font-display font-black truncate">Admin Resepedia</span>
+            <span className="min-w-0">
+              <span className="font-display font-bold block leading-tight truncate">Admin Resepedia</span>
+              <span className="archive-kicker text-[#D9C8AA] block">Panel Admin</span>
+            </span>
           </Link>
           <button
             type="button"
             aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setMenuOpen((v) => !v)}
-            className="w-11 h-11 shrink-0 rounded-xl border-2 border-[#8C6239]/60 flex items-center justify-center"
+            aria-expanded={menuOpen}
+            className="w-11 h-11 shrink-0 rounded-full border border-white/25 flex items-center justify-center"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
         {menuOpen && (
           <div className="px-3 pb-4">
-            <div className="bg-[#2C1E16] rounded-2xl border-2 border-[#5C3A21]/50 p-2">{sidebar}</div>
+            <div className="bg-wood-900 rounded-2xl border border-white/10 p-2">{sidebar}</div>
           </div>
         )}
       </header>
 
       <main className="md:pl-64 min-w-0">
-        <div className="max-w-6xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 py-5 sm:py-8 pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</div>
+        <div className="max-w-6xl mx-auto w-full min-w-0 px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</div>
       </main>
     </div>
   );

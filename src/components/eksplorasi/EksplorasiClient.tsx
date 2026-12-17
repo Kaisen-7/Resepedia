@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, Flame, Compass, FilterX, MapPin } from 'lucide-react';
+import { Search, Flame, FilterX, MapPin } from 'lucide-react';
 import { Recipe } from '@/types';
 import RecipeCard from '@/components/recipe/RecipeCard';
 import ContributorLeaderboard from '@/components/eksplorasi/ContributorLeaderboard';
@@ -126,27 +126,48 @@ export default function EksplorasiClient({
     setSortBy('newest');
   };
 
+  const chipClass = (active: boolean) =>
+    `inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+      active
+        ? 'border-primary bg-primary text-on-primary'
+        : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-outline hover:text-on-surface'
+    }`;
+  const selectLabelClass =
+    'font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant';
+  const regionLinkClass =
+    'inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary';
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-6 sm:space-y-8 pb-28 md:pb-12">
-      {/* Header Title */}
-      <div className="space-y-2 border-b-2 border-[#5C3A21]/20 pb-5 sm:pb-6">
-        <h1 className="font-display font-black text-2xl sm:text-4xl text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
-          <Compass className="w-6 h-6 sm:w-8 sm:h-8 text-[#C85A32] shrink-0" />{' '}
-          <span>{t('Eksplorasi Kuliner Nusantara')}</span>
+    <div className="container-archive space-y-8 pb-28 pt-8 sm:space-y-10 sm:py-14 md:pb-16">
+      {/* Header halaman editorial */}
+      <header>
+        <div className="archive-rule" aria-hidden />
+        <p className="archive-kicker mt-5">
+          {language === 'en' ? 'Archive · Explore' : 'Arsip · Eksplorasi'}
+        </p>
+        <h1 className="type-h2 mt-3 text-on-surface">
+          {t('Eksplorasi Kuliner Nusantara')}
         </h1>
-        <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] max-w-2xl leading-relaxed">
+        <p className="type-lede mt-3 max-w-2xl text-on-surface-variant">
           {t(
             'Telusuri ratusan resep masakan autentik Indonesia dengan filter komprehensif berdasarkan wilayah, bahan, tingkat kesulitan, dan kategori hidangan.'
           )}
         </p>
-      </div>
+      </header>
 
-      {/* Filter Toolbar */}
-      <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-3.5 sm:p-5 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-3.5 sm:space-y-4">
-        {/* Search input */}
+      {/* Panel filter */}
+      <div className="card-archive space-y-5 p-4 sm:p-6">
+        {/* Pencarian */}
         <div className="relative">
-          <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#8C6239] absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2" />
+          <Search
+            className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-outline"
+            aria-hidden
+          />
+          <label htmlFor="eksplorasi-search" className="sr-only">
+            {language === 'en' ? 'Search recipes or ingredients' : 'Cari resep atau bahan'}
+          </label>
           <input
+            id="eksplorasi-search"
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -155,15 +176,14 @@ export default function EksplorasiClient({
                 ? 'Search recipes or ingredients...'
                 : 'Cari resep atau bahan (ayam, rendang...)'
             }
-            className="w-full min-h-12 pl-10 sm:pl-12 pr-4 py-3 rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/50 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
+            className="input-archive min-h-12 pl-12 text-sm"
           />
         </div>
 
-        {/* Filter Pills row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pt-1">
-          {/* Region Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 pb-1 w-full sm:w-auto">
-            <span className="text-xs font-bold text-[#8C6239] mr-1 shrink-0">
+        {/* Chip wilayah (wrap, tetap) + Pedas/Reset */}
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <span className={`${selectLabelClass} mr-1 shrink-0`}>
               {language === 'en' ? 'Region:' : 'Pulau:'}
             </span>
             {regions.map((reg) => (
@@ -173,56 +193,53 @@ export default function EksplorasiClient({
                   playClickSound();
                   setSelectedRegion(reg);
                 }}
-                className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 border-2 active:translate-y-0.5 ${
-                  selectedRegion === reg
-                    ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-                    : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
-                }`}
+                aria-pressed={selectedRegion === reg}
+                className={chipClass(selectedRegion === reg)}
               >
                 {getRegionLabel(reg)}
               </button>
             ))}
           </div>
 
-          {/* Quick Spicy toggle & Reset */}
-          <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+          <div className="flex shrink-0 items-center justify-between gap-2 sm:justify-end">
             <button
               onClick={() => {
                 playClickSound();
                 setSpicyOnly(!spicyOnly);
               }}
-              className={`min-h-11 flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition-all active:translate-y-0.5 ${
+              aria-pressed={spicyOnly}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
                 spicyOnly
-                  ? 'bg-[#B83B2B] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-                  : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#B83B2B]'
+                  ? 'border-cabai-600 bg-cabai-600 text-white'
+                  : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-cabai-600 hover:text-cabai-600'
               }`}
             >
-              <Flame className="w-3.5 h-3.5" /> {language === 'en' ? 'Spicy Only' : 'Pedas Saja'}
+              <Flame className="h-4 w-4" aria-hidden />{' '}
+              {language === 'en' ? 'Spicy Only' : 'Pedas Saja'}
             </button>
 
-            <button
-              onClick={handleResetFilters}
-              className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-[#5C3A21]/30 bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:border-[#C85A32] hover:text-[#C85A32] transition-all active:translate-y-0.5 shrink-0"
-            >
-              <FilterX className="w-4 h-4" />
+            <button onClick={handleResetFilters} className="btn-secondary px-4 text-sm">
+              <FilterX className="h-4 w-4" aria-hidden />
               {language === 'en' ? 'Reset Filters' : 'Reset Filter'}
             </button>
           </div>
         </div>
 
-        {/* Second row: Categories & Difficulties & Sort */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t-2 border-[#5C3A21]/20 text-xs">
-          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-2.5 sm:gap-3 w-full sm:w-auto">
-            {/* Category dropdown */}
-            <div className="flex flex-col items-stretch gap-1 min-w-0 lg:flex-1 lg:min-w-[170px]">
-              <span className="text-[#8C6239] font-bold shrink-0">{t('Kategori')}:</span>
+        {/* Dropdown: label di atas, selebar penuh (tetap) */}
+        <div className="flex flex-col justify-between gap-3 border-t border-outline-variant pt-5 text-sm sm:flex-row sm:items-center">
+          <div className="grid w-full grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:w-auto lg:flex lg:flex-wrap lg:items-end">
+            <div className="flex min-w-0 flex-col items-stretch gap-1.5 lg:min-w-[170px] lg:flex-1">
+              <label htmlFor="eksplorasi-category" className={selectLabelClass}>
+                {t('Kategori')}:
+              </label>
               <select
+                id="eksplorasi-category"
                 value={selectedCategory}
                 onChange={(e) => {
                   playClickSound();
                   setSelectedCategory(e.target.value);
                 }}
-                className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -232,16 +249,18 @@ export default function EksplorasiClient({
               </select>
             </div>
 
-            {/* Difficulty dropdown */}
-            <div className="flex flex-col items-stretch gap-1 min-w-0 lg:flex-1 lg:min-w-[170px]">
-              <span className="text-[#8C6239] font-bold shrink-0">{t('Tingkat Kesulitan')}:</span>
+            <div className="flex min-w-0 flex-col items-stretch gap-1.5 lg:min-w-[170px] lg:flex-1">
+              <label htmlFor="eksplorasi-difficulty" className={selectLabelClass}>
+                {t('Tingkat Kesulitan')}:
+              </label>
               <select
+                id="eksplorasi-difficulty"
                 value={selectedDifficulty}
                 onChange={(e) => {
                   playClickSound();
                   setSelectedDifficulty(e.target.value);
                 }}
-                className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
               >
                 {difficulties.map((d) => (
                   <option key={d} value={d}>
@@ -251,19 +270,19 @@ export default function EksplorasiClient({
               </select>
             </div>
 
-            {/* Cooking time dropdown (total: persiapan + memasak) */}
-            <div className="flex flex-col items-stretch gap-1 min-w-0 lg:flex-1 lg:min-w-[170px]">
-              <span className="text-[#8C6239] font-bold shrink-0">
+            <div className="flex min-w-0 flex-col items-stretch gap-1.5 lg:min-w-[170px] lg:flex-1">
+              <label htmlFor="eksplorasi-time" className={selectLabelClass}>
                 {language === 'en' ? 'Total Time:' : 'Waktu Total:'}
-              </span>
+              </label>
               <select
+                id="eksplorasi-time"
                 value={selectedTime}
                 onChange={(e) => {
                   playClickSound();
                   setSelectedTime(e.target.value as CookingTimeFilter);
                 }}
                 aria-label={language === 'en' ? 'Filter by total cooking time' : 'Filter berdasarkan waktu total memasak'}
-                className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
               >
                 {timeFilters.map((filter) => (
                   <option key={filter} value={filter}>
@@ -274,16 +293,18 @@ export default function EksplorasiClient({
             </div>
           </div>
 
-          {/* Sort By */}
-          <div className="flex flex-col items-stretch gap-1 min-w-0 w-full lg:w-auto lg:min-w-[170px]">
-            <span className="text-[#8C6239] font-bold shrink-0">{t('Urutkan:')}</span>
+          <div className="flex w-full min-w-0 flex-col items-stretch gap-1.5 lg:w-auto lg:min-w-[170px]">
+            <label htmlFor="eksplorasi-sort" className={selectLabelClass}>
+              {t('Urutkan:')}
+            </label>
             <select
+              id="eksplorasi-sort"
               value={sortBy}
               onChange={(e) => {
                 playClickSound();
                 setSortBy(e.target.value as any);
               }}
-              className="min-h-11 w-full min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+              className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
             >
               <option value="newest">{t('Terbaru')}</option>
               <option value="rating">{t('Rating Tertinggi')}</option>
@@ -298,8 +319,8 @@ export default function EksplorasiClient({
           aria-label={language === 'en' ? 'Browse recipes by region' : 'Jelajahi resep per daerah'}
           className="flex flex-wrap items-center gap-2"
         >
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#8C6239] shrink-0">
-            <MapPin className="w-3.5 h-3.5" />
+          <span className={`${selectLabelClass} inline-flex shrink-0 items-center gap-1.5`}>
+            <MapPin className="h-3.5 w-3.5" aria-hidden />
             {language === 'en' ? 'Browse by region:' : 'Jelajahi per daerah:'}
           </span>
           {regionPages.map((region) => (
@@ -307,10 +328,10 @@ export default function EksplorasiClient({
               key={region.slug}
               href={`/daerah/${region.slug}`}
               onClick={() => playClickSound()}
-              className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FCF9F2] dark:bg-[#241912] text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] hover:text-[#C85A32] transition-colors active:translate-y-0.5"
+              className={regionLinkClass}
             >
               {language === 'en' && region.name === 'Jawa' ? 'Java' : region.name}
-              <span className="font-mono text-[10px] text-[#8C6239]">({region.count})</span>
+              <span className="font-mono text-[11px] text-outline">({region.count})</span>
             </Link>
           ))}
         </nav>
@@ -320,33 +341,36 @@ export default function EksplorasiClient({
           kontributor komunitas di data resep; seed sistem dikecualikan. */}
       <ContributorLeaderboard recipes={initialRecipes} />
 
-      {/* Results Count & Grid */}
-      <div className="space-y-4">
+      {/* Jumlah hasil + grid kartu */}
+      <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-mono font-bold text-[#8C6239]" aria-live="polite">
+          <p
+            className="font-mono text-xs font-semibold uppercase tracking-wide text-on-surface-variant"
+            aria-live="polite"
+          >
             {language === 'en' ? (
               <>
-                Displaying <strong>{filteredRecipes.length}</strong> of{' '}
-                <strong>{initialRecipes.length}</strong> archipelago scrolls
+                Displaying <strong className="text-on-surface">{filteredRecipes.length}</strong> of{' '}
+                <strong className="text-on-surface">{initialRecipes.length}</strong> recipes
               </>
             ) : (
               <>
-                Menampilkan <strong>{filteredRecipes.length}</strong> dari{' '}
-                <strong>{initialRecipes.length}</strong> gulungan resep
+                Menampilkan <strong className="text-on-surface">{filteredRecipes.length}</strong> dari{' '}
+                <strong className="text-on-surface">{initialRecipes.length}</strong> resep
               </>
             )}
           </p>
           <button
             onClick={handleResetFilters}
-            className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-[#5C3A21]/30 bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:border-[#C85A32] hover:text-[#C85A32] transition-all active:translate-y-0.5"
+            className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary"
           >
-            <FilterX className="w-4 h-4" />
+            <FilterX className="h-4 w-4" aria-hidden />
             {language === 'en' ? 'Reset Filters' : 'Reset Filter'}
           </button>
         </div>
 
         {filteredRecipes.length > 0 ? (
-          <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {filteredRecipes.map((recipe) => (
               <RecipeCard
                 key={recipe.id}
@@ -356,21 +380,22 @@ export default function EksplorasiClient({
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 sm:py-20 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-dashed border-[#5C3A21]/40 p-6 sm:p-8 space-y-3">
-            <h4 className="font-display font-bold text-lg text-[#2C1E16] dark:text-[#F6EFE2]">
-              {language === 'en'
-                ? 'No recipe scrolls match your criteria'
-                : 'Tidak ada gulungan resep yang memenuhi kriteria'}
-            </h4>
-            <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
-              {language === 'en'
-                ? 'Try clearing some filters or search for more common ingredients.'
-                : 'Coba kurangi filter atau gunakan kata kunci pencarian yang lebih umum.'}
+          <div className="card-archive border-dashed px-6 py-16 text-center sm:py-20">
+            <p className="archive-kicker">
+              {language === 'en' ? 'Archive · No matches' : 'Arsip · Tidak ditemukan'}
             </p>
-            <button
-              onClick={handleResetFilters}
-              className="min-h-11 inline-flex items-center px-4 py-2 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
-            >
+            <h2 className="type-h3 mt-3 text-on-surface">
+              {language === 'en'
+                ? 'No recipes match your criteria'
+                : 'Tidak ada resep yang memenuhi kriteria'}
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-on-surface-variant">
+              {language === 'en'
+                ? 'Try removing one filter at a time, or search for a common ingredient such as chicken, coconut milk, or chili.'
+                : 'Coba lepas satu filter pada satu waktu, atau cari bahan umum seperti ayam, santan, atau cabai.'}
+            </p>
+            <button onClick={handleResetFilters} className="btn-primary mt-6 text-sm">
+              <FilterX className="h-4 w-4" aria-hidden />
               {language === 'en' ? 'Reset Filters' : 'Reset Filter'}
             </button>
           </div>

@@ -5,17 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Search,
-  Flame,
-  ChefHat,
   ArrowRight,
-  Compass,
   Check,
-  Utensils,
   BookOpen,
-  SlidersHorizontal,
   Award,
-  Zap,
   Sparkles,
+  Clock,
 } from 'lucide-react';
 import { Recipe } from '@/types';
 import RecipeCard from '@/components/recipe/RecipeCard';
@@ -32,10 +27,43 @@ interface HomeClientProps {
   savedRecipeIds: string[];
 }
 
+/* Pola kepala section arsip: kicker bernomor + judul Fraunces + garis ganda. */
+function SectionHeading({
+  index,
+  kicker,
+  title,
+  description,
+  action,
+}: {
+  index: string;
+  kicker: string;
+  title: string;
+  description?: string;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="archive-rule pt-6 sm:pt-8">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0 max-w-2xl">
+          <p className="archive-kicker">
+            {index} — {kicker}
+          </p>
+          <h2 className="type-h2 mt-2 text-on-surface">{title}</h2>
+          {description && (
+            <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{description}</p>
+          )}
+        </div>
+        {action}
+      </div>
+    </div>
+  );
+}
+
 export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClientProps) {
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const { openAI } = useAI();
+  const en = language === 'en';
   const [localMyRecipes, setLocalMyRecipes] = useState<Recipe[]>([]);
   const [mastery, setMastery] = useState<UserMastery | null>(null);
 
@@ -85,13 +113,13 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
   const greeting = getGreeting();
 
   const regions = [
-    { name: 'All', label: t('Semua Daerah'), badge: language === 'en' ? 'Archipelago Tavern' : 'Kedai Nusantara' },
-    { name: 'Sumatra', label: 'Sumatra', badge: language === 'en' ? 'Rendang & Curry' : 'Rendang & Gulai' },
-    { name: 'Jawa', label: language === 'en' ? 'Java' : 'Jawa', badge: language === 'en' ? 'Rawon & Soto' : 'Rawon & Soto' },
-    { name: 'Bali', label: 'Bali & NTB', badge: language === 'en' ? 'Betutu & Matah' : 'Betutu & Matah' },
-    { name: 'Sulawesi', label: 'Sulawesi', badge: language === 'en' ? 'Coto & Woku' : 'Coto & Woku' },
-    { name: 'Kalimantan', label: 'Kalimantan', badge: language === 'en' ? 'Soto Banjar' : 'Soto Banjar' },
-    { name: 'Papua', label: 'Papua & Maluku', badge: language === 'en' ? 'Yellow Broth' : 'Kuah Kuning' },
+    { name: 'All', label: t('Semua Daerah'), badge: en ? 'Archipelago Tavern' : 'Kedai Nusantara' },
+    { name: 'Sumatra', label: 'Sumatra', badge: en ? 'Rendang & Curry' : 'Rendang & Gulai' },
+    { name: 'Jawa', label: en ? 'Java' : 'Jawa', badge: en ? 'Rawon & Soto' : 'Rawon & Soto' },
+    { name: 'Bali', label: 'Bali & NTB', badge: en ? 'Betutu & Matah' : 'Betutu & Matah' },
+    { name: 'Sulawesi', label: 'Sulawesi', badge: en ? 'Coto & Woku' : 'Coto & Woku' },
+    { name: 'Kalimantan', label: 'Kalimantan', badge: en ? 'Soto Banjar' : 'Soto Banjar' },
+    { name: 'Papua', label: 'Papua & Maluku', badge: en ? 'Yellow Broth' : 'Kuah Kuning' },
   ];
 
   const categories = [
@@ -156,184 +184,293 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
     });
   }, [allCombinedRecipes, searchQuery, selectedRegion, selectedCategory, selectedIngredients]);
 
-  return (
-    <div className="space-y-10 sm:space-y-16 pb-28 md:pb-16">
-      {/* Hero Section - Papan Kedai Nusantara */}
-      <section className="relative pt-6 sm:pt-12 pb-8 sm:pb-12 bg-linear-to-b from-[#EFE4CE]/60 via-[#F6EFE2] to-[#F6EFE2] dark:from-[#241912] dark:to-[#1C1410] border-b-2 border-[#5C3A21]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5">
-            {/* Tagline */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#C85A32] dark:text-[#E26E45] text-xs font-black tracking-wide border-2 border-[#5C3A21]/30 shadow-[2px_2px_0px_#2C1E16]">
-              <Utensils className="w-3.5 h-3.5" />
-              <span>{language === 'en' ? 'Archipelago Tavern & Grimoire' : 'Kedai & Kitab Resep Nusantara'}</span>
-            </div>
+  /* Kartu arsip hero: resep pertama dari data existing yang punya gambar.
+     next/image hanya untuk host di remotePatterns next.config; host lain
+     memakai <img> eager agar tidak error runtime. */
+  const featuredRecipe = initialRecipes.find((r) => r.image);
+  const featuredOptimizable = (() => {
+    if (!featuredRecipe) return false;
+    if (featuredRecipe.image.startsWith('/')) return true;
+    try {
+      const host = new URL(featuredRecipe.image).hostname;
+      return (
+        [
+          'images.unsplash.com',
+          'firebasestorage.googleapis.com',
+          'lh3.googleusercontent.com',
+          'assets.mixkit.co',
+          'placehold.co',
+        ].includes(host) || host.endsWith('.supabase.co')
+      );
+    } catch {
+      return false;
+    }
+  })();
 
-            {/* Headline */}
-            <h1 className="font-display font-black text-[1.7rem] min-[420px]:text-4xl sm:text-5xl lg:text-6xl break-words text-[#2C1E16] dark:text-[#F6EFE2] tracking-tight leading-[1.18] sm:leading-[1.15]">
+  const almanacRows = en
+    ? [
+        { title: 'Spice profiles', text: 'Flavor notes and the culinary role of candlenut, kluwek, galangal, and other traditional spices.' },
+        { title: 'Ingredient substitutes', text: 'Emergency blends when an ingredient runs out mid-recipe.' },
+        { title: 'Ratios & measures', text: 'Accurate proportions for tamarind, spices, and seasonings.' },
+      ]
+    : [
+        { title: 'Profil rasa rempah', text: 'Catatan rasa dan peran kuliner kemiri, kluwek, laja, dan bumbu tradisional lainnya.' },
+        { title: 'Substitusi bahan', text: 'Racikan darurat saat bahan habis di tengah memasak.' },
+        { title: 'Takaran & rasio', text: 'Proporsi terukur untuk asam kandis, rempah, dan bumbu.' },
+      ];
+
+  return (
+    <div className="pb-28 md:pb-16">
+      {/* Hero asimetris: teks kiri, kartu arsip kanan */}
+      <section className="border-b border-outline-variant">
+        <div className="container-archive grid items-center gap-10 pb-12 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-16 lg:pt-20">
+          <div className="lg:col-span-7">
+            <p className="archive-kicker">
+              {en ? 'Archipelago Kitchen Archive' : 'Arsip Dapur Nusantara'} — {greeting.time}
+            </p>
+            <h1 className="type-hero mt-4 max-w-[16ch] break-words text-on-surface">
               {greeting.title}
             </h1>
-
-            <p className="text-xs sm:text-base text-[#5C3A21] dark:text-[#D9C8AA] max-w-xl mx-auto leading-relaxed">
+            <p className="type-lede mt-5 max-w-xl text-on-surface-variant">
               {t(
                 'Jelajahi warisan resep autentik dari 6 kepulauan besar Indonesia. Dilengkapi takaran porsi terukur dan panduan langkah demi langkah.'
               )}
             </p>
 
-            {/* Practical Search Bar */}
-            <div className="pt-2 max-w-2xl mx-auto space-y-2.5">
-              <div className="relative flex items-center bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-1.5 sm:p-2 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[4px_4px_0px_#2C1E16]">
-                <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#8C6239] ml-2.5 sm:ml-3 shrink-0" />
+            {/* Satu CTA primer + sekunder teks bergaris */}
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href="/eksplorasi"
+                onClick={() => playClickSound()}
+                className="btn-primary text-sm sm:text-base"
+              >
+                {en ? 'Start Cooking' : 'Mulai Meracik'}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/resep/tambah"
+                onClick={() => playClickSound()}
+                className="inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+              >
+                {t('Tulis Resep')}
+              </Link>
+            </div>
+
+            {/* Pencarian katalog */}
+            <div className="mt-9 max-w-xl">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={
-                    language === 'en'
-                      ? 'Search recipes, spices, or regions...'
-                      : 'Cari masakan atau bahan (Ayam, Rendang, Santan)...'
+                    en
+                      ? 'Search recipes, spices, or regions…'
+                      : 'Cari masakan atau bahan (Ayam, Rendang, Santan)…'
                   }
-                  className="w-full min-w-0 min-h-11 bg-transparent px-2.5 sm:px-3 py-2 text-base text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none"
+                  aria-label={en ? 'Search recipes' : 'Cari resep'}
+                  className="input-archive pl-11 pr-20 text-base shadow-soft"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="min-h-11 px-2 text-xs text-[#8C6239] hover:text-[#2C1E16] font-bold shrink-0"
+                    className="absolute right-1.5 top-1/2 min-h-11 -translate-y-1/2 px-3 text-sm font-bold text-on-surface-variant transition-colors hover:text-primary"
                   >
-                    {language === 'en' ? 'Clear' : 'Hapus'}
+                    {en ? 'Clear' : 'Hapus'}
                   </button>
                 )}
-                <button
-                  onClick={() => openAlmanac(searchQuery)}
-                  className="hidden sm:flex min-h-11 items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#4A7C59] text-white hover:bg-[#365C41] text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 shrink-0"
-                  title={language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah Nusantara'}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>{language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}</span>
-                </button>
               </div>
 
-              {/* Quick shortcuts: Kitab Rempah (mobile) + Chef Rasa */}
-              <div className="flex items-center justify-center gap-2">
+              {/* Pintasan sekunder: Kitab Rempah + Chef Rasa */}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => openAlmanac(searchQuery)}
-                  className="flex-1 sm:hidden min-h-11 py-2 px-3 rounded-xl bg-[#4A7C59] text-white text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-1.5 active:translate-y-0.5"
+                  className="btn-secondary px-4 text-sm"
+                  title={en ? 'Open Spice Almanac' : 'Buka Kitab Rempah Nusantara'}
                 >
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                  <span>{language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}</span>
+                  <BookOpen className="h-4 w-4 text-secondary" />
+                  {en ? 'Spice Almanac' : 'Kitab Rempah'}
                 </button>
                 <button
                   onClick={() => {
                     playClickSound();
                     openAI();
                   }}
-                  className="group flex-1 sm:flex-none min-h-11 py-1.5 pl-1.5 pr-4 rounded-full bg-gradient-to-r from-[#F3D9B8] to-[#D99B26] hover:-translate-y-0.5 hover:shadow-[3px_4px_0px_#2C1E16] text-[#2C1E16] text-xs sm:text-sm font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-center gap-2 transition-all duration-200 active:scale-95"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-4 text-sm font-bold text-on-surface transition-colors hover:border-accent"
                 >
-                  <span className="chef-rasa-wiggle-hover relative block w-8 h-8 rounded-full overflow-hidden border-2 border-[#2C1E16] bg-[#F6EFE2] shrink-0">
-                    <Image src="/chef-rasa.png" alt="" width={512} height={512} className="w-full h-full object-cover" />
+                  <span className="chef-rasa-wiggle-hover relative block h-8 w-8 shrink-0 overflow-hidden rounded-full border border-outline-variant bg-surface">
+                    <Image
+                      src="/chef-rasa.png"
+                      alt=""
+                      width={512}
+                      height={512}
+                      sizes="32px"
+                      className="h-full w-full object-cover"
+                    />
                   </span>
-                  <span>{language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}</span>
-                  <Sparkles aria-hidden="true" className="chef-rasa-twinkle w-4 h-4 shrink-0 text-[#C85A32]" />
+                  {en ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
+                  <Sparkles aria-hidden="true" className="chef-rasa-twinkle h-4 w-4 shrink-0 text-primary" />
                 </button>
               </div>
 
-              {/* Chef Mastery Status Banner if user has played */}
+              {/* Status penguasaan, bila sudah pernah memasak */}
               {mastery && mastery.cookedRecipeIds.length > 0 && (
-                <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] border-2 border-[#D99B26] shadow-[2px_2px_0px_#2C1E16] flex items-center justify-between text-xs font-bold">
-                  <div className="flex items-center gap-2">
-                    <Award className="w-4 h-4 text-[#D99B26] shrink-0" />
-                    <span className="text-[#2C1E16] dark:text-[#F6EFE2] truncate">
+                <div className="card-archive mt-4 flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <Award className="h-4 w-4 shrink-0 text-accent" />
+                    <span className="truncate text-on-surface">
                       {mastery.title} (Level {mastery.level})
                     </span>
-                  </div>
-                  <span className="text-[#4A7C59] font-mono shrink-0 ml-2">
-                    {mastery.cookedRecipeIds.length} {language === 'en' ? 'Mastered' : 'Dikuasai'} (+{mastery.xp} XP)
+                  </span>
+                  <span className="shrink-0 font-mono text-xs text-secondary">
+                    {mastery.cookedRecipeIds.length} {en ? 'Mastered' : 'Dikuasai'} (+{mastery.xp} XP)
                   </span>
                 </div>
               )}
             </div>
           </div>
+
+          {/* Komposisi kartu arsip kanan */}
+          <div className="lg:col-span-5">
+            {featuredRecipe ? (
+              <Link
+                href={`/resep/${featuredRecipe.slug || featuredRecipe.id}`}
+                onClick={() => playClickSound()}
+                className="card-archive-interactive group block overflow-hidden"
+              >
+                <span className="relative block aspect-[4/3] lg:aspect-[4/5]">
+                  {featuredOptimizable ? (
+                    <Image
+                      src={featuredRecipe.image}
+                      alt={featuredRecipe.title}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={featuredRecipe.image}
+                      alt={featuredRecipe.title}
+                      loading="eager"
+                      fetchPriority="high"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
+                  {featuredRecipe.region && (
+                    <span className="stamp-label absolute left-4 top-4 bg-surface/90 text-primary">
+                      {featuredRecipe.region}
+                    </span>
+                  )}
+                </span>
+                <span className="block p-5 sm:p-6">
+                  <span className="archive-kicker">{en ? 'From the Archive' : 'Dari Arsip'}</span>
+                  <span className="font-display mt-2 block text-2xl font-bold leading-tight text-on-surface group-hover:text-primary">
+                    {featuredRecipe.title}
+                  </span>
+                  {(featuredRecipe.prepTime || featuredRecipe.cookTime) && (
+                    <span className="mt-3 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">
+                      <Clock className="h-3.5 w-3.5" />
+                      {[featuredRecipe.prepTime, featuredRecipe.cookTime]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  )}
+                </span>
+              </Link>
+            ) : (
+              <div className="card-archive p-6 sm:p-8">
+                <p className="archive-kicker">{en ? 'From the Archive' : 'Dari Arsip'}</p>
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  {regions.slice(1).map((reg) => (
+                    <span key={reg.name} className="stamp-label text-primary">
+                      {reg.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-        {/* Ingredient Pantry Filter */}
-        <section className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-6 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[4px_4px_0px_#2C1E16] space-y-3">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2]">
-                {language === 'en' ? 'Pantry Ingredients at Home' : 'Punya Bahan Apa di Rumah?'}
-              </h3>
-              <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
-                {language === 'en'
-                  ? 'Select available kitchen ingredients to reveal matching recipes'
-                  : 'Pilih bahan yang ada di kulkas atau dapur Anda'}
-              </p>
-            </div>
-            {selectedIngredients.length > 0 && (
-              <button
-                onClick={() => {
-                  playClickSound();
-                  setSelectedIngredients([]);
-                }}
-                className="text-xs font-bold text-[#C85A32] hover:underline"
-              >
-                {language === 'en' ? 'Reset Ingredients' : 'Atur Ulang Bahan'}
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+      <div className="container-archive space-y-14 pt-12 sm:space-y-20 sm:pt-16">
+        {/* 01 — Bahan di rumah */}
+        <section className="space-y-6">
+          <SectionHeading
+            index="01"
+            kicker={en ? 'Pantry' : 'Bahan di Rumah'}
+            title={en ? 'Pantry Ingredients at Home' : 'Punya Bahan Apa di Rumah?'}
+            description={
+              en
+                ? 'Select available kitchen ingredients to reveal matching recipes.'
+                : 'Pilih bahan yang ada di kulkas atau dapur Anda.'
+            }
+            action={
+              selectedIngredients.length > 0 ? (
+                <button
+                  onClick={() => {
+                    playClickSound();
+                    setSelectedIngredients([]);
+                  }}
+                  className="inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+                >
+                  {en ? 'Reset Ingredients' : 'Atur Ulang Bahan'}
+                </button>
+              ) : undefined
+            }
+          />
+          <div className="flex flex-wrap gap-2">
             {popularIngredients.map((ing) => {
               const isSelected = selectedIngredients.includes(ing);
               return (
                 <button
                   key={ing}
                   onClick={() => toggleIngredient(ing)}
-                  className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold transition-all border-2 flex items-center gap-1.5 active:translate-y-0.5 ${
+                  aria-pressed={isSelected}
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors ${
                     isSelected
-                      ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-                      : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
+                      ? 'border-primary bg-primary text-on-primary'
+                      : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary hover:text-primary'
                   }`}
                 >
-                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                  <span>{ing}</span>
+                  {isSelected && <Check className="h-3.5 w-3.5 stroke-3" />}
+                  {ing}
                 </button>
               );
             })}
           </div>
         </section>
 
-        {/* Tantangan Mingguan (Paket 4) — berganti deterministik tiap minggu ISO */}
+        {/* 02 — Tantangan mingguan, panel editorial lebar */}
         <WeeklyChallengeCard />
 
-        {/* Region Archipelago Filter */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between border-b-2 border-[#5C3A21]/20 pb-3 flex-wrap gap-2">
-            <div>
-              <h2 className="font-display font-black text-xl sm:text-2xl text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
-                <Compass className="w-5 h-5 text-[#C85A32]" />
-                <span>{language === 'en' ? 'Archipelago Regions' : 'Kepulauan Citarasa Nusantara'}</span>
-              </h2>
-              <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
-                {language === 'en'
-                  ? 'Discover traditional culinary signatures from across the islands'
-                  : 'Jelajahi resep khas daerah dari Sabang sampai Merauke'}
-              </p>
-            </div>
-
-            <Link
-              href="/eksplorasi"
-              onClick={() => playClickSound()}
-              className="text-xs font-black text-[#C85A32] hover:underline flex items-center gap-1"
-            >
-              <span>{language === 'en' ? 'View All Scrolls' : 'Lihat Semua Gulungan'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-            {regions.map((reg) => {
+        {/* 03 — Kepulauan citarasa */}
+        <section className="space-y-6">
+          <SectionHeading
+            index="03"
+            kicker={en ? 'Regions' : 'Daerah'}
+            title={en ? 'Archipelago Regions' : 'Kepulauan Citarasa Nusantara'}
+            description={
+              en
+                ? 'Discover traditional culinary signatures from across the islands.'
+                : 'Jelajahi resep khas daerah dari Sabang sampai Merauke.'
+            }
+            action={
+              <Link
+                href="/eksplorasi"
+                onClick={() => playClickSound()}
+                className="inline-flex min-h-11 items-center gap-1.5 border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+              >
+                {en ? 'View All Recipes' : 'Lihat Semua Resep'}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            }
+          />
+          <div className="grid grid-cols-2 gap-2.5 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7">
+            {regions.map((reg, i) => {
               const isSelected = selectedRegion === reg.name;
               return (
                 <button
@@ -342,18 +479,26 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                     playClickSound();
                     setSelectedRegion(reg.name);
                   }}
-                  className={`p-3 rounded-xl border-2 text-left transition-all active:translate-y-0.5 last:col-span-2 sm:last:col-span-1 ${
+                  aria-pressed={isSelected}
+                  className={`min-h-11 rounded-lg border p-3 text-left transition-colors last:col-span-2 sm:last:col-span-1 ${
                     isSelected
-                      ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16]'
-                      : 'bg-[#FCF9F2] dark:bg-[#241912] border-[#5C3A21]/40 text-[#2C1E16] dark:text-[#F6EFE2] hover:border-[#5C3A21]'
+                      ? 'border-primary bg-primary text-on-primary'
+                      : 'border-outline-variant bg-surface-container-low text-on-surface hover:border-primary'
                   }`}
                 >
-                  <span className="font-display font-black text-xs sm:text-sm block">
+                  <span
+                    className={`font-mono text-[10px] font-semibold tracking-[0.14em] ${
+                      isSelected ? 'text-on-primary/80' : 'text-primary'
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-display mt-1 block text-sm font-bold leading-tight">
                     {reg.label}
                   </span>
                   <span
-                    className={`text-[10px] mt-0.5 block truncate ${
-                      isSelected ? 'text-amber-200' : 'text-[#8C6239] dark:text-[#D1A67B]'
+                    className={`mt-0.5 block truncate text-[11px] ${
+                      isSelected ? 'text-on-primary/85' : 'text-on-surface-variant'
                     }`}
                   >
                     {reg.badge}
@@ -364,38 +509,43 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
           </div>
         </section>
 
-        {/* Category Tabs & Recipe Grid */}
+        {/* 04 — Katalog resep */}
         <section className="space-y-6">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 w-full sm:w-auto">
-              {categories.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => {
-                      playClickSound();
-                      setSelectedCategory(cat.id);
-                    }}
-                    className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border-2 active:translate-y-0.5 shrink-0 ${
-                      isSelected
-                        ? 'bg-[#4A7C59] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-                        : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <span className="text-xs font-mono font-bold text-[#8C6239]">
-              {filteredRecipes.length} {language === 'en' ? 'scrolls found' : 'gulungan ditemukan'}
-            </span>
+          <SectionHeading
+            index="04"
+            kicker={en ? 'Catalog' : 'Katalog'}
+            title={en ? 'Recipes from the Archive' : 'Resep dari Arsip'}
+            action={
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+                {filteredRecipes.length} {en ? 'recipes found' : 'resep ditemukan'}
+              </p>
+            }
+          />
+          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => {
+                    playClickSound();
+                    setSelectedCategory(cat.id);
+                  }}
+                  aria-pressed={isSelected}
+                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors ${
+                    isSelected
+                      ? 'border-secondary bg-secondary text-on-secondary'
+                      : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-secondary hover:text-secondary'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
           </div>
 
           {filteredRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
               {filteredRecipes.map((recipe) => (
                 <RecipeCard
                   key={recipe.id}
@@ -405,15 +555,15 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
               ))}
             </div>
           ) : (
-            <div className="text-center py-16 px-4 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-dashed border-[#5C3A21]/40 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#EFE4CE] text-[#C85A32] flex items-center justify-center mx-auto border border-[#5C3A21]/30">
-                <Search className="w-6 h-6" />
+            <div className="card-archive border-dashed px-4 py-14 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-primary">
+                <Search className="h-6 w-6" />
               </div>
-              <h3 className="font-display font-bold text-base text-[#2C1E16] dark:text-[#F6EFE2]">
-                {language === 'en' ? 'No recipes found' : 'Tidak ada resep yang sesuai'}
+              <h3 className="type-h3 mt-4 text-on-surface">
+                {en ? 'No recipes found' : 'Tidak ada resep yang sesuai'}
               </h3>
-              <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA] max-w-md mx-auto leading-relaxed">
-                {language === 'en'
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-on-surface-variant">
+                {en
                   ? 'Try fewer search keywords or adjust pantry ingredients to discover more archipelago recipes.'
                   : 'Coba kurangi kata kunci pencarian atau sesuaikan pilihan bahan kulkas untuk melihat resep Nusantara lainnya.'}
               </p>
@@ -425,40 +575,77 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                   setSelectedCategory('All');
                   setSelectedIngredients([]);
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[#C85A32] text-white text-xs font-bold border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+                className="btn-primary mt-5 text-sm"
               >
-                {language === 'en' ? 'Reset All Filters' : 'Reset Semua Filter'}
+                {en ? 'Reset All Filters' : 'Reset Semua Filter'}
               </button>
             </div>
           )}
         </section>
 
-        {/* Kitab Rempah Nusantara Showcase Banner (Replaces AI Slop Banner) */}
-        <section className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-5 sm:p-10 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#4A7C59]/15 text-[#4A7C59] dark:text-[#88C59A] border border-[#4A7C59]/30 text-xs font-black">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{language === 'en' ? 'Archipelago Spice Almanac' : 'Kitab Rempah & Rahasia Bumbu'}</span>
-            </div>
-            <h3 className="font-display font-black text-xl sm:text-3xl text-[#2C1E16] dark:text-[#F6EFE2] leading-tight">
-              {language === 'en'
+        {/* 05 — Kitab Rempah sebagai daftar editorial bernomor */}
+        <section className="space-y-6">
+          <SectionHeading
+            index="05"
+            kicker={en ? 'Spice Almanac' : 'Kitab Rempah'}
+            title={
+              en
                 ? 'Missing an Ingredient or Need Accurate Substitutes?'
-                : 'Bingung Takaran Bumbu atau Kehabisan Bahan?'}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] leading-relaxed">
-              {language === 'en'
-                ? 'Open the Nusantara Spice Almanac for instant ratios on candlenut, kluwek, galangal, tamarind, and other authentic spices. 100% curated, zero wait time, completely offline.'
-                : 'Buka Kitab Rempah Nusantara untuk mengetahui profil rasa, peran kuliner, dan racikan darurat kemiri, kluwek, laja, asam kandis, dan bumbu tradisional lainnya secara instan!'}
-            </p>
-          </div>
-
-          <button
-            onClick={() => openAlmanac()}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#4A7C59] hover:bg-[#365C41] text-white font-black text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] transition-transform active:translate-y-0.5 shrink-0 flex items-center justify-center gap-2"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>{language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah'}</span>
+                : 'Bingung Takaran Bumbu atau Kehabisan Bahan?'
+            }
+            description={
+              en
+                ? 'Open the Nusantara Spice Almanac for instant ratios and substitutes — curated, with no wait.'
+                : 'Buka Kitab Rempah Nusantara untuk profil rasa, peran kuliner, dan racikan darurat bumbu tradisional secara instan.'
+            }
+          />
+          <ol>
+            {almanacRows.map((row, i) => (
+              <li
+                key={row.title}
+                className="grid gap-1 border-b border-outline-variant py-5 sm:grid-cols-12 sm:gap-6"
+              >
+                <span className="font-mono text-sm font-semibold text-primary sm:col-span-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="font-display text-lg font-bold text-on-surface sm:col-span-4">
+                  {row.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-on-surface-variant sm:col-span-7">
+                  {row.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <button onClick={() => openAlmanac()} className="btn-secondary text-sm">
+            <BookOpen className="h-4 w-4 text-secondary" />
+            {en ? 'Open Spice Almanac' : 'Buka Kitab Rempah'}
           </button>
+        </section>
+
+        {/* CTA penutup */}
+        <section className="archive-rule pt-10 text-left sm:pt-14">
+          <p className="archive-kicker">{en ? 'Contribute' : 'Ikut Mengarsipkan'}</p>
+          <h2 className="type-h2 mt-3 max-w-[22ch] text-on-surface">
+            {en ? 'Have a family recipe worth keeping?' : 'Punya resep keluarga yang layak disimpan?'}
+          </h2>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href="/resep/tambah"
+              onClick={() => playClickSound()}
+              className="btn-primary text-sm sm:text-base"
+            >
+              {t('Tulis Resep')}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/eksplorasi"
+              onClick={() => playClickSound()}
+              className="inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+            >
+              {en ? 'Explore the catalog' : 'Jelajahi katalog'}
+            </Link>
+          </div>
         </section>
       </div>
     </div>

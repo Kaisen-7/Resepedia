@@ -80,7 +80,7 @@ export default function AdminRecipesPage() {
 
       <form
         onSubmit={handleSearch}
-        className="flex items-center gap-2 rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] px-3 shadow-[3px_3px_0px_#2C1E16]"
+        className="flex items-center gap-2 rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] px-3 shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]"
       >
         <Search className="w-4 h-4 text-[#8C6239] shrink-0" />
         <input
@@ -110,11 +110,11 @@ export default function AdminRecipesPage() {
       )}
 
       {loading ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <p className="font-display font-black text-xl">Memuat resep…</p>
         </div>
       ) : recipes.length === 0 ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <p className="font-display font-black text-xl">Tidak ada resep yang cocok</p>
           <p className="text-sm font-bold text-[#8C6239] mt-1">
             Coba kata kunci lain, atau tambah resep baru dari situs utama.
@@ -125,7 +125,7 @@ export default function AdminRecipesPage() {
         {/* Kartu bertumpuk di mobile (<md) */}
         <div className="md:hidden space-y-3">
           {recipes.map((r) => (
-            <article key={r.id} className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[4px_4px_0px_#2C1E16] space-y-3">
+            <article key={r.id} className="rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] space-y-3">
               <div className="min-w-0">
                 <h2 className="font-bold break-words">{r.title}</h2>
                 {r.isDefault && (
@@ -135,15 +135,15 @@ export default function AdminRecipesPage() {
                 <p className="text-xs font-bold text-[#8C6239] mt-1 break-words">{r.authorName} • {formatAdminDate(r.createdAt)}</p>
               </div>
               <div className="flex gap-2">
-                <Link href={`/resep/${r.slug}`} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#5C3A21]/40 text-xs font-black"><Eye className="w-4 h-4" /> Lihat</Link>
-                <Link href={`/resep/${r.slug}/edit`} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#5C3A21]/40 text-xs font-black"><Pencil className="w-4 h-4" /> Edit</Link>
+                <Link href={`/resep/${r.slug}`} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#5C3A21]/30 text-xs font-black"><Eye className="w-4 h-4" /> Lihat</Link>
+                <Link href={`/resep/${r.slug}/edit`} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#5C3A21]/30 text-xs font-black"><Pencil className="w-4 h-4" /> Edit</Link>
                 <button type="button" disabled={deletingId === r.id} onClick={() => handleDelete(r)} className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#B83B2B]/60 text-[#B83B2B] text-xs font-black disabled:opacity-50"><Trash2 className="w-4 h-4" /> Hapus</button>
               </div>
             </article>
           ))}
           <p className="text-xs font-bold text-[#8C6239]">Menampilkan {recipes.length} resep (maksimal 100 terbaru).</p>
         </div>
-        <div className="hidden md:block rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
+        <div className="hidden md:block rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm min-w-[720px]">
               <thead>
@@ -182,14 +182,14 @@ export default function AdminRecipesPage() {
                         <Link
                           href={`/resep/${r.slug}`}
                           title="Lihat resep"
-                          className="w-11 h-11 rounded-lg border-2 border-[#5C3A21]/40 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
+                          className="w-11 h-11 rounded-lg border border-[#5C3A21]/30 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
                         >
                           <Eye className="w-4 h-4" />
                         </Link>
                         <Link
                           href={`/resep/${r.slug}/edit`}
                           title="Edit resep"
-                          className="w-11 h-11 rounded-lg border-2 border-[#5C3A21]/40 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
+                          className="w-11 h-11 rounded-lg border border-[#5C3A21]/30 flex items-center justify-center hover:bg-[#EFE4CE] dark:hover:bg-[#422B1D]"
                         >
                           <Pencil className="w-4 h-4" />
                         </Link>

@@ -27,44 +27,49 @@ export default function DaerahClient({
     language === 'en' && regionName === 'Jawa' ? 'Java' : regionName;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-6 sm:space-y-8 pb-28 md:pb-12">
-      {/* Header daerah */}
-      <div className="space-y-3 border-b-2 border-[#5C3A21]/20 pb-5 sm:pb-6">
+    <div className="container-archive space-y-8 pb-28 pt-8 sm:space-y-10 sm:py-14 md:pb-16">
+      {/* Header daerah editorial */}
+      <header>
         <Link
           href="/eksplorasi"
           onClick={() => playClickSound()}
-          className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/30 hover:border-[#C85A32] hover:text-[#C85A32] transition-colors active:translate-y-0.5"
+          className="btn-secondary px-4 text-sm"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="h-4 w-4" aria-hidden />
           {language === 'en' ? 'Back to Explore' : 'Kembali ke Eksplorasi'}
         </Link>
-        <h1 className="font-display font-black text-2xl sm:text-4xl text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
-          <MapPin className="w-6 h-6 sm:w-8 sm:h-8 text-[#C85A32] shrink-0" />
-          <span>
-            {language === 'en'
-              ? `Recipes from ${displayName}`
-              : `Resep Khas ${displayName}`}
-          </span>
+
+        <div className="archive-rule mt-8" aria-hidden />
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <p className="archive-kicker">
+            {language === 'en' ? 'Regional Archive' : 'Arsip Daerah'}
+          </p>
+          <span className="stamp-label text-primary">{displayName}</span>
+        </div>
+        <h1 className="type-h2 mt-3 text-on-surface">
+          {language === 'en'
+            ? `Recipes from ${displayName}`
+            : `Resep Khas ${displayName}`}
         </h1>
-        <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-[#D9C8AA] max-w-2xl leading-relaxed">
+        <p className="type-lede mt-3 max-w-2xl text-on-surface-variant">
           {language === 'en' ? (
             <>
-              <strong>{recipes.length}</strong>{' '}
+              <strong className="font-mono text-base text-on-surface">{recipes.length}</strong>{' '}
               {recipes.length === 1 ? 'recipe' : 'recipes'} from {displayName} in
               the Resepedia archipelago catalog.
             </>
           ) : (
             <>
-              <strong>{recipes.length}</strong> resep khas {displayName} dalam
-              katalog kuliner Nusantara Resepedia.
+              <strong className="font-mono text-base text-on-surface">{recipes.length}</strong>{' '}
+              resep khas {displayName} dalam katalog kuliner Nusantara Resepedia.
             </>
           )}
         </p>
-      </div>
+      </header>
 
-      {/* Grid resep daerah */}
+      {/* Grid resep daerah — ritme sama dengan Eksplorasi */}
       {recipes.length > 0 ? (
-        <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {recipes.map((recipe) => (
             <RecipeCard
               key={recipe.id}
@@ -74,13 +79,16 @@ export default function DaerahClient({
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 sm:py-20 bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl border-[3px] border-dashed border-[#5C3A21]/40 p-6 sm:p-8 space-y-3">
-          <h2 className="font-display font-bold text-lg text-[#2C1E16] dark:text-[#F6EFE2]">
+        <div className="card-archive border-dashed px-6 py-16 text-center sm:py-20">
+          <p className="archive-kicker">
+            {language === 'en' ? 'Archive · Empty shelf' : 'Arsip · Rak kosong'}
+          </p>
+          <h2 className="type-h3 mt-3 text-on-surface">
             {language === 'en'
               ? `No recipes from ${displayName} yet`
               : `Belum ada resep khas ${displayName}`}
           </h2>
-          <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA]">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-on-surface-variant">
             {language === 'en'
               ? 'Browse the full archipelago catalog while this region is being filled.'
               : 'Jelajahi katalog Nusantara lengkap selagi daerah ini dilengkapi.'}
@@ -88,7 +96,7 @@ export default function DaerahClient({
           <Link
             href="/eksplorasi"
             onClick={() => playClickSound()}
-            className="min-h-11 inline-flex items-center px-4 py-2 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            className="btn-primary mt-6 text-sm"
           >
             {language === 'en' ? 'Explore All Recipes' : 'Eksplorasi Semua Resep'}
           </Link>
@@ -99,10 +107,10 @@ export default function DaerahClient({
       {otherRegions.length > 0 && (
         <nav
           aria-label={language === 'en' ? 'Other regions' : 'Daerah lainnya'}
-          className="flex flex-wrap items-center gap-2 pt-2"
+          className="flex flex-wrap items-center gap-2"
         >
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#8C6239] shrink-0">
-            <MapPin className="w-3.5 h-3.5" />
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+            <MapPin className="h-3.5 w-3.5" aria-hidden />
             {language === 'en' ? 'Other regions:' : 'Daerah lainnya:'}
           </span>
           {otherRegions.map((region) => (
@@ -110,10 +118,10 @@ export default function DaerahClient({
               key={region.slug}
               href={`/daerah/${region.slug}`}
               onClick={() => playClickSound()}
-              className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FCF9F2] dark:bg-[#241912] text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] hover:text-[#C85A32] transition-colors active:translate-y-0.5"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
             >
               {language === 'en' && region.name === 'Jawa' ? 'Java' : region.name}
-              <span className="font-mono text-[10px] text-[#8C6239]">({region.count})</span>
+              <span className="font-mono text-[11px] text-outline">({region.count})</span>
             </Link>
           ))}
         </nav>

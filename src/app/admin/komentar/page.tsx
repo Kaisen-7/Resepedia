@@ -84,11 +84,11 @@ export default function AdminCommentsPage() {
       )}
 
       {loading ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <p className="font-display font-black text-xl">Memuat komentar…</p>
         </div>
       ) : comments.length === 0 ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <p className="font-display font-black text-xl">Belum ada komentar</p>
           <p className="text-sm font-bold text-[#8C6239] mt-1">Komentar baru dari pengunjung akan muncul di sini.</p>
         </div>
@@ -96,7 +96,7 @@ export default function AdminCommentsPage() {
         <>
         <div className="md:hidden space-y-3">
           {comments.map((c) => (
-            <article key={c.id} className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[4px_4px_0px_#2C1E16] space-y-3">
+            <article key={c.id} className="rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] space-y-3">
               <p className="font-bold break-words">{c.text}</p>
               {c.helpfulCount > 0 && <p className="text-xs font-bold text-[#8C6239]">♥ {c.helpfulCount} membantu</p>}
               <div className="text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] space-y-1 break-words">
@@ -108,7 +108,7 @@ export default function AdminCommentsPage() {
           ))}
           <p className="text-xs font-bold text-[#8C6239]">Menampilkan {comments.length} komentar terbaru (maksimal 100).</p>
         </div>
-        <div className="hidden md:block rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
+        <div className="hidden md:block rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm min-w-[720px]">
               <thead>

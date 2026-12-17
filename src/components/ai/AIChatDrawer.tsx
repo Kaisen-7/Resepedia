@@ -740,7 +740,7 @@ export default function AIChatDrawer() {
             playClickSound();
             openAI();
           }}
-          className="group chef-rasa-float fixed right-3 sm:right-6 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-6 z-40 min-w-11 min-h-11 inline-flex items-center justify-center gap-2.5 pl-1.5 pr-1.5 sm:pr-4 py-1.5 rounded-full bg-gradient-to-r from-[#C85A32] to-[#D99B26] text-white text-xs sm:text-sm font-black border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] overflow-hidden transition-transform duration-200 hover:scale-105 active:scale-95"
+          className="group chef-rasa-float fixed right-3 sm:right-6 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-6 z-40 min-w-11 min-h-11 inline-flex items-center justify-center gap-2.5 pl-1.5 pr-1.5 sm:pr-4 py-1.5 rounded-full bg-primary text-on-primary text-sm font-bold border-[1.5px] border-wood-900 shadow-[3px_3px_0_0_var(--color-wood-900)] overflow-hidden transition-transform duration-200 hover:scale-105 active:scale-95"
           title={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
           aria-label={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
         >
@@ -748,9 +748,9 @@ export default function AIChatDrawer() {
           <span className="relative shrink-0">
             <span aria-hidden="true" className="chef-rasa-pulse-ring absolute inset-0 rounded-full bg-[#D99B26]" />
             <span className="chef-rasa-wiggle-hover relative block w-11 h-11 rounded-full overflow-hidden border-2 border-[#2C1E16] bg-[#F6EFE2]">
-              <Image src="/chef-rasa.png" alt="" width={512} height={512} className="w-full h-full object-cover" />
+              <Image src="/chef-rasa.png" alt="" width={512} height={512} sizes="44px" className="w-full h-full object-cover" />
             </span>
-            <span aria-hidden="true" className="chef-rasa-online absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#4A7C59] border-2 border-white" />
+            <span aria-hidden="true" className="chef-rasa-online absolute bottom-0 right-0 w-3 h-3 rounded-full bg-secondary border-2 border-white" />
           </span>
           <span className="relative hidden sm:inline">
             {language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
@@ -775,34 +775,35 @@ export default function AIChatDrawer() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-              className="relative w-full max-w-full sm:max-w-md h-dvh max-h-dvh bg-[#F6EFE2] dark:bg-[#1C1410] shadow-2xl flex flex-col z-10 border-l-[3px] border-[#5C3A21] dark:border-[#8C6239] pt-[env(safe-area-inset-top)]"
+              className="relative w-full max-w-full sm:max-w-md h-dvh max-h-dvh bg-surface text-on-surface shadow-lift flex flex-col z-10 border-l border-outline-variant pt-[env(safe-area-inset-top)]"
             >
               {/* Header */}
-              <div className="relative overflow-hidden p-3 sm:p-4 border-b-2 border-[#5C3A21]/30 dark:border-[#8C6239]/40 flex items-center justify-between gap-3 bg-gradient-to-r from-[#F3D9B8] via-[#FCF9F2] to-[#F6EFE2] dark:from-[#422B1D] dark:via-[#241912] dark:to-[#1C1410]">
-                <Sparkles aria-hidden="true" className="chef-rasa-twinkle absolute top-2 left-[42%] w-4 h-4 text-[#D99B26] pointer-events-none" />
-                <Sparkles aria-hidden="true" className="chef-rasa-twinkle absolute bottom-2 right-16 w-3.5 h-3.5 text-[#C85A32] pointer-events-none [animation-delay:0.7s]" />
+              <div className="relative overflow-hidden p-3 sm:p-4 border-b border-outline-variant flex items-center justify-between gap-2 sm:gap-3 bg-surface-container-low">
+                <Sparkles aria-hidden="true" className="chef-rasa-twinkle absolute top-2 left-[42%] w-4 h-4 text-accent pointer-events-none" />
+                <Sparkles aria-hidden="true" className="chef-rasa-twinkle absolute bottom-2 right-16 w-3.5 h-3.5 text-primary pointer-events-none [animation-delay:0.7s]" />
                 <div className="relative flex items-center gap-3 min-w-0">
                   <div className="relative shrink-0">
-                    <div className="chef-rasa-wiggle-slow w-14 h-14 rounded-full overflow-hidden border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] bg-[#F6EFE2]">
+                    <div className="chef-rasa-wiggle-slow w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-outline-variant shadow-soft bg-surface">
                       <Image
                         src="/chef-rasa.png"
                         alt="Chef Rasa"
                         width={512}
                         height={512}
+                        sizes="(min-width: 640px) 56px, 48px"
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <span aria-hidden="true" className="chef-rasa-online absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-[#4A7C59] border-2 border-white" />
+                    <span aria-hidden="true" className="chef-rasa-online absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-secondary border-2 border-white" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-display font-black text-lg sm:text-xl leading-tight text-[#2C1E16] dark:text-[#F6EFE2] truncate">
-                      Chef Rasa
-                    </h3>
-                    <p className="text-[11px] sm:text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] truncate">
+                    <p className="archive-kicker hidden min-[420px]:block">
                       {language === 'en' ? 'Resepedia AI Kitchen Assistant' : 'Asisten Dapur AI Resepedia'}
                     </p>
-                    <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-black text-[#4A7C59] dark:text-[#8FC7A0] truncate">
-                      <span aria-hidden="true" className="chef-rasa-online w-2 h-2 rounded-full bg-[#4A7C59] shrink-0" />
+                    <h3 className="font-display font-bold text-xl leading-tight truncate">
+                      Chef Rasa
+                    </h3>
+                    <p className="flex items-center gap-1.5 text-xs font-bold text-secondary truncate">
+                      <span aria-hidden="true" className="chef-rasa-online w-2 h-2 rounded-full bg-secondary shrink-0" />
                       {currentRecipeContext
                         ? `${language === 'en' ? 'Discussing' : 'Membahas'}: ${currentRecipeContext.title}`
                         : language === 'en'
@@ -816,7 +817,7 @@ export default function AIChatDrawer() {
                     type="button"
                     onClick={handleNewChat}
                     disabled={isStreaming}
-                    className="min-w-11 min-h-11 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] hover:text-[#C85A32] disabled:opacity-50 transition-colors text-[11px] sm:text-xs font-black"
+                    className="min-w-11 min-h-11 inline-flex items-center justify-center gap-1.5 px-2.5 min-[420px]:px-3.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary disabled:opacity-50 transition-colors text-xs font-bold"
                     title={
                       language === 'en'
                         ? 'Start a new chat (clears history)'
@@ -829,12 +830,12 @@ export default function AIChatDrawer() {
                     }
                   >
                     <MessageSquarePlus className="w-4.5 h-4.5 shrink-0" />
-                    <span>{language === 'en' ? 'New chat' : 'Chat baru'}</span>
+                    <span className="hidden min-[420px]:inline">{language === 'en' ? 'New chat' : 'Chat baru'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={closeAI}
-                    className="min-w-11 min-h-11 grid place-items-center rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] hover:rotate-90 transition-all duration-300 shrink-0"
+                    className="min-w-11 min-h-11 grid place-items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary hover:rotate-90 transition-all duration-300 shrink-0"
                     title={language === 'en' ? 'Close' : 'Tutup'}
                     aria-label={language === 'en' ? 'Close Chef Rasa' : 'Tutup Chef Rasa'}
                   >
@@ -844,10 +845,10 @@ export default function AIChatDrawer() {
               </div>
 
               {currentRecipeContext && (
-                <div className="px-4 py-2.5 bg-[#EFE4CE] dark:bg-[#2C1E16] border-b-2 border-[#5C3A21]/20 dark:border-[#8C6239]/30 text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] truncate">
-                  <Image src="/chef-rasa.png" alt="" width={512} height={512} className="w-5 h-5 rounded-full object-cover inline-block mr-1.5 -mt-1 border border-[#2C1E16]" />
+                <div className="px-4 py-2.5 bg-surface-container border-b border-outline-variant text-xs font-semibold text-on-surface-variant truncate">
+                  <Image src="/chef-rasa.png" alt="" width={512} height={512} sizes="20px" className="w-5 h-5 rounded-full object-cover inline-block mr-1.5 -mt-1 border border-outline-variant" />
                   {language === 'en' ? 'Discussing recipe:' : 'Membahas resep:'}{' '}
-                  <strong className="text-[#2C1E16] dark:text-[#F6EFE2]">
+                  <strong className="text-on-surface">
                     {currentRecipeContext.title}
                   </strong>
                 </div>
@@ -861,12 +862,13 @@ export default function AIChatDrawer() {
                     className={`chef-rasa-pop-in flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     {msg.role === 'model' && (
-                      <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-[#2C1E16] shrink-0 mt-0.5 bg-[#F6EFE2] shadow-[1px_1px_0px_#2C1E16]">
+                      <div className="w-9 h-9 rounded-full overflow-hidden border border-outline-variant shrink-0 mt-0.5 bg-surface shadow-soft">
                         <Image
                           src="/chef-rasa.png"
                           alt=""
                           width={512}
                           height={512}
+                          sizes="36px"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -874,8 +876,8 @@ export default function AIChatDrawer() {
                     <div
                       className={`max-w-[86%] sm:max-w-[82%] min-w-0 rounded-2xl px-3.5 py-3 text-sm leading-relaxed break-words ${
                         msg.role === 'user'
-                          ? 'bg-[#C85A32] text-white rounded-tr-none border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
-                          : 'bg-[#FCF9F2] dark:bg-[#241912] text-[#2C1E16] dark:text-[#F6EFE2] rounded-tl-none border-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 shadow-[2px_2px_0px_rgba(44,30,22,0.25)]'
+                          ? 'bg-primary text-on-primary rounded-tr-md shadow-soft'
+                          : 'bg-surface-container-low rounded-tl-md border border-outline-variant shadow-soft'
                       }`}
                     >
                       {msg.role === 'user' ? (
@@ -889,7 +891,7 @@ export default function AIChatDrawer() {
                                   ? 'Ingredient photo you sent'
                                   : 'Foto bahan yang Anda kirim'
                               }
-                              className="mb-2 w-44 max-w-full rounded-xl border-2 border-[#2C1E16] object-cover"
+                              className="mb-2 w-44 max-w-full rounded-xl border border-outline-variant object-cover"
                             />
                           )}
                           <p className="whitespace-pre-wrap">{msg.text}</p>
@@ -900,13 +902,13 @@ export default function AIChatDrawer() {
                             remarkPlugins={[remarkGfm]}
                             components={{
                               h1: ({ children }) => (
-                                <h2 className="font-display font-black text-lg leading-snug mt-1 mb-2">{children}</h2>
+                                <h2 className="font-display font-bold text-lg leading-snug mt-1 mb-2">{children}</h2>
                               ),
                               h2: ({ children }) => (
-                                <h2 className="font-display font-black text-lg leading-snug mt-1 mb-2">{children}</h2>
+                                <h2 className="font-display font-bold text-lg leading-snug mt-1 mb-2">{children}</h2>
                               ),
                               h3: ({ children }) => (
-                                <h3 className="font-display font-black text-base leading-snug mt-4 mb-1.5 text-[#C85A32] dark:text-[#E26E45]">{children}</h3>
+                                <h3 className="font-display font-bold text-base leading-snug mt-4 mb-1.5 text-primary">{children}</h3>
                               ),
                               p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
                               ul: ({ children }) => <ul className="list-disc pl-5 mb-2 space-y-1">{children}</ul>,
@@ -914,12 +916,12 @@ export default function AIChatDrawer() {
                               li: ({ children }) => <li className="leading-relaxed">{children}</li>,
                               strong: ({ children }) => <strong className="font-black">{children}</strong>,
                               a: ({ children, href }) => (
-                                <a href={href} target="_blank" rel="noreferrer" className="font-bold text-[#C85A32] underline underline-offset-2 break-all">
+                                <a href={href} target="_blank" rel="noreferrer" className="font-bold text-primary underline underline-offset-2 break-all">
                                   {children}
                                 </a>
                               ),
                               code: ({ children }) => (
-                                <code className="px-1 py-0.5 rounded bg-[#EFE4CE] dark:bg-[#2C1E16] text-[0.85em] break-all">{children}</code>
+                                <code className="px-1 py-0.5 rounded bg-surface-container text-[0.85em] break-all">{children}</code>
                               ),
                               table: ({ children }) => (
                                 <div className="overflow-x-auto my-2">
@@ -927,10 +929,10 @@ export default function AIChatDrawer() {
                                 </div>
                               ),
                               th: ({ children }) => (
-                                <th className="border border-[#5C3A21]/40 px-2 py-1 font-black">{children}</th>
+                                <th className="border border-outline-variant px-2 py-1 font-bold">{children}</th>
                               ),
                               td: ({ children }) => (
-                                <td className="border border-[#5C3A21]/40 px-2 py-1">{children}</td>
+                                <td className="border border-outline-variant px-2 py-1">{children}</td>
                               ),
                             }}
                           >
@@ -938,11 +940,11 @@ export default function AIChatDrawer() {
                           </Markdown>
                         </div>
                       ) : (
-                        <span className="inline-flex items-center gap-2 font-bold text-[#8C6239]" role="status">
+                        <span className="inline-flex items-center gap-2 font-semibold text-on-surface-variant" role="status">
                           <span aria-hidden="true" className="inline-flex items-end gap-1 pb-0.5">
-                            <span className="chef-rasa-typing-dot w-2 h-2 rounded-full bg-[#C85A32]" />
-                            <span className="chef-rasa-typing-dot w-2 h-2 rounded-full bg-[#D99B26] [animation-delay:0.18s]" />
-                            <span className="chef-rasa-typing-dot w-2 h-2 rounded-full bg-[#4A7C59] [animation-delay:0.36s]" />
+                            <span className="chef-rasa-typing-dot w-2 h-2 rounded-full bg-primary" />
+                            <span className="chef-rasa-typing-dot w-2 h-2 rounded-full bg-accent [animation-delay:0.18s]" />
+                            <span className="chef-rasa-typing-dot w-2 h-2 rounded-full bg-secondary [animation-delay:0.36s]" />
                           </span>
                           {language === 'en' ? 'Chef Rasa is cooking up an answer…' : 'Chef Rasa sedang meracik jawaban…'}
                         </span>
@@ -955,7 +957,7 @@ export default function AIChatDrawer() {
                         type="button"
                         onClick={() => void handleAddIngredientsToShopping(msg.text)}
                         disabled={isAddingShopping}
-                        className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4A7C59] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] hover:-translate-y-0.5 active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 transition-all"
+                        className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary text-on-secondary text-xs font-bold shadow-soft hover:-translate-y-0.5 active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 transition-all"
                         aria-label={
                           language === 'en'
                             ? 'Add these ingredients to your shopping list'
@@ -976,7 +978,7 @@ export default function AIChatDrawer() {
                       <button
                         type="button"
                         onClick={() => handleMakeRecipeDraft(msg.text)}
-                        className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] text-xs font-black border-2 border-[#5C3A21]/50 hover:border-[#C85A32] hover:text-[#C85A32] hover:-translate-y-0.5 active:scale-95 transition-all"
+                        className="btn-secondary min-h-11 px-4 py-2 text-xs hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-95 transition-all"
                         aria-label={
                           language === 'en'
                             ? 'Turn this answer into a recipe draft'
@@ -996,11 +998,11 @@ export default function AIChatDrawer() {
                 ))}
 
                 {isStreaming && messages[messages.length - 1]?.text && (
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#C85A32] pl-12" role="status">
+                  <div className="flex items-center gap-2 text-xs font-bold text-primary pl-12" role="status">
                     <span aria-hidden="true" className="inline-flex items-end gap-1">
-                      <span className="chef-rasa-typing-dot w-1.5 h-1.5 rounded-full bg-[#C85A32]" />
-                      <span className="chef-rasa-typing-dot w-1.5 h-1.5 rounded-full bg-[#D99B26] [animation-delay:0.18s]" />
-                      <span className="chef-rasa-typing-dot w-1.5 h-1.5 rounded-full bg-[#4A7C59] [animation-delay:0.36s]" />
+                      <span className="chef-rasa-typing-dot w-1.5 h-1.5 rounded-full bg-primary" />
+                      <span className="chef-rasa-typing-dot w-1.5 h-1.5 rounded-full bg-accent [animation-delay:0.18s]" />
+                      <span className="chef-rasa-typing-dot w-1.5 h-1.5 rounded-full bg-secondary [animation-delay:0.36s]" />
                     </span>
                     {language === 'en'
                       ? 'Chef Rasa is cooking up an answer…'
@@ -1011,14 +1013,14 @@ export default function AIChatDrawer() {
               </div>
 
               {/* Suggestion chips */}
-              <div className="px-3 sm:px-4 py-2 border-t-2 border-[#5C3A21]/20 dark:border-[#8C6239]/30 bg-[#F6EFE2] dark:bg-[#1C1410] flex gap-2 overflow-x-auto no-scrollbar">
+              <div className="px-3 sm:px-4 py-2.5 border-t border-outline-variant bg-surface flex gap-2 overflow-x-auto no-scrollbar">
                 {contextualPrompts.map((chip) => (
                   <button
                     key={chip}
                     type="button"
                     onClick={() => void handleSend(chip)}
                     disabled={isStreaming}
-                    className="min-h-11 whitespace-nowrap px-3.5 py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#E2D1B0] dark:hover:bg-[#422B1D] hover:-translate-y-0.5 hover:border-[#C85A32] hover:shadow-[2px_3px_0px_#2C1E16] active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/30 transition-all duration-200 shrink-0"
+                    className="min-h-11 whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-soft active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none text-xs font-semibold text-on-surface-variant border border-outline-variant transition-all duration-200 shrink-0"
                   >
                     {chip}
                   </button>
@@ -1026,9 +1028,9 @@ export default function AIChatDrawer() {
               </div>
 
               {/* Input */}
-              <div className="px-3 sm:px-4 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] border-t-2 border-[#5C3A21]/30 dark:border-[#8C6239]/40 bg-[#FCF9F2] dark:bg-[#241912]">
+              <div className="px-3 sm:px-4 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] border-t border-outline-variant bg-surface-container-low">
                 {(pendingImage || isProcessingPhoto) && (
-                  <div className="mb-2.5 flex items-center gap-3 rounded-xl border-2 border-[#5C3A21]/40 bg-[#EFE4CE] dark:bg-[#2C1E16] p-2">
+                  <div className="mb-2.5 flex items-center gap-3 rounded-xl border border-outline-variant bg-surface-container p-2">
                     {pendingImage ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -1038,17 +1040,17 @@ export default function AIChatDrawer() {
                             ? 'Ingredient photo ready to send'
                             : 'Foto bahan siap dikirim'
                         }
-                        className="w-14 h-14 rounded-lg border-2 border-[#2C1E16] object-cover shrink-0"
+                        className="w-14 h-14 rounded-lg border border-outline-variant object-cover shrink-0"
                       />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="w-14 h-14 rounded-lg border-2 border-dashed border-[#8C6239] grid place-items-center shrink-0"
+                        className="w-14 h-14 rounded-lg border border-dashed border-outline grid place-items-center shrink-0"
                       >
-                        <span className="chef-rasa-typing-dot w-2.5 h-2.5 rounded-full bg-[#C85A32]" />
+                        <span className="chef-rasa-typing-dot w-2.5 h-2.5 rounded-full bg-primary" />
                       </span>
                     )}
-                    <p className="flex-1 min-w-0 text-xs font-bold text-[#5C3A21] dark:text-[#D9C8AA]">
+                    <p className="flex-1 min-w-0 text-xs font-semibold text-on-surface-variant">
                       {isProcessingPhoto
                         ? language === 'en'
                           ? 'Preparing your photo…'
@@ -1061,7 +1063,7 @@ export default function AIChatDrawer() {
                       <button
                         type="button"
                         onClick={handleRemovePhoto}
-                        className="min-w-11 min-h-11 grid place-items-center rounded-xl bg-[#FCF9F2] dark:bg-[#241912] text-[#B83B2B] border-2 border-[#5C3A21]/40 hover:border-[#B83B2B] transition-colors shrink-0"
+                        className="min-w-11 min-h-11 grid place-items-center rounded-full bg-surface-container-low text-[#B83B2B] dark:text-[#F0937F] border border-outline-variant hover:border-[#B83B2B] transition-colors shrink-0"
                         title={language === 'en' ? 'Remove photo' : 'Hapus foto'}
                         aria-label={
                           language === 'en'
@@ -1094,7 +1096,7 @@ export default function AIChatDrawer() {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isStreaming || isProcessingPhoto}
-                    className="min-w-11 min-h-12 grid place-items-center rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] hover:text-[#C85A32] disabled:opacity-50 transition-colors shrink-0"
+                    className="w-11 h-12 grid place-items-center rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary disabled:opacity-50 transition-colors shrink-0"
                     title={
                       language === 'en'
                         ? 'Upload an ingredient photo'
@@ -1114,10 +1116,10 @@ export default function AIChatDrawer() {
                       onClick={handleToggleRecording}
                       disabled={isStreaming}
                       aria-pressed={isRecording}
-                      className={`min-w-11 min-h-12 grid place-items-center rounded-xl border-2 transition-colors shrink-0 disabled:opacity-50 ${
+                      className={`w-11 h-12 grid place-items-center rounded-full border transition-colors shrink-0 disabled:opacity-50 ${
                         isRecording
-                          ? 'bg-[#B83B2B] text-white border-[#2C1E16] motion-safe:animate-pulse'
-                          : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/40 hover:border-[#C85A32] hover:text-[#C85A32]'
+                          ? 'bg-[#B83B2B] text-white border-transparent motion-safe:animate-pulse'
+                          : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary'
                       }`}
                       title={
                         isRecording
@@ -1169,7 +1171,8 @@ export default function AIChatDrawer() {
                               : 'Tanya tips bumbu, cara masak, atau menu...'
                     }
                     disabled={isStreaming}
-                    className="flex-1 min-w-0 min-h-12 px-4 py-3 rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/40 dark:border-[#8C6239]/50 text-base text-[#2C1E16] dark:text-[#F6EFE2] placeholder:text-[#8C6239]/70 focus:outline-none focus:border-[#C85A32] focus:ring-4 focus:ring-[#C85A32]/25 transition-shadow disabled:opacity-60"
+                    aria-label={language === 'en' ? 'Message Chef Rasa' : 'Pesan untuk Chef Rasa'}
+                    className="input-archive flex-1 min-w-0 min-h-12 rounded-full px-4 text-base disabled:opacity-60"
                   />
                   <button
                     type="submit"
@@ -1178,14 +1181,14 @@ export default function AIChatDrawer() {
                       isStreaming ||
                       isProcessingPhoto
                     }
-                    className="group min-w-12 min-h-12 grid place-items-center bg-gradient-to-br from-[#C85A32] to-[#D99B26] hover:-translate-y-0.5 hover:shadow-[3px_4px_0px_#2C1E16] disabled:opacity-40 disabled:hover:translate-y-0 text-white rounded-xl border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] transition-all duration-200 active:scale-95 shrink-0"
+                    className="group w-12 h-12 grid place-items-center bg-primary text-on-primary rounded-full border-[1.5px] border-wood-900 shadow-[2px_2px_0_0_var(--color-wood-900)] hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-200 active:scale-95 shrink-0"
                     title={language === 'en' ? 'Send message' : 'Kirim pesan'}
                     aria-label={language === 'en' ? 'Send message' : 'Kirim pesan'}
                   >
                     <Send className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </form>
-                <p className="mt-2 text-center text-[11px] font-semibold text-[#8C6239]">
+                <p className="mt-2 text-center text-xs text-on-surface-variant">
                   {language === 'en'
                     ? 'AI can make mistakes. Verify important cooking and food-safety info.'
                     : 'AI dapat membuat kesalahan. Periksa info penting soal masakan dan keamanan pangan.'}

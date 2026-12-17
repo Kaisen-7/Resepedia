@@ -5,13 +5,14 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   ChefHat,
-  Clock,
   Flame,
   Plus,
   Trash2,
   Upload,
   ChevronLeft,
   Youtube,
+  AlertCircle,
+  CheckCircle2,
 } from 'lucide-react';
 import { Recipe } from '@/types';
 import { createRecipeAction } from '@/actions/recipe.actions';
@@ -47,6 +48,12 @@ export default function AddRecipeClient() {
   const [youtubeUrl, setYoutubeUrl] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Pesan error/sukses inline di dekat tombol simpan (selain toast),
+  // agar jelas terlihat terutama di layar kecil.
+  const [formMessage, setFormMessage] = useState<{
+    type: 'error' | 'success';
+    text: string;
+  } | null>(null);
 
   const [ingredients, setIngredients] = useState([
     { name: '', detail: '', role: '' },
@@ -173,22 +180,26 @@ export default function AddRecipeClient() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !description.trim()) {
+      setFormMessage({ type: 'error', text: 'Harap isi judul dan deskripsi resep' });
       toast.error('Harap isi judul dan deskripsi resep');
       return;
     }
 
     const validIngredients = ingredients.filter((i) => i.name.trim().length > 0);
     if (validIngredients.length === 0) {
+      setFormMessage({ type: 'error', text: 'Harap isi minimal 1 bahan masakan' });
       toast.error('Harap isi minimal 1 bahan masakan');
       return;
     }
 
     const validInstructions = instructions.filter((i) => i.text.trim().length > 0);
     if (validInstructions.length === 0) {
+      setFormMessage({ type: 'error', text: 'Harap isi minimal 1 langkah instruksi memasak' });
       toast.error('Harap isi minimal 1 langkah instruksi memasak');
       return;
     }
 
+    setFormMessage(null);
     setIsSubmitting(true);
     const newRecipeData: any = {
       title: title.trim(),
@@ -213,9 +224,11 @@ export default function AddRecipeClient() {
     const res = await createRecipeAction(newRecipeData, user?.uid);
     if (res.success && res.recipe) {
       saveMyLocalRecipe(res.recipe, user?.uid);
+      setFormMessage({ type: 'success', text: 'Resep berhasil dipublikasikan!' });
       toast.success('Resep berhasil dipublikasikan!');
       router.push(`/resep/${res.recipe.slug || res.recipe.id}`);
     } else {
+      setFormMessage({ type: 'error', text: res.error || 'Gagal membuat resep' });
       toast.error(res.error || 'Gagal membuat resep');
       setIsSubmitting(false);
     }
@@ -224,14 +237,15 @@ export default function AddRecipeClient() {
   if (!user) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16 sm:py-24 text-center space-y-4">
-        <div className="bg-[#FCF9F2] dark:bg-[#241912] p-8 sm:p-10 rounded-2xl border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[6px_6px_0px_#2C1E16] space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#C85A32] text-white flex items-center justify-center mx-auto border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16]">
-            <ChefHat className="w-8 h-8" />
+        <div className="card-archive p-6 sm:p-10 space-y-4">
+          <div className="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center mx-auto">
+            <ChefHat className="w-8 h-8" aria-hidden="true" />
           </div>
-          <h2 className="font-display font-black text-2xl text-[#2C1E16] dark:text-[#F6EFE2]">
+          <p className="archive-kicker">{language === 'en' ? 'Write a Recipe' : 'Tulis Resep'}</p>
+          <h2 className="type-h3">
             {language === 'en' ? 'Sign In to Publish Recipes' : 'Masuk untuk Menulis Resep'}
           </h2>
-          <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-outline-variant leading-relaxed">
+          <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
             {language === 'en'
               ? 'You need to sign in first to publish and manage your recipes on Resepedia.'
               : 'Anda perlu masuk terlebih dahulu untuk mempublikasikan resep masakan Anda di Resepedia.'}
@@ -241,7 +255,7 @@ export default function AddRecipeClient() {
               playClickSound();
               signInWithGoogle();
             }}
-            className="px-6 py-3 rounded-xl bg-[#C85A32] text-white font-black text-xs hover:bg-[#A64422] border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+            className="btn-primary min-h-12 text-sm"
           >
             {t('Masuk dengan Google')}
           </button>
@@ -251,69 +265,75 @@ export default function AddRecipeClient() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
+    <div className="max-w-4xl mx-auto w-full min-w-0 px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-28 md:pb-16 space-y-6 sm:space-y-8">
       {/* Header */}
       <div>
         <Link
           href="/eksplorasi"
           onClick={() => playClickSound()}
-          className="inline-flex min-h-11 items-center gap-1.5 px-2 -ml-2 text-xs font-bold text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] transition-colors mb-3"
+          className="inline-flex min-h-11 items-center gap-1.5 px-2 -ml-2 text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors mb-3"
         >
           <ChevronLeft className="w-4 h-4" /> {t('Batal & Kembali')}
         </Link>
-        <h1 className="font-display font-black text-2xl sm:text-4xl text-[#2C1E16] dark:text-[#F6EFE2]">
+        <p className="archive-kicker">{language === 'en' ? 'New Recipe' : 'Resep Baru'}</p>
+        <h1 className="type-h2 mt-2">
           {language === 'en' ? 'Write New Archipelago Recipe' : 'Tulis Resep Nusantara Baru'}
         </h1>
-        <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-outline-variant mt-1">
+        <p className="type-lede text-on-surface-variant mt-2 max-w-2xl">
           {language === 'en'
             ? 'Share your authentic heritage recipes with thousands of food lovers.'
             : 'Bagikan warisan rasa tradisional masakan Anda agar dapat dinikmati ribuan pecinta kuliner lainnya.'}
         </p>
+        <div className="archive-rule mt-6" aria-hidden="true" />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
         {/* Informasi Utama */}
-        <div className="bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-7 rounded-2xl border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-5">
-          <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] pb-2 border-b-2 border-[#5C3A21]/20">
-            1. Informasi Resep
-          </h3>
+        <div className="card-archive p-4 sm:p-7 space-y-5">
+          <div className="pb-4 border-b border-outline-variant">
+            <p className="archive-kicker">{language === 'en' ? 'Section' : 'Bagian'} 01</p>
+            <h3 className="type-h3 mt-1.5">Informasi Resep</h3>
+          </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">
-              Judul Resep <span className="text-[#C85A32]">*</span>
+            <label htmlFor="add-recipe-title" className="block text-sm font-bold">
+              Judul Resep <span className="text-primary" aria-hidden="true">*</span>
             </label>
             <input
               type="text"
+              id="add-recipe-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Contoh: Rendang Daging Sapi Khas Minang Autentik"
               required
-              className="w-full px-4 min-h-12 py-2.5 sm:py-3 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
+              className="input-archive min-h-12 text-sm"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">
-              Deskripsi Singkat <span className="text-[#C85A32]">*</span>
+            <label htmlFor="add-recipe-description" className="block text-sm font-bold">
+              Deskripsi Singkat <span className="text-primary" aria-hidden="true">*</span>
             </label>
             <textarea
+              id="add-recipe-description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Ceritakan keistimewaan rasa, aroma, atau sejarah singkat hidangan ini..."
               rows={3}
               required
-              className="w-full px-4 min-h-12 py-2.5 sm:py-3 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
+              className="input-archive min-h-12 text-sm"
             />
           </div>
 
           {/* Region, Category, Difficulty Row */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">Wilayah Asal</label>
+              <label htmlFor="add-recipe-region" className="block text-sm font-bold">Wilayah Asal</label>
               <select
-                value={region}
+                id="add-recipe-region"
+              value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="w-full px-3.5 min-h-12 py-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm font-bold text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                className="input-archive min-h-12 text-sm font-semibold"
               >
                 <option value="Sumatra">Sumatra</option>
                 <option value="Jawa">Jawa</option>
@@ -325,11 +345,12 @@ export default function AddRecipeClient() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">Kategori Hidangan</label>
+              <label htmlFor="add-recipe-category" className="block text-sm font-bold">Kategori Hidangan</label>
               <select
-                value={category}
+                id="add-recipe-category"
+              value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
-                className="w-full px-3.5 min-h-12 py-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm font-bold text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                className="input-archive min-h-12 text-sm font-semibold"
               >
                 <option value="Main Course">Hidangan Utama (Main Course)</option>
                 <option value="Appetizer">Hidangan Pembuka / Camilan</option>
@@ -339,11 +360,12 @@ export default function AddRecipeClient() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">Tingkat Kesulitan</label>
+              <label htmlFor="add-recipe-difficulty" className="block text-sm font-bold">Tingkat Kesulitan</label>
               <select
-                value={difficulty}
+                id="add-recipe-difficulty"
+              value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as any)}
-                className="w-full px-3.5 min-h-12 py-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm font-bold text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                className="input-archive min-h-12 text-sm font-semibold"
               >
                 <option value="Easy">★ Rank C (Pemula / Easy)</option>
                 <option value="Medium">★★ Rank B (Terampil / Medium)</option>
@@ -355,44 +377,47 @@ export default function AddRecipeClient() {
           {/* Time, Servings, Spicy row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">Waktu Persiapan</label>
+              <label htmlFor="add-recipe-prepTime" className="block text-sm font-bold">Waktu Persiapan</label>
               <input
                 type="text"
-                value={prepTime}
+                id="add-recipe-prepTime"
+              value={prepTime}
                 onChange={(e) => setPrepTime(e.target.value)}
                 placeholder="15 Mnt"
-                className="w-full px-3.5 min-h-11 py-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                className="input-archive min-h-11 text-sm"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">Waktu Memasak</label>
+              <label htmlFor="add-recipe-cookTime" className="block text-sm font-bold">Waktu Memasak</label>
               <input
                 type="text"
-                value={cookTime}
+                id="add-recipe-cookTime"
+              value={cookTime}
                 onChange={(e) => setCookTime(e.target.value)}
                 placeholder="45 Mnt"
-                className="w-full px-3.5 min-h-11 py-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                className="input-archive min-h-11 text-sm"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">Porsi Saji</label>
+              <label htmlFor="add-recipe-servings" className="block text-sm font-bold">Porsi Saji</label>
               <input
                 type="text"
-                value={servings}
+                id="add-recipe-servings"
+              value={servings}
                 onChange={(e) => setServings(e.target.value)}
                 placeholder="4 Porsi"
-                className="w-full px-3.5 min-h-11 py-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                className="input-archive min-h-11 text-sm"
               />
             </div>
             <div className="space-y-1.5 flex flex-col justify-end">
-              <label className="flex min-h-12 items-center gap-2 p-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 cursor-pointer">
+              <label className="flex min-h-12 items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant cursor-pointer">
                 <input
                   type="checkbox"
                   checked={spicy}
                   onChange={(e) => setSpicy(e.target.checked)}
-                  className="rounded text-[#C85A32] focus:ring-[#C85A32]"
+                  className="w-5 h-5 shrink-0 accent-[#A64422]"
                 />
-                <span className="text-xs font-bold flex items-center gap-1 text-[#2C1E16] dark:text-[#F6EFE2]">
+                <span className="text-sm font-bold flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 text-cabai-600" /> Pedas
                 </span>
               </label>
@@ -402,18 +427,19 @@ export default function AddRecipeClient() {
           {/* Media: Image & YouTube */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">
+              <label htmlFor="add-recipe-imageUrl" className="block text-sm font-bold">
                 Foto Resep (Upload atau URL Gambar)
               </label>
               <div className="flex gap-2">
                 <input
                   type="text"
-                  value={imageUrl}
+                  id="add-recipe-imageUrl"
+              value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="flex-1 min-w-0 px-3.5 min-h-11 py-2.5 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                  className="input-archive flex-1 min-w-0 min-h-11 text-sm"
                 />
-                <label className="px-3.5 min-h-11 py-2.5 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] hover:bg-[#E2D1B0] text-[#5C3A21] dark:text-outline-variant cursor-pointer text-xs font-bold flex items-center gap-1 border-2 border-[#5C3A21]/40 shrink-0">
+                <label className="btn-secondary cursor-pointer text-sm px-4 shrink-0">
                   <Upload className="w-4 h-4" />
                   <span>{isUploading ? '...' : 'Upload'}</span>
                   <input
@@ -425,7 +451,7 @@ export default function AddRecipeClient() {
                 </label>
               </div>
               {imageUrl && (
-                <div className="relative mt-2 aspect-video max-h-36 rounded-xl overflow-hidden border-2 border-[#5C3A21] bg-black">
+                <div className="relative mt-2 aspect-video max-h-36 rounded-xl overflow-hidden border border-outline-variant bg-black">
                   <img
                     src={imageUrl}
                     alt="Preview Resep"
@@ -434,7 +460,7 @@ export default function AddRecipeClient() {
                   <button
                     type="button"
                     onClick={() => setImageUrl('')}
-                    className="absolute top-2 right-2 min-h-11 px-3 py-2 text-[11px] font-bold bg-cabai-600 text-white rounded-lg"
+                    className="absolute top-2 right-2 min-h-11 px-4 py-2 text-xs font-bold bg-[#B83B2B] text-white rounded-full"
                   >
                     Hapus Foto
                   </button>
@@ -443,17 +469,18 @@ export default function AddRecipeClient() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#5C3A21] dark:text-outline-variant">
+              <label htmlFor="add-recipe-youtubeUrl" className="block text-sm font-bold">
                 Tautan Video YouTube (Opsional)
               </label>
               <div className="relative">
                 <Youtube className="w-4 h-4 text-cabai-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  value={youtubeUrl}
+                  id="add-recipe-youtubeUrl"
+              value={youtubeUrl}
                   onChange={(e) => setYoutubeUrl(e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#EFE4CE]/50 dark:bg-wood-950 border-2 border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                  className="input-archive pl-10 min-h-11 text-sm"
                 />
               </div>
             </div>
@@ -461,20 +488,19 @@ export default function AddRecipeClient() {
         </div>
 
         {/* Daftar Bahan Masakan */}
-        <div className="bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-7 rounded-2xl border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b-2 border-[#5C3A21]/20">
+        <div className="card-archive p-4 sm:p-7 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-outline-variant">
             <div>
-              <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2]">
-                2. Komposisi Bahan
-              </h3>
-              <p className="text-xs text-[#5C3A21] dark:text-outline-variant">
+              <p className="archive-kicker">{language === 'en' ? 'Section' : 'Bagian'} 02</p>
+              <h3 className="type-h3 mt-1.5">Komposisi Bahan</h3>
+              <p className="text-sm text-on-surface-variant mt-1">
                 Tuliskan takaran yang jelas agar mudah disesuaikan porsinya
               </p>
             </div>
             <button
               type="button"
               onClick={handleAddIngredient}
-              className="min-h-11 px-3.5 min-h-11 py-2.5 rounded-xl bg-[#4A7C59] text-white hover:bg-secondary-container text-xs font-bold flex items-center gap-1 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+              className="min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity"
             >
               <Plus className="w-3.5 h-3.5" /> Tambah Bahan
             </button>
@@ -484,7 +510,7 @@ export default function AddRecipeClient() {
             {ingredients.map((ing, idx) => (
               <div
                 key={idx}
-                className="bg-[#EFE4CE]/60 dark:bg-wood-950 p-3 sm:p-2 rounded-xl border-2 border-[#5C3A21]/30 space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-2"
+                className="bg-surface-container/50 p-3 sm:p-2 rounded-xl border border-outline-variant space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-2"
               >
                 <div className="flex items-center gap-2 sm:flex-1">
                   <input
@@ -495,14 +521,15 @@ export default function AddRecipeClient() {
                       next[idx].name = e.target.value;
                       setIngredients(next);
                     }}
+                    aria-label={`Nama bahan ${idx + 1}`}
                     placeholder="Nama Bahan (misal: Daging Sapi)"
-                    className="flex-1 px-3 min-h-11 py-2.5 rounded-xl bg-white dark:bg-[#2C1E16] border border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                    className="input-archive min-h-11 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => handleRemoveIngredient(idx)}
                     disabled={ingredients.length <= 1}
-                    className="w-11 h-11 grid sm:hidden place-items-center shrink-0 text-[#8C6239] hover:text-cabai-600 disabled:opacity-30 rounded-lg shrink-0"
+                    className="w-11 h-11 grid sm:hidden place-items-center shrink-0 text-on-surface-variant hover:text-[#B83B2B] dark:hover:text-[#F0937F] disabled:opacity-30 rounded-lg shrink-0"
                     title="Hapus baris"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -517,8 +544,9 @@ export default function AddRecipeClient() {
                       next[idx].detail = e.target.value;
                       setIngredients(next);
                     }}
+                    aria-label={`Takaran bahan ${idx + 1}`}
                     placeholder="Takaran (500 gr)"
-                    className="w-full sm:w-36 px-3 min-h-11 py-2.5 rounded-xl bg-white dark:bg-[#2C1E16] border border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32] font-mono"
+                    className="input-archive sm:w-36 min-h-11 text-sm font-mono"
                   />
                   <input
                     type="text"
@@ -528,15 +556,16 @@ export default function AddRecipeClient() {
                       next[idx].role = e.target.value;
                       setIngredients(next);
                     }}
+                    aria-label={`Peran atau tips bahan ${idx + 1} (opsional)`}
                     placeholder="Peran/Tips (opsional)"
-                    className="w-full sm:flex-1 px-3 min-h-11 py-2.5 rounded-xl bg-white dark:bg-[#2C1E16] border border-[#5C3A21]/40 text-xs sm:text-sm text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                    className="input-archive sm:flex-1 min-h-11 text-sm"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => handleRemoveIngredient(idx)}
                   disabled={ingredients.length <= 1}
-                  className="w-11 h-11 hidden sm:grid place-items-center shrink-0 text-[#8C6239] hover:text-cabai-600 disabled:opacity-30 rounded-xl shrink-0"
+                  className="w-11 h-11 hidden sm:grid place-items-center shrink-0 text-on-surface-variant hover:text-[#B83B2B] dark:hover:text-[#F0937F] disabled:opacity-30 rounded-xl shrink-0"
                   title="Hapus baris"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -547,20 +576,19 @@ export default function AddRecipeClient() {
         </div>
 
         {/* Langkah Instruksi Memasak */}
-        <div className="bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-7 rounded-2xl border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b-2 border-[#5C3A21]/20">
+        <div className="card-archive p-4 sm:p-7 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-outline-variant">
             <div>
-              <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2]">
-                3. Langkah Memasak (Instruksi)
-              </h3>
-              <p className="text-xs text-[#5C3A21] dark:text-outline-variant">
+              <p className="archive-kicker">{language === 'en' ? 'Section' : 'Bagian'} 03</p>
+              <h3 className="type-h3 mt-1.5">Langkah Memasak (Instruksi)</h3>
+              <p className="text-sm text-on-surface-variant mt-1">
                 Langkah ini akan dibacakan oleh suara pada mode perapian dapur
               </p>
             </div>
             <button
               type="button"
               onClick={handleAddInstruction}
-              className="min-h-11 px-3.5 min-h-11 py-2.5 rounded-xl bg-[#4A7C59] text-white hover:bg-secondary-container text-xs font-bold flex items-center gap-1 border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+              className="min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity"
             >
               <Plus className="w-3.5 h-3.5" /> Tambah Langkah
             </button>
@@ -570,11 +598,11 @@ export default function AddRecipeClient() {
             {instructions.map((inst, idx) => (
               <div
                 key={idx}
-                className="p-3.5 sm:p-4 rounded-xl bg-[#EFE4CE]/60 dark:bg-wood-950 border-2 border-[#5C3A21]/30 space-y-2"
+                className="p-3.5 sm:p-4 rounded-xl bg-surface-container/50 border border-outline-variant space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#C85A32] flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-md bg-[#C85A32] text-white text-[10px] flex items-center justify-center font-black">
+                  <span className="archive-kicker flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-full bg-primary text-on-primary text-xs flex items-center justify-center font-display font-bold" aria-hidden="true">
                       {idx + 1}
                     </span>
                     Tahapan Resep
@@ -582,7 +610,7 @@ export default function AddRecipeClient() {
                   <button
                     type="button"
                     onClick={() => handleRemoveInstruction(idx)}
-                    className="w-11 h-11 grid place-items-center shrink-0 text-[#8C6239] hover:text-cabai-600 rounded-lg"
+                    className="w-11 h-11 grid place-items-center shrink-0 text-on-surface-variant hover:text-[#B83B2B] dark:hover:text-[#F0937F] rounded-lg"
                     title="Hapus langkah"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -596,8 +624,9 @@ export default function AddRecipeClient() {
                     next[idx].title = e.target.value;
                     setInstructions(next);
                   }}
+                  aria-label={`Judul langkah ${idx + 1}`}
                   placeholder="Judul langkah (misal: Menumis Bumbu Halus)"
-                  className="w-full px-3 min-h-11 py-2.5 rounded-xl bg-white dark:bg-[#2C1E16] border border-[#5C3A21]/40 text-xs font-bold text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                  className="input-archive min-h-11 text-sm font-semibold"
                 />
                 <textarea
                   value={inst.text}
@@ -606,9 +635,10 @@ export default function AddRecipeClient() {
                     next[idx].text = e.target.value;
                     setInstructions(next);
                   }}
+                  aria-label={`Detail langkah ${idx + 1}`}
                   placeholder="Jelaskan detail tindakan secara berurutan. Cantumkan menit bila memerlukan waktu tertentu (misal: tumis selama 5 menit)..."
                   rows={2}
-                  className="w-full px-3 min-h-11 py-2.5 rounded-xl bg-white dark:bg-[#2C1E16] border border-[#5C3A21]/40 text-xs text-[#2C1E16] dark:text-[#F6EFE2] focus:outline-none focus:border-[#C85A32]"
+                  className="input-archive min-h-11 text-sm"
                 />
               </div>
             ))}
@@ -616,11 +646,29 @@ export default function AddRecipeClient() {
         </div>
 
         {/* Submit Button */}
-        <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-4 z-20 bg-[#FCF9F2]/95 dark:bg-[#241912]/95 backdrop-blur-md p-3 rounded-2xl border-2 border-[#5C3A21]/40 shadow-[4px_4px_0px_#2C1E16] flex items-center justify-between sm:justify-end gap-3">
+        {formMessage && (
+          <div
+            role={formMessage.type === 'error' ? 'alert' : 'status'}
+            className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm font-semibold ${
+              formMessage.type === 'error'
+                ? 'border-error bg-primary-fixed text-on-primary-fixed'
+                : 'border-secondary bg-secondary-fixed text-on-surface'
+            }`}
+          >
+            {formMessage.type === 'error' ? (
+              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+            ) : (
+              <CheckCircle2 className="w-5 h-5 shrink-0 text-secondary" aria-hidden="true" />
+            )}
+            <span>{formMessage.text}</span>
+          </div>
+        )}
+
+        <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-4 z-20 card-archive bg-surface-container-low/95 backdrop-blur-md p-3 flex items-center justify-between sm:justify-end gap-3">
           <Link
             href="/eksplorasi"
             onClick={() => playClickSound()}
-            className="flex-1 sm:flex-initial min-h-12 inline-flex items-center justify-center text-center px-4 sm:px-6 py-3 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-outline-variant font-bold text-xs hover:bg-[#E2D1B0] border-2 border-[#5C3A21]/40 shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            className="btn-secondary flex-1 sm:flex-initial min-h-12 text-sm"
           >
             Batal
           </Link>
@@ -628,7 +676,7 @@ export default function AddRecipeClient() {
             type="submit"
             disabled={isSubmitting}
             onClick={() => playClickSound()}
-            className="flex-1 sm:flex-initial min-h-12 justify-center px-4 sm:px-8 py-3 rounded-xl bg-[#C85A32] hover:bg-[#A64422] text-white font-black text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] disabled:opacity-50 transition-transform active:translate-y-0.5 flex items-center gap-2"
+            className="btn-primary flex-1 sm:flex-initial min-h-12 px-4 sm:px-8 text-sm disabled:opacity-50"
           >
             <ChefHat className="w-4 h-4" />
             <span>{isSubmitting ? 'Menerbitkan...' : 'Terbitkan Resep'}</span>

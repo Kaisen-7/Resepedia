@@ -35,23 +35,20 @@ export default function AdminDashboardPage() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
-        <p className="font-display font-black text-xl">Memuat statistik…</p>
-        <p className="text-sm font-bold text-[#8C6239] mt-1">Mohon tunggu sebentar.</p>
+      <div className="card-archive p-8 text-center" role="status">
+        <p className="archive-kicker">Panel Admin</p>
+        <p className="type-h3 mt-1.5">Memuat statistik…</p>
+        <p className="text-sm text-on-surface-variant mt-1">Mohon tunggu sebentar.</p>
       </div>
     );
   }
 
   if (error || !stats) {
     return (
-      <div className="rounded-2xl border-2 border-[#B83B2B] bg-[#feece8] dark:bg-[#3d1409] p-6 shadow-[4px_4px_0px_#2C1E16]">
-        <p className="font-display font-black text-xl text-[#B83B2B] dark:text-[#ffd3c7]">Tidak bisa memuat dasbor</p>
-        <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-2">{error}</p>
-        <button
-          type="button"
-          onClick={load}
-          className="mt-4 min-h-11 px-4 py-2 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]"
-        >
+      <div className="card-archive border-error bg-primary-fixed p-6" role="alert">
+        <p className="type-h3 text-[#B83B2B] dark:text-[#ffd3c7]">Tidak bisa memuat dasbor</p>
+        <p className="text-sm text-on-surface-variant mt-2">{error}</p>
+        <button type="button" onClick={load} className="btn-primary mt-4 text-sm">
           Coba Lagi
         </button>
       </div>
@@ -73,13 +70,15 @@ export default function AdminDashboardPage() {
   ];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-display font-black text-3xl sm:text-4xl">Dashboard</h1>
-        <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
+    <div className="space-y-8">
+      <header>
+        <p className="archive-kicker">Arsip Admin · Ringkasan</p>
+        <h1 className="type-h2 mt-2">Dashboard</h1>
+        <p className="type-lede text-on-surface-variant mt-2 max-w-2xl">
           Ringkasan isi Resepedia — resep, komentar, dan pengguna.
         </p>
-      </div>
+        <div className="archive-rule mt-6" aria-hidden="true" />
+      </header>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {cards.map((card) => {
@@ -88,21 +87,22 @@ export default function AdminDashboardPage() {
             <Link
               key={card.label}
               href={card.href}
-              className="min-w-0 rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-3 min-[420px]:p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] hover:-translate-y-0.5 transition-transform"
+              className="card-archive-interactive min-w-0 p-4 sm:p-5"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#C85A32] text-white border-2 border-[#2C1E16] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
-              <p className="font-display font-black text-2xl sm:text-3xl mt-3">{card.value}</p>
-              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider text-[#8C6239] mt-1 break-words">{card.label}</p>
+              <p className="font-display font-bold text-3xl sm:text-4xl mt-3 leading-none">{card.value}</p>
+              <p className="archive-kicker text-on-surface-variant mt-2 break-words">{card.label}</p>
             </Link>
           );
         })}
       </div>
 
       <section aria-label="Statistik Chef Rasa">
-        <h2 className="font-display font-black text-xl">Chef Rasa</h2>
-        <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
+        <p className="archive-kicker">Asisten AI</p>
+        <h2 className="type-h3 mt-1.5">Chef Rasa</h2>
+        <p className="text-sm text-on-surface-variant mt-1">
           Permintaan chat yang tercatat counter rate limit (maks. 20/jam dan 100/hari per IP).
         </p>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-3">
@@ -111,17 +111,17 @@ export default function AdminDashboardPage() {
             return (
               <div
                 key={card.label}
-                className="min-w-0 rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-3 min-[420px]:p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16]"
+                className="card-archive min-w-0 p-4 sm:p-5"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#C85A32] text-white border-2 border-[#2C1E16] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
                 {card.value === null ? (
-                  <p className="font-display font-black text-lg sm:text-xl mt-3 text-[#8C6239]">Belum ada data</p>
+                  <p className="font-display font-bold text-lg sm:text-xl mt-3 text-on-surface-variant">Belum ada data</p>
                 ) : (
-                  <p className="font-display font-black text-2xl sm:text-3xl mt-3">{card.value}</p>
+                  <p className="font-display font-bold text-3xl sm:text-4xl mt-3 leading-none">{card.value}</p>
                 )}
-                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider text-[#8C6239] mt-1 break-words">{card.label}</p>
+                <p className="archive-kicker text-on-surface-variant mt-2 break-words">{card.label}</p>
               </div>
             );
           })}
@@ -129,28 +129,28 @@ export default function AdminDashboardPage() {
       </section>
 
       <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
-        <section className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] min-w-0">
+        <section className="card-archive p-4 sm:p-6 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display font-black text-xl">Resep Terbaru</h2>
-            <Link href="/admin/resep" className="min-h-11 px-2 -mr-2 text-sm font-bold text-[#C85A32] hover:underline inline-flex items-center gap-1 shrink-0">
+            <h2 className="type-h3">Resep Terbaru</h2>
+            <Link href="/admin/resep" className="min-h-11 px-2 -mr-2 text-sm font-bold text-primary hover:underline inline-flex items-center gap-1 shrink-0">
               Semua resep <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
           {stats.latestRecipes.length === 0 ? (
-            <p className="text-sm font-bold text-[#8C6239] mt-4">Belum ada resep.</p>
+            <p className="text-sm text-on-surface-variant mt-4">Belum ada resep.</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {stats.latestRecipes.map((r) => (
-                <li key={r.id} className="flex items-start justify-between gap-3 border-b border-[#5C3A21]/15 pb-3 last:border-0 last:pb-0">
+                <li key={r.id} className="flex items-start justify-between gap-3 border-b border-outline-variant/60 pb-3 last:border-0 last:pb-0">
                   <div className="min-w-0">
-                    <Link href={`/resep/${r.slug}`} className="font-bold text-sm hover:text-[#C85A32] line-clamp-1">
+                    <Link href={`/resep/${r.slug}`} className="font-bold text-sm hover:text-primary line-clamp-1">
                       {r.title}
                     </Link>
-                    <p className="text-xs font-bold text-[#8C6239] mt-0.5">
+                    <p className="text-xs text-on-surface-variant mt-0.5">
                       {r.category} • {r.region} • {formatAdminDate(r.createdAt)}
                     </p>
                   </div>
-                  <span className="text-xs font-black bg-[#EFE4CE] dark:bg-[#422B1D] rounded-lg border-2 border-[#5C3A21]/30 px-2 py-1 shrink-0">
+                  <span className="stamp-label text-accent shrink-0">
                     ★ {r.rating.toFixed(1)}
                   </span>
                 </li>
@@ -159,10 +159,10 @@ export default function AdminDashboardPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] min-w-0">
+        <section className="card-archive p-4 sm:p-6 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display font-black text-xl">Komentar Terbaru</h2>
-            <Link href="/admin/komentar" className="min-h-11 px-2 -mr-2 text-sm font-bold text-[#C85A32] hover:underline inline-flex items-center gap-1 shrink-0">
+            <h2 className="type-h3">Komentar Terbaru</h2>
+            <Link href="/admin/komentar" className="min-h-11 px-2 -mr-2 text-sm font-bold text-primary hover:underline inline-flex items-center gap-1 shrink-0">
               Semua komentar <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -171,9 +171,9 @@ export default function AdminDashboardPage() {
           ) : (
             <ul className="mt-4 space-y-3">
               {stats.latestComments.map((c) => (
-                <li key={c.id} className="border-b border-[#5C3A21]/15 pb-3 last:border-0 last:pb-0">
+                <li key={c.id} className="border-b border-outline-variant/60 pb-3 last:border-0 last:pb-0">
                   <p className="text-sm font-bold line-clamp-2">“{c.text}”</p>
-                  <p className="text-xs font-bold text-[#8C6239] mt-1">
+                  <p className="text-xs text-on-surface-variant mt-1">
                     {c.authorName} • di {c.recipeTitle} • {formatAdminDate(c.createdAt)}
                   </p>
                 </li>

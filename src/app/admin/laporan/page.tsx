@@ -190,7 +190,7 @@ export default function AdminReportsPage() {
             aria-pressed={filter === f.id}
             className={`min-h-11 px-4 py-2 rounded-xl text-xs font-black border-2 active:translate-y-0.5 ${
               filter === f.id
-                ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16]'
+                ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]'
                 : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30'
             }`}
           >
@@ -201,11 +201,11 @@ export default function AdminReportsPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <p className="font-display font-black text-xl">Memuat laporan…</p>
         </div>
       ) : visibleReports.length === 0 ? (
-        <div className="rounded-2xl border-2 border-[#5C3A21]/40 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[4px_4px_0px_#2C1E16]">
+        <div className="rounded-2xl border border-[#5C3A21]/30 bg-[#FCF9F2] dark:bg-[#241912] p-8 text-center shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
           <div className="w-12 h-12 mx-auto rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#4A7C59] flex items-center justify-center border border-[#5C3A21]/30 mb-3">
             <Flag className="w-6 h-6" />
           </div>
@@ -225,7 +225,7 @@ export default function AdminReportsPage() {
             {visibleReports.map((r) => (
               <article
                 key={r.id}
-                className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[4px_4px_0px_#2C1E16] space-y-3"
+                className="rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] p-4 shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] space-y-3"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {typeBadge(r)}
@@ -264,7 +264,7 @@ export default function AdminReportsPage() {
           </div>
 
           {/* Tabel (desktop) */}
-          <div className="hidden md:block rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] shadow-[4px_4px_0px_#2C1E16] overflow-hidden">
+          <div className="hidden md:block rounded-2xl border border-[#5C3A21]/35 bg-[#FCF9F2] dark:bg-[#241912] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm min-w-[820px]">
                 <thead>

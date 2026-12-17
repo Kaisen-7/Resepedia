@@ -138,7 +138,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
       {/* Top Header - Perapian Dapur */}
       <div className="flex items-center justify-between border-b-2 border-[#5C3A21]/50 pb-3 sm:pb-4 gap-2">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] shrink-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#C85A32] flex items-center justify-center text-white border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] shrink-0">
             <Flame className="w-5 h-5 text-amber-300" />
           </div>
           <div className="min-w-0">
@@ -196,7 +196,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
       {/* Main Content Area */}
       {!isCompleted ? (
         <div className="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full my-6 text-center px-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#2C1E16] border-2 border-[#D99B26] text-[#D99B26] text-xs font-black uppercase tracking-wider mb-6 shadow-[2px_2px_0px_#2C1E16]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#2C1E16] border-2 border-[#D99B26] text-[#D99B26] text-xs font-black uppercase tracking-wider mb-6 shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]">
             <span>
               {language === 'en'
                 ? `Quest Step ${currentStepIndex + 1} of ${instructions.length}`
@@ -226,7 +226,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
                     `${recipe.title} (${language === 'en' ? 'Step' : 'Tahap'} ${currentStepIndex + 1})`
                   );
                 }}
-                className="min-h-12 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white border-2 border-[#2C1E16] font-bold text-sm flex items-center gap-2 shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+                className="min-h-12 px-5 py-2.5 rounded-xl bg-[#C85A32] text-white border-2 border-[#2C1E16] font-bold text-sm flex items-center gap-2 shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5"
               >
                 <Clock className="w-4 h-4" />{' '}
                 {language === 'en'
@@ -239,7 +239,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
       ) : (
         /* RPG Victory Screen */
         <div className="flex-1 flex flex-col items-center justify-center max-w-lg mx-auto w-full my-6 text-center px-4 space-y-6 animate-in zoom-in-95 duration-300">
-          <div className="w-20 h-20 rounded-2xl bg-[#D99B26] text-[#2C1E16] flex items-center justify-center border-4 border-[#2C1E16] shadow-[4px_4px_0px_#2C1E16]">
+          <div className="w-20 h-20 rounded-2xl bg-[#D99B26] text-[#2C1E16] flex items-center justify-center border-4 border-[#2C1E16] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
             <Award className="w-10 h-10" />
           </div>
 
@@ -258,7 +258,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
           </div>
 
           {completionResult && (
-            <div className="w-full p-4 rounded-2xl bg-[#2C1E16] border-2 border-[#D99B26] shadow-[4px_4px_0px_#2C1E16] space-y-3">
+            <div className="w-full p-4 rounded-2xl bg-[#2C1E16] border-2 border-[#D99B26] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] space-y-3">
               <div className="flex items-center justify-between text-xs font-bold text-[#E2D1B0] pb-2 border-b border-[#5C3A21]">
                 <span>{language === 'en' ? 'XP Reward' : 'Hadiah Pengalaman'}</span>
                 <span className="font-mono text-sm text-[#4A7C59] bg-[#4A7C59]/20 px-2 py-0.5 rounded font-black">
@@ -286,7 +286,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
               playClickSound();
               onClose();
             }}
-            className="w-full min-h-12 py-3.5 rounded-xl bg-[#C85A32] text-white font-black text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+            className="w-full min-h-12 py-3.5 rounded-xl bg-[#C85A32] text-white font-black text-sm border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5"
           >
             {language === 'en' ? 'Return to Crafting Table' : 'Kembali ke Meja Dapur'}
           </button>
@@ -329,7 +329,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
             {isLastStep ? (
               <button
                 onClick={handleFinishCooking}
-                className="flex-1 min-w-0 min-h-12 sm:flex-initial px-3 sm:px-8 py-3 rounded-xl bg-[#4A7C59] text-white font-black flex items-center justify-center gap-2 text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5 animate-pulse"
+                className="flex-1 min-w-0 min-h-12 sm:flex-initial px-3 sm:px-8 py-3 rounded-xl bg-[#4A7C59] text-white font-black flex items-center justify-center gap-2 text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5 animate-pulse"
               >
                 <CheckCircle2 className="w-4 h-4" />{' '}
                 {language === 'en' ? 'Complete Feast (+XP)' : 'Hidangan Selesai (+XP)'}
@@ -337,7 +337,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
             ) : (
               <button
                 onClick={handleNext}
-                className="flex-1 min-w-0 min-h-12 sm:flex-initial px-3 sm:px-8 py-3 rounded-xl bg-[#C85A32] text-white font-black flex items-center justify-center gap-1.5 text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[3px_3px_0px_#2C1E16] active:translate-y-0.5"
+                className="flex-1 min-w-0 min-h-12 sm:flex-initial px-3 sm:px-8 py-3 rounded-xl bg-[#C85A32] text-white font-black flex items-center justify-center gap-1.5 text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5"
               >
                 {language === 'en' ? 'Next' : 'Berikutnya'}{' '}
                 <ChevronRight className="w-4 h-4" />
