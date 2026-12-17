@@ -24,7 +24,7 @@ import { getLocalMastery, UserMastery } from '@/lib/utils/mastery-storage';
 
 /* Tombol ikon chrome: satu ukuran (44px), satu bahasa visual di semua aksi. */
 const iconButtonClass =
-  'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary';
+  'h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -185,7 +185,7 @@ export default function Navbar() {
                   playClickSound();
                   setIsSearchOpen(true);
                 }}
-                className={`${iconButtonClass} min-[1440px]:px-4`}
+                className={`${iconButtonClass} inline-flex min-[1440px]:px-4`}
                 title={language === 'en' ? 'Search recipes' : 'Cari Resep'}
                 aria-label={language === 'en' ? 'Search recipes' : 'Cari Resep'}
               >
@@ -265,7 +265,7 @@ export default function Navbar() {
 
               <button
                 onClick={toggleDarkMode}
-                className={iconButtonClass}
+                className={`${iconButtonClass} inline-flex`}
                 title="Ganti Suasana (Siang / Malam)"
                 aria-label="Toggle Dark Mode"
                 aria-pressed={isDarkMode}
