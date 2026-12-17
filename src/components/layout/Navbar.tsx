@@ -130,7 +130,7 @@ export default function Navbar() {
               onClick={() => playClickSound()}
               className="group flex min-h-11 shrink-0 items-center gap-2.5"
             >
-              <span className="block h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-outline-variant sm:h-11 sm:w-11">
+              <span className="block h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-outline-variant sm:h-11 sm:w-11">
                 <Image
                   src="/logo.png"
                   alt="Logo Resepedia"
@@ -141,7 +141,7 @@ export default function Navbar() {
                 />
               </span>
               <span className="min-w-0">
-                <span className="font-display block whitespace-nowrap text-lg font-extrabold leading-none tracking-tight text-on-surface min-[400px]:text-xl sm:text-2xl">
+                <span className="font-display block whitespace-nowrap text-base font-extrabold leading-none tracking-tight text-on-surface min-[400px]:text-lg sm:text-2xl">
                   Resepedia
                 </span>
                 <span className="mt-1 hidden whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary min-[1440px]:block">
@@ -241,7 +241,7 @@ export default function Navbar() {
               <Link
                 href="/resep/tambah"
                 onClick={() => playClickSound()}
-                className="btn-primary hidden min-[420px]:inline-flex whitespace-nowrap px-3 text-sm min-[1440px]:px-5"
+                className="btn-primary hidden whitespace-nowrap px-3 text-sm sm:inline-flex min-[1440px]:px-5"
                 title={t('Tulis Resep')}
                 aria-label={t('Tulis Resep')}
               >
