@@ -204,7 +204,7 @@ export default function Navbar() {
                   playClickSound();
                   setIsAlmanacOpen(true);
                 }}
-                className={`${iconButtonClass} hidden hover:border-secondary hover:text-secondary sm:inline-flex min-[1440px]:px-4`}
+                className={`${iconButtonClass} hidden hover:border-secondary hover:text-secondary xl:inline-flex min-[1440px]:px-4`}
                 title={language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah & Substitusi'}
                 aria-label={language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}
               >
@@ -251,7 +251,7 @@ export default function Navbar() {
 
               <button
                 onClick={toggleSound}
-                className={`${iconButtonClass} hidden lg:inline-flex`}
+                className={`${iconButtonClass} hidden xl:inline-flex`}
                 title={soundActive ? 'Matikan Suara SFX' : 'Nyalakan Suara SFX'}
                 aria-label="Toggle Sound Effects"
                 aria-pressed={soundActive}
