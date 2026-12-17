@@ -128,7 +128,7 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={() => playClickSound()}
-              className="group flex min-h-11 min-w-0 shrink items-center gap-2.5"
+              className="group flex min-h-11 shrink-0 items-center gap-2.5"
             >
               <span className="block h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-outline-variant">
                 <Image
@@ -141,10 +141,10 @@ export default function Navbar() {
                 />
               </span>
               <span className="min-w-0">
-                <span className="font-display block truncate text-xl font-extrabold leading-none tracking-tight text-on-surface sm:text-2xl">
+                <span className="font-display block whitespace-nowrap text-xl font-extrabold leading-none tracking-tight text-on-surface sm:text-2xl">
                   Resepedia
                 </span>
-                <span className="mt-1 hidden font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary sm:block">
+                <span className="mt-1 hidden whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary min-[1440px]:block">
                   {language === 'en' ? 'Archipelago Kitchen Archive' : 'Arsip Dapur Nusantara'}
                 </span>
               </span>
@@ -160,7 +160,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => playClickSound()}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`group relative inline-flex min-h-11 items-center px-3 text-sm transition-colors lg:px-3.5 ${
+                    className={`group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-sm transition-colors xl:px-3.5 ${
                       isActive
                         ? 'font-bold text-primary'
                         : 'font-semibold text-on-surface-variant hover:text-on-surface'
@@ -185,15 +185,15 @@ export default function Navbar() {
                   playClickSound();
                   setIsSearchOpen(true);
                 }}
-                className={`${iconButtonClass} xl:px-4`}
+                className={`${iconButtonClass} min-[1440px]:px-4`}
                 title={language === 'en' ? 'Search recipes' : 'Cari Resep'}
                 aria-label={language === 'en' ? 'Search recipes' : 'Cari Resep'}
               >
                 <Search className="h-[18px] w-[18px]" />
-                <span className="hidden xl:inline">
+                <span className="hidden whitespace-nowrap min-[1440px]:inline">
                   {language === 'en' ? 'Search recipes…' : 'Cari resep…'}
                 </span>
-                <kbd className="hidden rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant xl:inline">
+                <kbd className="hidden rounded border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[10px] text-on-surface-variant min-[1440px]:inline">
                   ⌘K
                 </kbd>
               </button>
@@ -204,12 +204,12 @@ export default function Navbar() {
                   playClickSound();
                   setIsAlmanacOpen(true);
                 }}
-                className={`${iconButtonClass} hidden hover:border-secondary hover:text-secondary sm:inline-flex xl:px-4`}
+                className={`${iconButtonClass} hidden hover:border-secondary hover:text-secondary sm:inline-flex min-[1440px]:px-4`}
                 title={language === 'en' ? 'Open Spice Almanac' : 'Buka Kitab Rempah & Substitusi'}
                 aria-label={language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}
               >
                 <BookOpen className="h-[18px] w-[18px]" />
-                <span className="hidden xl:inline">
+                <span className="hidden whitespace-nowrap min-[1440px]:inline">
                   {language === 'en' ? 'Spice Almanac' : 'Kitab Rempah'}
                 </span>
               </button>
@@ -220,7 +220,7 @@ export default function Navbar() {
                   playClickSound();
                   openAI();
                 }}
-                className="group hidden h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low p-1 text-sm font-bold text-on-surface transition-colors hover:border-accent sm:inline-flex xl:pr-4"
+                className="group hidden h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low p-1 text-sm font-bold text-on-surface transition-colors hover:border-accent sm:inline-flex min-[1440px]:pr-4"
                 title={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
                 aria-label={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
               >
@@ -234,19 +234,19 @@ export default function Navbar() {
                     className="h-full w-full object-cover"
                   />
                 </span>
-                <span className="hidden xl:inline">Chef Rasa</span>
+                <span className="hidden whitespace-nowrap min-[1440px]:inline">Chef Rasa</span>
               </button>
 
               {/* Tulis Resep — satu-satunya tombol primer di chrome */}
               <Link
                 href="/resep/tambah"
                 onClick={() => playClickSound()}
-                className="btn-primary hidden min-[420px]:inline-flex px-3 text-sm xl:px-5"
+                className="btn-primary hidden min-[420px]:inline-flex whitespace-nowrap px-3 text-sm min-[1440px]:px-5"
                 title={t('Tulis Resep')}
                 aria-label={t('Tulis Resep')}
               >
                 <Plus className="h-[18px] w-[18px] stroke-[2.5]" />
-                <span className="hidden xl:inline">{t('Tulis Resep')}</span>
+                <span className="hidden whitespace-nowrap min-[1440px]:inline">{t('Tulis Resep')}</span>
               </Link>
 
               <button
@@ -281,7 +281,7 @@ export default function Navbar() {
               <Link
                 href="/profil"
                 onClick={() => playClickSound()}
-                className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low p-1 transition-colors hover:border-primary xl:pr-3"
+                className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-low p-1 transition-colors hover:border-primary min-[1440px]:pr-3"
                 title={mastery ? `${mastery.title} (Level ${mastery.level})` : 'Profil Pengguna'}
                 aria-label="Profil Pengguna"
               >
@@ -298,7 +298,7 @@ export default function Navbar() {
                   </span>
                 )}
                 {mastery && (
-                  <span className="hidden flex-col text-left xl:flex">
+                  <span className="hidden flex-col whitespace-nowrap text-left min-[1440px]:flex">
                     <span className="font-mono text-[10px] font-bold leading-tight text-primary">
                       Lv. {mastery.level}
                     </span>
