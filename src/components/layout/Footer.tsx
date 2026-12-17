@@ -56,28 +56,33 @@ export default function Footer() {
             </h4>
             <ul className="text-xs font-semibold">
               <li>
-                <Link href="/eksplorasi?region=Sumatra" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
+                <Link href="/daerah/sumatra" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   Sumatra (Rendang, Gulai)
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Jawa" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
-                  Jawa (Gudeg, Rawon, Soto)
+                <Link href="/daerah/jawa" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
+                  {language === 'en' ? 'Java (Gudeg, Rawon, Soto)' : 'Jawa (Gudeg, Rawon, Soto)'}
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Bali" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
-                  Bali & Nusa Tenggara
+                <Link href="/daerah/bali" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
+                  Bali (Sate Lilit, Ayam Betutu)
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Sulawesi" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
+                <Link href="/daerah/sulawesi" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
                   Sulawesi (Coto, Woku, Konro)
                 </Link>
               </li>
               <li>
-                <Link href="/eksplorasi?region=Kalimantan" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
-                  Kalimantan & Papua
+                <Link href="/daerah/kalimantan" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
+                  Kalimantan (Soto Banjar)
+                </Link>
+              </li>
+              <li>
+                <Link href="/daerah/papua" className="flex min-h-11 items-center py-1 hover:text-[#C85A32] transition-colors">
+                  Papua (Papeda)
                 </Link>
               </li>
             </ul>

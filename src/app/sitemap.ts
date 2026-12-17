@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getRecipes } from '@/lib/firebase/firestore-queries';
+import { listRegions } from '@/lib/utils/recipe-discovery';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://resepedia-seven.vercel.app';
 
@@ -40,7 +41,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-    return [...staticRoutes, ...recipeRoutes];
+    // Halaman kategori daerah dari wilayah yang benar-benar ada di data.
+    const regionRoutes: MetadataRoute.Sitemap = listRegions(recipes).map(
+      (region) => ({
+        url: `${siteUrl}/daerah/${region.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      })
+    );
+
+    return [...staticRoutes, ...regionRoutes, ...recipeRoutes];
   } catch {
     return staticRoutes;
   }

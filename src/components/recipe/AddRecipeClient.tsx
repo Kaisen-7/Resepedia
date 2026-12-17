@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -18,6 +18,10 @@ import { createRecipeAction } from '@/actions/recipe.actions';
 import { saveMyLocalRecipe } from '@/lib/utils/recipe-storage';
 import { extractYouTubeVideoId } from '@/lib/utils/youtube';
 import { uploadRecipeImage } from '@/lib/firebase/service';
+import {
+  CHEF_RASA_DRAFT_KEY,
+  splitIngredientLine,
+} from '@/lib/chef-rasa-recipe';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -25,7 +29,7 @@ import { playClickSound } from '@/lib/utils/sound-effects';
 
 export default function AddRecipeClient() {
   const router = useRouter();
-  const { user, signInWithGoogle } = useAuth();
+  const { user, loading: authLoading, signInWithGoogle } = useAuth();
   const toast = useToast();
   const { t, language } = useLanguage();
 
@@ -55,6 +59,69 @@ export default function AddRecipeClient() {
     { title: 'Menumis Bumbu', text: '' },
     { title: 'Memasak hingga Matang', text: '' },
   ]);
+
+  // Draf dari Chef Rasa (tombol "Jadikan draf resep" di drawer chat):
+  // dibaca sekali untuk mengisi awal form, lalu dihapus dari
+  // sessionStorage agar tidak mengisi ulang. Ditunda sampai pengguna
+  // terkonfirmasi masuk, supaya draf tidak hilang di layar masuk dan
+  // tetap terisi setelah login. Tanpa draf, form seperti semula.
+  const draftConsumedRef = useRef(false);
+  useEffect(() => {
+    if (authLoading || !user || draftConsumedRef.current) return;
+    draftConsumedRef.current = true;
+    let raw: string | null = null;
+    try {
+      raw = window.sessionStorage.getItem(CHEF_RASA_DRAFT_KEY);
+      if (raw) window.sessionStorage.removeItem(CHEF_RASA_DRAFT_KEY);
+    } catch {
+      return;
+    }
+    if (!raw) return;
+    try {
+      const draft = JSON.parse(raw) as {
+        title?: unknown;
+        description?: unknown;
+        ingredients?: unknown;
+        instructions?: unknown;
+      };
+      if (typeof draft.title === 'string' && draft.title.trim()) {
+        setTitle(draft.title.trim());
+      }
+      if (typeof draft.description === 'string' && draft.description.trim()) {
+        setDescription(draft.description.trim());
+      }
+      if (Array.isArray(draft.ingredients)) {
+        const draftIngredients = draft.ingredients
+          .filter(
+            (line): line is string =>
+              typeof line === 'string' && line.trim().length > 0
+          )
+          .map((line) => ({ ...splitIngredientLine(line), role: '' }));
+        if (draftIngredients.length > 0) setIngredients(draftIngredients);
+      }
+      if (Array.isArray(draft.instructions)) {
+        const draftInstructions = draft.instructions
+          .filter(
+            (line): line is string =>
+              typeof line === 'string' && line.trim().length > 0
+          )
+          .map((text, index) => ({
+            title: `Langkah ${index + 1}`,
+            text: text.trim(),
+          }));
+        if (draftInstructions.length > 0) setInstructions(draftInstructions);
+      }
+      toast.success(
+        language === 'en'
+          ? 'Recipe draft from Chef Rasa loaded. Review it before publishing.'
+          : 'Draf resep dari Chef Rasa terisi. Periksa dulu sebelum diterbitkan.'
+      );
+    } catch {
+      // Draf rusak: abaikan, form tetap seperti semula.
+    }
+    // Hanya sekali saat pengguna terkonfirmasi masuk.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user]);
 
   const handleAddIngredient = () => {
     playClickSound();

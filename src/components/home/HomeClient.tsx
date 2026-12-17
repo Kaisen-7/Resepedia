@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Recipe } from '@/types';
 import RecipeCard from '@/components/recipe/RecipeCard';
+import WeeklyChallengeCard from '@/components/home/WeeklyChallengeCard';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAI } from '@/contexts/AIContext';
@@ -302,6 +303,9 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
             })}
           </div>
         </section>
+
+        {/* Tantangan Mingguan (Paket 4) — berganti deterministik tiap minggu ISO */}
+        <WeeklyChallengeCard />
 
         {/* Region Archipelago Filter */}
         <section className="space-y-4">

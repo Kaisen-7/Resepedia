@@ -69,5 +69,35 @@ service cloud.firestore {
                       && resource.data.authorId == request.auth.uid;
       }
     }
+
+    // 3. Counter rate limit Chef Rasa: HANYA server via Admin SDK
+    // (src/lib/chat-rate-limit.ts). Client tidak boleh membaca/menulis
+    // sama sekali — tanpa blok ini pun default-nya ditolak, blok ini
+    // menegaskan maksudnya agar tidak ada yang "memperbaikinya" nanti.
+    match /chat_rate_limits/{counterId} {
+      allow read, write: if false;
+    }
+
+    // 4. Laporan pengguna (Paket 4): client hanya boleh MEMBUAT laporan
+    // untuk dirinya sendiri. Membaca/mengubah/menghapus laporan hanya
+    // admin via Admin SDK (src/actions/admin.actions.ts, /admin/laporan)
+    // yang melewati rules ini — karena itu read/update/delete client
+    // ditolak total di sini.
+    match /reports/{reportId} {
+      allow create: if isAuthenticated()
+                    && request.resource.data.reporterId == request.auth.uid
+                    && request.resource.data.type in ['recipe', 'comment']
+                    && request.resource.data.status == 'open'
+                    && request.resource.data.reason is string
+                    && request.resource.data.reason.size() <= 500
+                    && request.resource.data.targetId is string
+                    && request.resource.data.targetId.size() > 0
+                    && request.resource.data.keys().hasOnly([
+                         'type', 'targetId', 'recipeSlug', 'recipeTitle',
+                         'commentText', 'reporterId', 'reporterName',
+                         'reason', 'status', 'createdAt'
+                       ]);
+      allow read, update, delete: if false;
+    }
   }
 }

@@ -34,10 +34,11 @@
    - Drawer chat berbasis Google Gemini 3.5 Flash-Lite (jawaban dikumpulkan di server agar failover antar-kunci bersih) (`/api/chat`) untuk tanya bumbu pengganti, tips teknik, dan ide menu dari bahan di kulkas.
    - Kontekstual: tombol di navbar & beranda, tombol melayang "Tanya Chef Rasa" (maskot cabai bertopi koki), serta tombol "Tanya Chef Rasa tentang resep ini" di halaman detail resep.
    - Membutuhkan `GEMINI_API_KEYS` (beberapa kunci dipisah koma; kunci pertama dipakai sampai kuotanya habis lalu otomatis pindah ke berikutnya) atau `GEMINI_API_KEY` tunggal di `.env.local` (lokal) dan Vercel Environment Variables (produksi). Tanpa kunci tersebut, chat menampilkan pesan ramah bahwa Chef Rasa belum dikonfigurasi.
+   - Hemat kuota & aman: rate limit server maks. 20 permintaan/jam dan 100/hari per IP (jendela WIB; counter Firestore `chat_rate_limits` via Admin SDK dengan ID hash SHA-256, IP mentah tidak disimpan, fallback in-memory bila Firestore tidak tersedia), permintaan dari Origin/Referer host lain ditolak 403, dan jawaban dibatasi 1200 token. Jumlah chat hari ini/jam ini tampil di dasbor `/admin`.
 
 4. **🛡️ Panel Admin (`/admin`)**:
    - Login admin email + kata sandi (terpisah dari login Google pengguna), dengan gerbang server `verifyIdToken` + daftar `ADMIN_EMAILS`.
-   - Dasbor statistik serta pengelolaan resep, komentar, dan pengguna. Panduan lengkapnya ada di `docs/ADMIN.md`.
+   - Dasbor statistik serta pengelolaan resep, komentar, pengguna, dan **laporan pengguna** (`/admin/laporan`: filter Semua/Terbuka/Selesai, tandai selesai, hapus). Panduan lengkapnya ada di `docs/ADMIN.md`.
 
 5. **🗣️ Zen Cook Mode (Mode Memasak Bebas Genggam)**:
    - Tampilan layar penuh kontras tinggi dengan tipografi dapur ekstra besar (terbaca dari 1,5 meter).
@@ -58,6 +59,15 @@
 9. **👥 Komunitas & Kreasi Pengguna**:
    - Tulis dan publikasikan resep kreasi Anda sendiri.
    - Rating 5 bintang dan kolom ulasan komunitas dengan upvote "Bermanfaat".
+   - **Laporan konten**: tombol "Laporkan" (≥44px) di detail resep dan pada tiap komentar; dialog alasan (Spam/Konten tidak pantas/Informasi salah/Lainnya + detail opsional maks. 500 karakter), hanya untuk pengguna login (tamu diarahkan masuk dengan Google dari dialog yang sama). Laporan tersimpan ke collection Firestore `reports` berstatus `open` dan ditangani admin di `/admin/laporan`.
+   - **Lencana profil** di `/profil` dari data nyata pengguna: Kolektor (≥5 resep tersimpan), Koki Komunitas (≥1 resep terbit), Penjelajah Perapian (≥3 resep dikuasai), Pemburu Bahan (≥10 bahan belanja), Veteran Dapur (≥200 XP), dan Penilai (≥5 rating diberikan, tampil bila data rating berhasil dimuat); lencana terkunci tampil redup dengan syarat + progres.
+   - **Tantangan mingguan** di Beranda: 10 tantangan kuliner Nusantara berganti deterministik tiap minggu ISO (tanpa backend; tanda "sudah kucoba" hanya tersimpan lokal).
+   - **Papan peringkat kontributor** di `/eksplorasi`: maks. 5 penulis resep komunitas terbanyak (resep seed sistem dikecualikan; bagian ini disembunyikan bila belum ada kontributor).
+
+10. **🧭 Penemuan & SEO per Daerah**:
+    - Pencarian di `/eksplorasi` mencocokkan judul, deskripsi, daerah, dan **nama bahan** resep; filter wilayah/kategori/kesulitan/pedas dilengkapi filter **waktu total** (persiapan + memasak: Semua / ≤30 mnt / ≤60 mnt / >60 mnt), jumlah hasil "X dari Y", dan tombol **Reset Filter** yang mengembalikan pencarian, semua filter, dan urutan ke awal.
+    - Halaman kategori daerah **`/daerah/[slug]`** (mis. `/daerah/jawa`, `/daerah/sumatra`) berisi daftar resep per wilayah yang benar-benar ada di data, dengan metadata OpenGraph/Twitter + canonical per daerah, tautan dari chip daerah di Eksplorasi dan daftar daerah di Footer, serta masuk `sitemap.xml`. Wilayah yang tidak dikenal menghasilkan 404.
+    - Detail resep memiliki OpenGraph + Twitter Card per resep (judul, deskripsi, gambar resep dengan fallback `/logo.png`), canonical, dan JSON-LD `Recipe` tunggal dengan durasi ISO-8601 yang benar (mis. `4 Hours` → `PT4H`).
 
 ---
 
@@ -71,6 +81,7 @@ Resepedia/
 │   │   ├── (main)/
 │   │   │   ├── belanja/          # Halaman Daftar Belanja Pasar (Real-time Firestore)
 │   │   │   ├── eksplorasi/       # Halaman Filter & Jelajah Resep Nusantara
+│   │   ├── daerah/[slug]/    # Halaman Kategori Resep per Daerah (SEO)
 │   │   │   ├── koleksi/          # Halaman Resep Favorit & Kreasi Saya
 │   │   │   ├── profil/           # Halaman Preferensi & Profil Pengguna
 │   │   │   ├── resep/[slug]/     # Halaman Detail Resep & Zen Cook Mode (SEO Schema)

@@ -1,4 +1,16 @@
 import { Recipe } from '@/types';
+import { parseDurationMinutes } from './recipe-discovery';
+
+/** "4 Hours" -> "PT4H", "1 jam 30 menit" -> "PT1H30M", tak terbaca -> fallback. */
+function toIsoDuration(value: string | undefined, fallback: string): string {
+  const minutes = parseDurationMinutes(value);
+  if (minutes === null) return fallback;
+  const wholeMinutes = Math.round(minutes);
+  const hours = Math.floor(wholeMinutes / 60);
+  const rest = wholeMinutes % 60;
+  if (hours === 0) return `PT${rest}M`;
+  return rest === 0 ? `PT${hours}H` : `PT${hours}H${rest}M`;
+}
 
 export function generateRecipeJsonLd(recipe: Recipe, baseUrl: string = 'https://resepedia-seven.vercel.app') {
   const recipeUrl = `${baseUrl}/resep/${recipe.slug || recipe.id}`;
@@ -7,23 +19,24 @@ export function generateRecipeJsonLd(recipe: Recipe, baseUrl: string = 'https://
     '@context': 'https://schema.org',
     '@type': 'Recipe',
     name: recipe.title,
-    image: [recipe.image],
+    image: [recipe.image || `${baseUrl}/logo.png`],
     description: recipe.description,
+    url: recipeUrl,
     author: {
       '@type': 'Person',
       name: recipe.authorName || 'Resepedia Chef',
     },
     datePublished: '2026-01-01',
-    prepTime: recipe.prepTime ? `PT${recipe.prepTime.replace(/[^0-9]/g, '')}M` : 'PT15M',
-    cookTime: recipe.cookTime ? `PT${recipe.cookTime.replace(/[^0-9]/g, '')}M` : 'PT30M',
+    prepTime: toIsoDuration(recipe.prepTime, 'PT15M'),
+    cookTime: toIsoDuration(recipe.cookTime, 'PT30M'),
     recipeYield: recipe.servings || '4 Servings',
     recipeCategory: recipe.category,
     recipeCuisine: `Indonesian (${recipe.region || 'Nusantara'})`,
     keywords: `${recipe.title}, resep ${recipe.region}, masakan nusantara, kuliner indonesia`,
-    recipeIngredient: recipe.ingredients.map(
+    recipeIngredient: (recipe.ingredients || []).map(
       (ing) => `${ing.name} ${ing.detail ? `(${ing.detail})` : ''}`.trim()
     ),
-    recipeInstructions: recipe.instructions.map((step, idx) => ({
+    recipeInstructions: (recipe.instructions || []).map((step, idx) => ({
       '@type': 'HowToStep',
       name: step.title || `Langkah ${idx + 1}`,
       text: step.text,

@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   BookOpen,
   MessageSquare,
+  Flag,
   Users,
   Eye,
   LogOut,
@@ -31,6 +32,7 @@ const NAV = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/resep', label: 'Resep', icon: BookOpen },
   { href: '/admin/komentar', label: 'Komentar', icon: MessageSquare },
+  { href: '/admin/laporan', label: 'Laporan', icon: Flag },
   { href: '/admin/pengguna', label: 'Pengguna', icon: Users },
 ];
 

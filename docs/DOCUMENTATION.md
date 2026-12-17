@@ -173,6 +173,7 @@ Resepedia/
     │   │   ├── page.tsx          # Halaman Beranda (SSR / RSC)
     │   │   ├── belanja/          # Halaman Daftar Belanja Pasar (Realtime Sync)
     │   │   ├── eksplorasi/       # Halaman Jelajah & Filter Komprehensif
+│   │   ├── daerah/[slug]/    # Halaman Kategori Resep per Daerah (SEO, generateStaticParams)
     │   │   ├── koleksi/          # Halaman Resep Disimpan & Kreasi Resep Saya
     │   │   ├── profil/           # Halaman Akun, Ganti Bahasa, dan Preferensi Diet
     │   │   ├── tentang/          # Halaman Misi Pelestarian Budaya Kuliner
@@ -196,6 +197,8 @@ Resepedia/
     │   │   └── BelanjaClient.tsx # Client component daftar belanja terkelompok
     │   ├── eksplorasi/
     │   │   └── EksplorasiClient.tsx # Client component filter multi-kriteria
+    │   ├── daerah/
+    │   │   └── DaerahClient.tsx     # Client component daftar resep per daerah (ID/EN)
     │   ├── home/
     │   │   └── HomeClient.tsx    # Client component Beranda, saring kulkas & carousel
     │   ├── koleksi/
@@ -232,6 +235,7 @@ Resepedia/
     │   └── utils/
     │       ├── fraction-scaler.ts   # Konversi kalkulasi takaran pecahan
     │       ├── image-compression.ts # Kompresi gambar client-side WebP
+    │       ├── recipe-discovery.ts  # Slug daerah, daftar wilayah dari data, parsing waktu memasak
     │       ├── recipe-storage.ts    # Storage utilitas resep lokal (guest/offline)
     │       ├── seo-schema.ts        # Generator JSON-LD Schema.org Recipe
     │       ├── shopping-storage.ts  # Storage utilitas belanja lokal & cloud
@@ -309,6 +313,23 @@ Resepedia/
 | `helpfulCount` | `number` | Jumlah pengguna yang menandai ulasan ini bermanfaat |
 | `createdAt` | `number` | Timestamp ulasan |
 
+### 5.5 Koleksi Laporan (`reports/{reportId}`) — Paket 4
+Ditulis client SDK dari dialog laporan (`src/components/report/ReportDialog.tsx`); dibaca/diubah/dihapus hanya admin via Admin SDK (`/admin/laporan`).
+
+| Field | Tipe Data | Deskripsi |
+|---|---|---|
+| `type` | `'recipe' \| 'comment'` | Jenis konten yang dilaporkan |
+| `targetId` | `string` | ID resep atau ID komentar yang dilaporkan |
+| `recipeSlug` | `string` | Slug resep terkait (tautan dari panel admin) |
+| `recipeTitle` | `string` (opsional) | Judul resep terkait |
+| `commentText` | `string` (opsional, maks. 200 karakter) | Cuplikan komentar yang dilaporkan |
+| `reporterId` | `string` | UID pelapor (wajib sama dengan `request.auth.uid` di rules) |
+| `reporterName` | `string` (opsional) | Nama pelapor bila ada |
+| `reason` | `string` (maks. 500 karakter) | Pilihan alasan + detail bebas opsional |
+| `status` | `'open' \| 'resolved'` | Status penanganan admin |
+| `createdAt` | `Timestamp` | `serverTimestamp()` saat laporan dibuat |
+| `resolvedAt` | `number` (opsional) | Timestamp ms saat admin menandai selesai |
+
 ---
 
 ## 6. Fitur-Fitur Utama & Implementasi Teknis
@@ -327,6 +348,7 @@ Resepedia/
   1. Menggunakan `@google/genai` dengan model `gemini-3.5-flash-lite`.
   2. Injeksi konteks dinamis: Server menerima `currentRecipeContext` dari halaman yang sedang dibuka pengguna dan menyisipkannya ke dalam *system instruction*.
   3. Jawaban dikumpulkan lengkap di server sebelum dikirim ke drawer, sehingga bila stream terputus atau kuota kunci habis di tengah jalan, kunci berikutnya dapat mengulang jawaban secara bersih tanpa teks terpotong.
+  4. Keamanan & hemat kuota (`src/lib/chat-rate-limit.ts`): rate limit server maks. 20 permintaan/jam dan 100/hari per IP dengan jendela WIB. Counter utama di Firestore collection `chat_rate_limits` via Admin SDK (transaksi atomik; ID dokumen hash SHA-256 dari IP + jendela, IP mentah tidak disimpan/dilog; dokumen hanya `count`/`window`/`updatedAt`; client tidak punya akses di `firestore.rules`). Bila Admin SDK/Firestore tidak tersedia/error/lambat, fallback counter in-memory per instance (fail-open terbatas). Permintaan dengan Origin/Referer host lain ditolak 403; tanpa Origin/Referer tetap diproses tetapi kena rate limit. Melebihi batas → 429 JSON ramah + header `Retry-After`. Jawaban dibatasi `maxOutputTokens` 1200 dan `temperature` 0.7. Log sukses server hanya mencatat posisi kunci + status ok. Dasbor `/admin` menampilkan jumlah chat hari ini + jam ini dari counter yang sama ("belum ada data" bila kosong/gagal).
 
 ### 6.3 Persistent Audio Synthesizer Cooking Timer
 - **Tujuan**: Menyediakan timer memasak yang tetap berdetak meskipun pengguna berpindah-pindah halaman di dalam aplikasi.
@@ -352,6 +374,21 @@ Resepedia/
   - Pengguna dapat memasukkan seluruh bahan dari resep ke daftar belanja hanya dengan 1 kali klik.
   - Menggunakan Firestore `onSnapshot` sehingga jika satu anggota keluarga mencoret bahan di ponselnya, ponsel anggota keluarga lainnya langsung ter-update seketika.
   - Dilengkapi tombol coret instan, pengelompokan bahan berdasarkan hidangan, dan pembersihan bahan yang sudah dibeli.
+
+### 6.7 Penemuan Resep & SEO per Daerah
+- **Pencarian Eksplorasi** (`/eksplorasi`): teks pencarian mencocokkan judul, deskripsi, daerah (`region`), dan nama bahan (`ingredients[].name` serta `ingredientNames` bila ada), case-insensitive.
+- **Filter waktu total**: pilihan Semua Waktu / ≤30 mnt / ≤60 mnt / >60 mnt berdasarkan `prepTime + cookTime`. Kedua field bertipe string bebas (`30 Mins`, `4 Hours`, `15 Mnt`, `1 jam 30 menit`), sehingga di-parse aman oleh `src/lib/utils/recipe-discovery.ts` (`parseDurationMinutes`, mendukung jam/menit ID-EN, desimal koma, rentang diambil batas atas, dan ISO-8601 `PT1H30M`). Resep tanpa data waktu, atau dengan field waktu yang tidak terbaca, hanya tampil pada pilihan "Semua Waktu".
+- **Jumlah hasil & reset**: halaman menampilkan "Menampilkan X dari Y gulungan resep"; tombol **Reset Filter** (≥44px) mengembalikan pencarian, filter wilayah/kategori/kesulitan/pedas/waktu, dan urutan ke awal.
+- **Halaman daerah** (`/daerah/[slug]`, server component di `src/app/(main)/daerah/[slug]/page.tsx`): daftar resep per wilayah dari `getRecipes()` (Firestore dengan fallback seed yang sama seperti halaman lain). Slug aman lowercase hanya `[a-z0-9-]` (spasi → strip); pemetaan slug → nama wilayah diturunkan dari wilayah yang benar-benar ada di data (`listRegions`), `generateStaticParams` mengisi slug yang dikenal, dan wilayah tidak dikenal menghasilkan `notFound()` (404). Metadata per halaman menyebut daerah + jumlah resep, dilengkapi canonical, OpenGraph, dan Twitter Card. Tampilan memakai `RecipeCard` yang sama, tautan kembali ke Eksplorasi, chip daerah lain, dan keadaan kosong ramah; teks ID/EN lewat `DaerahClient`.
+- **Tautan masuk & sitemap**: chip daerah (dengan jumlah resep, dari data saat ini) di Eksplorasi dan daftar daerah di Footer menaut ke `/daerah/[slug]`; `src/app/sitemap.ts` memasukkan semua `/daerah/[slug]` yang dikenal di samping entri statis dan resep yang sudah ada.
+- **SEO detail resep** (`/resep/[slug]`): OpenGraph (`article`, url, siteName, locale) + Twitter Card `summary_large_image` per resep berisi judul, deskripsi (fallback teks bila kosong), dan gambar resep (fallback `/logo.png`), plus canonical ke slug resep. JSON-LD `Recipe` tetap tunggal dari `generateRecipeJsonLd`, dengan durasi ISO-8601 yang benar dari parser yang sama (mis. `4 Hours` → `PT4H`, sebelumnya `PT4M`).
+
+### 6.8 Pengguna & Komunitas (Paket 4)
+- **Laporan konten**: tombol "Laporkan" ≥44px di bilah aksi detail resep dan pada tiap komentar membuka `ReportDialog` (alasan Spam/Konten tidak pantas/Informasi salah/Lainnya + detail opsional maks. 500 karakter, tutup via Escape/backdrop, ID/EN). Tamu melihat ajakan masuk dengan Google di dialog yang sama (tanpa redirect paksa); pengguna login menulis dokumen ke `reports` (status `open`, cegah kirim ganda, toast sukses/gagal).
+- **Admin laporan** (`/admin/laporan`, tautan "Laporan" berikon Flag di sidebar + menu mobile admin): daftar maks. 100 laporan terbaru (jenis, target/tautan resep, alasan, cuplikan komentar, pelapor, waktu, status), filter Semua/Terbuka/Selesai, tombol "Tandai selesai" dan "Hapus" dengan konfirmasi; kartu bertumpuk di mobile, tabel di desktop, keadaan kosong ramah. Server Actions `listReportsAdminAction` / `resolveReportAdminAction` / `deleteReportAdminAction` di `src/actions/admin.actions.ts`, semuanya digerbang `verifyAdminAction` (ID token + `ADMIN_EMAILS`) dan memvalidasi ID laporan.
+- **Lencana profil** (`/profil`): Kolektor (≥5 tersimpan), Koki Komunitas (≥1 resep terbit), Penjelajah Perapian (≥3 dikuasai), Pemburu Bahan (≥10 bahan belanja), Veteran Dapur (≥200 XP) dari data nyata yang sudah dimuat ProfilClient; Penilai (≥5 rating) dihitung dari komentar ber-rating milik pengguna (`collectionGroup('comments')` where `authorId == uid`, maks. 100) dan hanya ditampilkan bila query berhasil. Lencana tercapai berwarna + ikon; terkunci redup + gembok + syarat + progres `x/y`. Tamu melihat ajakan login di atas lencana.
+- **Tantangan mingguan** (Beranda, `WeeklyChallengeCard` + `src/lib/utils/weekly-challenge.ts`): 10 tantangan Nusantara ID/EN, indeks deterministik `(tahunISO × 53 + mingguISO) mod 10`, tautan ke halaman daerah terkait bila ada, tanda "sudah kucoba" tersimpan lokal per minggu (`localStorage`), tanpa backend.
+- **Papan peringkat kontributor** (`/eksplorasi`, `ContributorLeaderboard`): maks. 5 penulis dengan resep terbanyak dari data resep yang sudah dimuat, dikelompokkan per `authorId`; resep seed/sistem dikecualikan (`isDefault`, tanpa `authorId`, atau nama sistem "Resepedia Official"/"Chef Resepedia"), medali untuk peringkat 1–3, dan bagian ini disembunyikan bila tidak ada kontributor komunitas.
 
 ---
 
@@ -398,6 +435,7 @@ Next.js Server Actions dieksekusi secara aman di server tanpa membuat API endpoi
   }
   ```
 - **Response**: teks Markdown lengkap (text/plain; charset=utf-8) setelah generasi selesai di server.
+- **Batas & error**: maks. 10 pesan terakhir, 4000 karakter/pesan; rate limit 20/jam dan 100/hari per IP (jendela WIB, dihitung setelah validasi body dan pemeriksaan kunci, tepat sebelum Gemini dipanggil) → 429 + `Retry-After`; Origin/Referer host lain → 403; body tidak valid → 400; kunci belum dikonfigurasi → 500 dengan pesan ramah.
 
 ---
 
@@ -411,6 +449,8 @@ Next.js Server Actions dieksekusi secara aman di server tanpa membuat API endpoi
   - Resep bawaan sistem (`isDefault == true`) tidak dapat dihapus oleh siapa pun.
   - Pembaruan rating diperbolehkan untuk pengguna login lain hanya pada field `rating` dan `ratingCount`.
 - **Privasi Daftar Belanja**: Subkoleksi `shopping_items` **hanya dapat dibaca dan ditulis oleh pemilik akun yang bersangkutan** (`isOwner(userId)`).
+- **Laporan (`reports`)**: client hanya boleh `create` bila login, `reporterId == request.auth.uid`, `type` salah satu `recipe`/`comment`, `status == 'open'`, `reason` string ≤500 karakter, `targetId` string non-kosong, dan tidak ada field di luar daftar yang diizinkan (`keys().hasOnly(...)`). `read`/`update`/`delete` dari client ditolak total; admin bekerja via Admin SDK yang melewati rules.
+- **Indeks lencana Penilai**: `firestore.indexes.json` menambah `fieldOverrides` untuk `comments.authorId` dengan scope `COLLECTION_GROUP` (ASC) agar query hitung rating per pengguna berjalan; perlu deploy indeks (`firebase deploy --only firestore:indexes`) — sebelum ter-deploy, lencana Penilai otomatis tidak ditampilkan dan lencana lain tetap tampil.
 
 ### 8.2 Indeks Komposit (`firestore.indexes.json`)
 Menyediakan indeks gabungan untuk mendukung filter komprehensif pada halaman eksplorasi:

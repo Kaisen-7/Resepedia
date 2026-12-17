@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Users, MessageSquare, Star, ArrowRight } from 'lucide-react';
+import { BookOpen, Users, MessageSquare, Star, ArrowRight, Sparkles, Clock } from 'lucide-react';
 import { getAdminStatsAction, type AdminStats } from '@/actions/admin.actions';
 import { getFreshIdToken, formatAdminDate } from '@/lib/admin-client';
 
@@ -65,6 +65,13 @@ export default function AdminDashboardPage() {
     { label: 'Rating Rata-rata', value: stats.avgRating.toFixed(1), icon: Star, href: '/admin/resep' },
   ];
 
+  // null berarti counter Chef Rasa belum ada datanya atau gagal dibaca;
+  // tampilkan apa adanya, jangan mengarang angka nol.
+  const chatCards = [
+    { label: 'Chat Chef Rasa Hari Ini (WIB)', value: stats.chatRequestsToday, icon: Sparkles },
+    { label: 'Chat Chef Rasa Jam Ini (WIB)', value: stats.chatRequestsThisHour, icon: Clock },
+  ];
+
   return (
     <div className="space-y-6">
       <div>
@@ -92,6 +99,34 @@ export default function AdminDashboardPage() {
           );
         })}
       </div>
+
+      <section aria-label="Statistik Chef Rasa">
+        <h2 className="font-display font-black text-xl">Chef Rasa</h2>
+        <p className="text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] mt-1">
+          Permintaan chat yang tercatat counter rate limit (maks. 20/jam dan 100/hari per IP).
+        </p>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-3">
+          {chatCards.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.label}
+                className="min-w-0 rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-3 min-[420px]:p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16]"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#C85A32] text-white border-2 border-[#2C1E16] flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
+                </div>
+                {card.value === null ? (
+                  <p className="font-display font-black text-lg sm:text-xl mt-3 text-[#8C6239]">Belum ada data</p>
+                ) : (
+                  <p className="font-display font-black text-2xl sm:text-3xl mt-3">{card.value}</p>
+                )}
+                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider text-[#8C6239] mt-1 break-words">{card.label}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
         <section className="rounded-2xl border-2 border-[#5C3A21]/50 bg-[#FCF9F2] dark:bg-[#241912] p-4 sm:p-5 shadow-[4px_4px_0px_#2C1E16] min-w-0">

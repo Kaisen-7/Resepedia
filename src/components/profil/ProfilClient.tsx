@@ -18,6 +18,8 @@ import {
   VolumeX,
   Flame,
   CheckCircle2,
+  Lock,
+  Star,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage, Language } from '@/contexts/LanguageContext';
@@ -26,7 +28,16 @@ import { getShoppingCount, saveLocalShoppingItems } from '@/lib/utils/shopping-s
 import { getMyLocalRecipesCount } from '@/lib/utils/recipe-storage';
 import { subscribeShoppingItems } from '@/lib/firebase/service';
 import { db } from '@/lib/firebase/client';
-import { collection, query, where, getDocs, doc, updateDoc } from 'firebase/firestore';
+import {
+  collection,
+  collectionGroup,
+  query,
+  where,
+  limit,
+  getDocs,
+  doc,
+  updateDoc,
+} from 'firebase/firestore';
 import { getLocalMastery, UserMastery } from '@/lib/utils/mastery-storage';
 import { isSoundEnabled, setSoundEnabled, playClickSound } from '@/lib/utils/sound-effects';
 
@@ -51,6 +62,40 @@ export default function ProfilClient({
   const [localShoppingCount, setLocalShoppingCount] = useState(shoppingCount);
   const [localMyRecipesCount, setLocalMyRecipesCount] = useState(myRecipesCount);
   const [mastery, setMastery] = useState<UserMastery | null>(null);
+  // Jumlah rating yang pernah diberikan pengguna (dari komentar ber-rating
+  // miliknya). null = belum diketahui/gagal dimuat -> lencana Penilai
+  // tidak ditampilkan, bukan dikarang.
+  const [myRatingCount, setMyRatingCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!user?.uid) {
+      setMyRatingCount(null);
+      return;
+    }
+    let cancelled = false;
+    const ratingsQuery = query(
+      collectionGroup(db, 'comments'),
+      where('authorId', '==', user.uid),
+      limit(100)
+    );
+    getDocs(ratingsQuery)
+      .then((snapshot) => {
+        if (cancelled) return;
+        const count = snapshot.docs.filter((d) => {
+          const rating = d.data().rating;
+          return typeof rating === 'number' && rating > 0;
+        }).length;
+        setMyRatingCount(count);
+      })
+      .catch(() => {
+        // Mis. index collection-group authorId belum ter-deploy:
+        // sembunyikan lencana Penilai saja, lencana lain tetap tampil.
+        if (!cancelled) setMyRatingCount(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.uid]);
 
   // Sync counters, mastery, and user preferences
   useEffect(() => {
@@ -200,6 +245,71 @@ export default function ProfilClient({
 
   const dietOptions = ['None', 'Halal', 'Vegetarian', 'Vegan', 'Gluten Free'];
   const displayedSavedCount = savedRecipeIds ? savedRecipeIds.length : savedCount;
+
+  // Lencana profil (Paket 4) — hanya dari data nyata yang memang tersedia:
+  // resep tersimpan, resep dibuat, resep dikuasai (mastery), isi daftar
+  // belanja, XP, dan (bila berhasil dimuat) rating yang pernah diberikan.
+  const en = language === 'en';
+  const badges = [
+    {
+      id: 'kolektor',
+      icon: Bookmark,
+      color: '#C85A32',
+      name: en ? 'Collector' : 'Kolektor',
+      requirement: en ? 'Save 5 recipes to your collection' : 'Simpan 5 resep ke koleksi',
+      current: displayedSavedCount,
+      target: 5,
+    },
+    {
+      id: 'koki-komunitas',
+      icon: ChefHat,
+      color: '#D99B26',
+      name: en ? 'Community Chef' : 'Koki Komunitas',
+      requirement: en ? 'Publish 1 recipe of your own' : 'Terbitkan 1 resep buatanmu',
+      current: localMyRecipesCount,
+      target: 1,
+    },
+    {
+      id: 'penjelajah-perapian',
+      icon: Flame,
+      color: '#B83B2B',
+      name: en ? 'Hearth Explorer' : 'Penjelajah Perapian',
+      requirement: en ? 'Master 3 recipes in Hearth Mode' : 'Kuasai 3 resep di Mode Perapian',
+      current: mastery?.cookedRecipeIds.length || 0,
+      target: 3,
+    },
+    {
+      id: 'pemburu-bahan',
+      icon: ShoppingBag,
+      color: '#4A7C59',
+      name: en ? 'Ingredient Hunter' : 'Pemburu Bahan',
+      requirement: en ? 'Have 10 items on your shopping list' : 'Punya 10 bahan di daftar belanja',
+      current: localShoppingCount,
+      target: 10,
+    },
+    {
+      id: 'veteran-dapur',
+      icon: Award,
+      color: '#9E6E12',
+      name: en ? 'Kitchen Veteran' : 'Veteran Dapur',
+      requirement: en ? 'Earn 200 cooking XP' : 'Kumpulkan 200 XP memasak',
+      current: mastery?.xp || 0,
+      target: 200,
+    },
+    ...(myRatingCount !== null
+      ? [
+          {
+            id: 'penilai',
+            icon: Star,
+            color: '#C85A32',
+            name: en ? 'Taste Judge' : 'Penilai',
+            requirement: en ? 'Rate 5 recipes with stars' : 'Beri rating bintang ke 5 resep',
+            current: myRatingCount,
+            target: 5,
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div className="max-w-4xl mx-auto w-full min-w-0 px-3 min-[420px]:px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 md:pb-16 space-y-6 sm:space-y-8">
@@ -374,6 +484,111 @@ export default function ProfilClient({
           </span>
         </div>
       </div>
+
+      {/* Lencana Profil (Paket 4) */}
+      <section
+        aria-label={en ? 'Profile badges' : 'Lencana profil'}
+        className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-7 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-4"
+      >
+        <div>
+          <h3 className="font-display font-black text-base sm:text-lg text-[#2C1E16] dark:text-[#F6EFE2] flex items-center gap-2">
+            <Award className="w-5 h-5 text-[#D99B26]" />
+            {en ? 'Chef Badges' : 'Lencana Koki'}
+          </h3>
+          <p className="text-xs text-[#5C3A21] dark:text-[#D9C8AA] mt-0.5">
+            {en
+              ? 'Earned from your real activity: saved recipes, your own recipes, mastered quests, shopping list, and XP.'
+              : 'Didapat dari aktivitas nyatamu: resep tersimpan, resep buatanmu, quest yang dikuasai, daftar belanja, dan XP.'}
+          </p>
+        </div>
+
+        {!user && (
+          <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center gap-3 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] border-2 border-[#D99B26] px-4 py-3">
+            <p className="text-xs sm:text-sm font-bold text-[#5C3A21] dark:text-[#D9C8AA] flex-1">
+              {en
+                ? 'Sign in so your badges and progress are saved to your account.'
+                : 'Masuk agar lencana dan progresmu tersimpan di akunmu.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                playClickSound();
+                signInWithGoogle();
+              }}
+              className="min-h-11 px-4 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#A64422] text-white font-black text-xs border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5 shrink-0"
+            >
+              {t('Masuk dengan Google')}
+            </button>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+          {badges.map((badge) => {
+            const achieved = badge.current >= badge.target;
+            const Icon = badge.icon;
+            const progressPercent = Math.min(
+              100,
+              Math.round((badge.current / badge.target) * 100)
+            );
+            return (
+              <div
+                key={badge.id}
+                className={`rounded-2xl border-2 p-3.5 space-y-2.5 ${
+                  achieved
+                    ? 'bg-[#FCF9F2] dark:bg-[#2C1E16] shadow-[3px_3px_0px_#2C1E16]'
+                    : 'bg-[#EFE4CE]/60 dark:bg-[#1C1410] opacity-75'
+                }`}
+                style={{ borderColor: achieved ? badge.color : 'rgba(92,58,33,0.35)' }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border-2 border-[#2C1E16] text-white"
+                    style={{
+                      backgroundColor: achieved ? badge.color : '#8C6239',
+                      filter: achieved ? undefined : 'grayscale(0.7)',
+                    }}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 font-black text-sm text-[#2C1E16] dark:text-[#F6EFE2]">
+                      <span className="truncate">{badge.name}</span>
+                      {!achieved && <Lock className="w-3.5 h-3.5 shrink-0 text-[#8C6239]" />}
+                      {achieved && (
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-[#4A7C59]" />
+                      )}
+                    </span>
+                    <span className="block text-[11px] font-bold text-[#8C6239] dark:text-[#D1A67B] leading-snug">
+                      {badge.requirement}
+                    </span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div
+                    className="flex-1 h-2.5 rounded-full bg-[#EFE4CE] dark:bg-[#1C1410] border border-[#5C3A21]/40 overflow-hidden"
+                    role="progressbar"
+                    aria-valuenow={Math.min(badge.current, badge.target)}
+                    aria-valuemin={0}
+                    aria-valuemax={badge.target}
+                    aria-label={badge.name}
+                  >
+                    <div
+                      className="h-full transition-all duration-300"
+                      style={{
+                        width: `${progressPercent}%`,
+                        backgroundColor: achieved ? badge.color : '#8C6239',
+                      }}
+                    />
+                  </div>
+                  <span className="font-mono font-black text-xs text-[#5C3A21] dark:text-[#D9C8AA] shrink-0">
+                    {Math.min(badge.current, badge.target)}/{badge.target}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Quick Action: Recipe Management */}
       <div className="bg-[#FCF9F2] dark:bg-[#241912] rounded-2xl p-4 sm:p-7 border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[5px_5px_0px_#2C1E16] space-y-4">

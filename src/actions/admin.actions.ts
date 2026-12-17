@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { adminAuth, adminDb, hasAdminCredentials, isAdminEmail } from '@/lib/firebase/admin';
+import { getChatUsageStats } from '@/lib/chat-rate-limit';
 
 /**
  * Admin Actions — Resepedia
@@ -70,6 +71,10 @@ export interface AdminStats {
   totalUsers: number;
   totalComments: number;
   avgRating: number;
+  /** Permintaan chat Chef Rasa hari ini (WIB); null = belum ada data/gagal. */
+  chatRequestsToday: number | null;
+  /** Permintaan chat Chef Rasa jam ini (WIB); null = belum ada data/gagal. */
+  chatRequestsThisHour: number | null;
   latestRecipes: AdminRecipeRow[];
   latestComments: AdminCommentRow[];
 }
@@ -225,9 +230,24 @@ export async function getAdminStatsAction(
       mapCommentDoc(c.data, c.id, c.recipeId, titles)
     );
 
+    // Statistik Chef Rasa dari counter rate limit (collection
+    // chat_rate_limits, hanya Admin SDK). Kegagalan/kosong menghasilkan
+    // null agar dashboard menampilkan "belum ada data", bukan angka
+    // karangan, dan tidak menggagalkan statistik lain.
+    const chatUsage = await getChatUsageStats();
+
     return {
       success: true,
-      stats: { totalRecipes, totalUsers, totalComments, avgRating, latestRecipes, latestComments },
+      stats: {
+        totalRecipes,
+        totalUsers,
+        totalComments,
+        avgRating,
+        chatRequestsToday: chatUsage.today,
+        chatRequestsThisHour: chatUsage.thisHour,
+        latestRecipes,
+        latestComments,
+      },
     };
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Gagal memuat statistik admin.';
@@ -372,6 +392,111 @@ export async function listUsersAdminAction(
     return { success: true, users };
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Gagal memuat daftar pengguna.';
+    return { success: false, error: message };
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Laporan pengguna (Paket 4) — collection `reports`.                  */
+/* Client hanya boleh create (lihat firestore.rules); baca/ubah/hapus  */
+/* laporan hanya lewat action admin di bawah ini (Admin SDK).          */
+/* ------------------------------------------------------------------ */
+
+export interface AdminReportRow {
+  id: string;
+  type: 'recipe' | 'comment';
+  targetId: string;
+  recipeSlug: string;
+  recipeTitle: string;
+  commentText: string;
+  reporterId: string;
+  reporterName: string;
+  reason: string;
+  status: 'open' | 'resolved';
+  createdAt: number;
+  resolvedAt: number;
+}
+
+function isValidReportId(reportId: string): boolean {
+  return (
+    typeof reportId === 'string' &&
+    reportId.trim().length > 0 &&
+    reportId.trim().length <= 128 &&
+    !reportId.includes('/')
+  );
+}
+
+function mapReportDoc(doc: FirebaseFirestore.QueryDocumentSnapshot): AdminReportRow {
+  const d = doc.data();
+  return {
+    id: doc.id,
+    type: d.type === 'comment' ? 'comment' : 'recipe',
+    targetId: String(d.targetId || ''),
+    recipeSlug: String(d.recipeSlug || ''),
+    recipeTitle: String(d.recipeTitle || ''),
+    commentText: String(d.commentText || ''),
+    reporterId: String(d.reporterId || ''),
+    reporterName: String(d.reporterName || ''),
+    reason: String(d.reason || ''),
+    status: d.status === 'resolved' ? 'resolved' : 'open',
+    createdAt: toMillis(d.createdAt),
+    resolvedAt: toMillis(d.resolvedAt),
+  };
+}
+
+export async function listReportsAdminAction(
+  idToken: string
+): Promise<{ success: boolean; reports?: AdminReportRow[]; error?: string }> {
+  const admin = await requireAdmin(idToken);
+  if (!admin.isAdmin) return { success: false, error: admin.error || 'Akun ini bukan admin.' };
+  try {
+    // Urutkan di memori (pola listCommentsAdminAction) agar tidak butuh
+    // index tambahan dan laporan tanpa createdAt tidak hilang dari daftar.
+    const snap = await adminDb.collection('reports').limit(200).get();
+    const reports = snap.docs
+      .map(mapReportDoc)
+      .sort((a, b) => b.createdAt - a.createdAt)
+      .slice(0, 100);
+    return { success: true, reports };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Gagal memuat daftar laporan.';
+    return { success: false, error: message };
+  }
+}
+
+export async function resolveReportAdminAction(
+  idToken: string,
+  reportId: string
+): Promise<{ success: boolean; error?: string }> {
+  const admin = await requireAdmin(idToken);
+  if (!admin.isAdmin) return { success: false, error: admin.error || 'Akun ini bukan admin.' };
+  if (!isValidReportId(reportId)) return { success: false, error: 'ID laporan tidak valid.' };
+  try {
+    await adminDb.collection('reports').doc(reportId.trim()).update({
+      status: 'resolved',
+      resolvedAt: Date.now(),
+    });
+    revalidatePath('/admin/laporan');
+    return { success: true };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Gagal menandai laporan selesai.';
+    return { success: false, error: message };
+  }
+}
+
+export async function deleteReportAdminAction(
+  idToken: string,
+  reportId: string
+): Promise<{ success: boolean; error?: string }> {
+  const admin = await requireAdmin(idToken);
+  if (!admin.isAdmin) return { success: false, error: admin.error || 'Akun ini bukan admin.' };
+  if (!isValidReportId(reportId)) return { success: false, error: 'ID laporan tidak valid.' };
+  try {
+    await adminDb.collection('reports').doc(reportId.trim()).delete();
+    revalidatePath('/admin/laporan');
+    return { success: true };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Gagal menghapus laporan.';
     return { success: false, error: message };
   }
 }

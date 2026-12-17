@@ -1,12 +1,19 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, Flame, Compass, FilterX } from 'lucide-react';
+import { Search, Flame, Compass, FilterX, MapPin } from 'lucide-react';
 import { Recipe } from '@/types';
 import RecipeCard from '@/components/recipe/RecipeCard';
+import ContributorLeaderboard from '@/components/eksplorasi/ContributorLeaderboard';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import {
+  listRegions,
+  matchesCookingTimeFilter,
+  type CookingTimeFilter,
+} from '@/lib/utils/recipe-discovery';
 
 interface EksplorasiClientProps {
   initialRecipes: Recipe[];
@@ -27,11 +34,17 @@ export default function EksplorasiClient({
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState('All');
   const [spicyOnly, setSpicyOnly] = useState(false);
+  const [selectedTime, setSelectedTime] = useState<CookingTimeFilter>('all');
   const [sortBy, setSortBy] = useState<'newest' | 'rating' | 'prepTime'>('newest');
 
   const regions = ['All', 'Sumatra', 'Jawa', 'Bali', 'Sulawesi', 'Kalimantan', 'Papua'];
   const categories = ['All', 'Appetizer', 'Main Course', 'Dessert', 'Drink'];
   const difficulties = ['All', 'Easy', 'Medium', 'Hard'];
+  const timeFilters: CookingTimeFilter[] = ['all', 'le30', 'le60', 'gt60'];
+
+  // Tautan halaman daerah diturunkan dari wilayah yang benar-benar ada di
+  // data resep saat ini, bukan daftar tetap.
+  const regionPages = useMemo(() => listRegions(initialRecipes), [initialRecipes]);
 
   const getRegionLabel = (reg: string) => {
     if (reg === 'All') return language === 'en' ? 'All Archipelago' : 'Seluruh Wilayah';
@@ -56,20 +69,32 @@ export default function EksplorasiClient({
     return diff;
   };
 
+  // Waktu total = persiapan + memasak (prepTime + cookTime).
+  const getTimeLabel = (filter: CookingTimeFilter) => {
+    if (filter === 'all') return language === 'en' ? 'All Times' : 'Semua Waktu';
+    if (filter === 'le30') return language === 'en' ? '≤ 30 min' : '≤ 30 mnt';
+    if (filter === 'le60') return language === 'en' ? '≤ 60 min' : '≤ 60 mnt';
+    return language === 'en' ? '> 60 min' : '> 60 mnt';
+  };
+
   const filteredRecipes = useMemo(() => {
     let result = initialRecipes.filter((recipe) => {
       if (query.trim()) {
-        const q = query.toLowerCase();
-        const titleMatch = recipe.title.toLowerCase().includes(q);
+        const q = query.trim().toLowerCase();
+        const titleMatch = recipe.title?.toLowerCase().includes(q);
         const descMatch = recipe.description?.toLowerCase().includes(q);
-        const ingMatch = recipe.ingredients.some((i) => i.name.toLowerCase().includes(q));
-        if (!titleMatch && !descMatch && !ingMatch) return false;
+        const regionMatch = recipe.region?.toLowerCase().includes(q);
+        const ingMatch =
+          recipe.ingredients?.some((i) => i.name?.toLowerCase().includes(q)) ||
+          recipe.ingredientNames?.some((name) => name?.toLowerCase().includes(q));
+        if (!titleMatch && !descMatch && !regionMatch && !ingMatch) return false;
       }
 
       if (selectedRegion !== 'All' && recipe.region !== selectedRegion) return false;
       if (selectedCategory !== 'All' && recipe.category !== selectedCategory) return false;
       if (selectedDifficulty !== 'All' && recipe.difficulty !== selectedDifficulty) return false;
       if (spicyOnly && !recipe.spicy) return false;
+      if (!matchesCookingTimeFilter(recipe, selectedTime)) return false;
 
       return true;
     });
@@ -86,6 +111,7 @@ export default function EksplorasiClient({
     selectedCategory,
     selectedDifficulty,
     spicyOnly,
+    selectedTime,
     sortBy,
   ]);
 
@@ -96,6 +122,8 @@ export default function EksplorasiClient({
     setSelectedCategory('All');
     setSelectedDifficulty('All');
     setSpicyOnly(false);
+    setSelectedTime('all');
+    setSortBy('newest');
   };
 
   return (
@@ -174,10 +202,10 @@ export default function EksplorasiClient({
 
             <button
               onClick={handleResetFilters}
-              className="min-w-11 min-h-11 grid place-items-center text-[#8C6239] hover:text-[#2C1E16] dark:hover:text-[#F6EFE2] rounded-lg shrink-0"
-              title={language === 'en' ? 'Reset Filters' : 'Reset Filter'}
+              className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-[#5C3A21]/30 bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:border-[#C85A32] hover:text-[#C85A32] transition-all active:translate-y-0.5 shrink-0"
             >
               <FilterX className="w-4 h-4" />
+              {language === 'en' ? 'Reset Filters' : 'Reset Filter'}
             </button>
           </div>
         </div>
@@ -222,6 +250,28 @@ export default function EksplorasiClient({
                 ))}
               </select>
             </div>
+
+            {/* Cooking time dropdown (total: persiapan + memasak) */}
+            <div className="flex flex-1 min-w-[150px] items-center gap-1.5">
+              <span className="text-[#8C6239] font-bold shrink-0">
+                {language === 'en' ? 'Total Time:' : 'Waktu Total:'}
+              </span>
+              <select
+                value={selectedTime}
+                onChange={(e) => {
+                  playClickSound();
+                  setSelectedTime(e.target.value as CookingTimeFilter);
+                }}
+                aria-label={language === 'en' ? 'Filter by total cooking time' : 'Filter berdasarkan waktu total memasak'}
+                className="min-h-11 flex-1 min-w-0 max-w-full bg-[#EFE4CE] dark:bg-[#2C1E16] rounded-xl px-3 py-2 font-bold text-[#2C1E16] dark:text-[#F6EFE2] border-2 border-[#5C3A21]/40 focus:outline-none"
+              >
+                {timeFilters.map((filter) => (
+                  <option key={filter} value={filter}>
+                    {getTimeLabel(filter)}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           {/* Sort By */}
@@ -242,19 +292,58 @@ export default function EksplorasiClient({
         </div>
       </div>
 
+      {/* Tautan halaman daerah (dari wilayah yang ada di data) */}
+      {regionPages.length > 0 && (
+        <nav
+          aria-label={language === 'en' ? 'Browse recipes by region' : 'Jelajahi resep per daerah'}
+          className="flex flex-wrap items-center gap-2"
+        >
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#8C6239] shrink-0">
+            <MapPin className="w-3.5 h-3.5" />
+            {language === 'en' ? 'Browse by region:' : 'Jelajahi per daerah:'}
+          </span>
+          {regionPages.map((region) => (
+            <Link
+              key={region.slug}
+              href={`/daerah/${region.slug}`}
+              onClick={() => playClickSound()}
+              className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FCF9F2] dark:bg-[#241912] text-[#5C3A21] dark:text-[#D9C8AA] border-2 border-[#5C3A21]/40 hover:border-[#C85A32] hover:text-[#C85A32] transition-colors active:translate-y-0.5"
+            >
+              {language === 'en' && region.name === 'Jawa' ? 'Java' : region.name}
+              <span className="font-mono text-[10px] text-[#8C6239]">({region.count})</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+
+      {/* Papan peringkat kontributor (Paket 4) — hanya tampil bila ada
+          kontributor komunitas di data resep; seed sistem dikecualikan. */}
+      <ContributorLeaderboard recipes={initialRecipes} />
+
       {/* Results Count & Grid */}
       <div className="space-y-4">
-        <p className="text-xs font-mono font-bold text-[#8C6239]">
-          {language === 'en' ? (
-            <>
-              Displaying <strong>{filteredRecipes.length}</strong> archipelago scrolls
-            </>
-          ) : (
-            <>
-              Menampilkan <strong>{filteredRecipes.length}</strong> gulungan resep
-            </>
-          )}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-mono font-bold text-[#8C6239]" aria-live="polite">
+            {language === 'en' ? (
+              <>
+                Displaying <strong>{filteredRecipes.length}</strong> of{' '}
+                <strong>{initialRecipes.length}</strong> archipelago scrolls
+              </>
+            ) : (
+              <>
+                Menampilkan <strong>{filteredRecipes.length}</strong> dari{' '}
+                <strong>{initialRecipes.length}</strong> gulungan resep
+              </>
+            )}
+          </p>
+          <button
+            onClick={handleResetFilters}
+            className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-[#5C3A21]/30 bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#D9C8AA] hover:border-[#C85A32] hover:text-[#C85A32] transition-all active:translate-y-0.5"
+          >
+            <FilterX className="w-4 h-4" />
+            {language === 'en' ? 'Reset Filters' : 'Reset Filter'}
+          </button>
+        </div>
 
         {filteredRecipes.length > 0 ? (
           <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
@@ -280,9 +369,9 @@ export default function EksplorasiClient({
             </p>
             <button
               onClick={handleResetFilters}
-              className="px-4 py-2 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+              className="min-h-11 inline-flex items-center px-4 py-2 rounded-xl bg-[#C85A32] text-white text-xs font-black border-2 border-[#2C1E16] shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
             >
-              {language === 'en' ? 'Clear Filters' : 'Bersihkan Filter'}
+              {language === 'en' ? 'Reset Filters' : 'Reset Filter'}
             </button>
           </div>
         )}

@@ -25,11 +25,13 @@ import {
   Search,
   Check,
   Zap,
+  Flag,
 } from 'lucide-react';
 import { Recipe, Comment } from '@/types';
 import PortionScaler from './PortionScaler';
 import HandsFreeCookModal from './HandsFreeCookModal';
 import SpiceAlmanacDrawer from './SpiceAlmanacDrawer';
+import ReportDialog, { type ReportTarget } from '@/components/report/ReportDialog';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useTimer } from '@/contexts/TimerContext';
@@ -85,6 +87,7 @@ export default function RecipeDetailClient({
   const [hoverRating, setHoverRating] = useState(0);
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [recipeState, setRecipeState] = useState(recipe);
+  const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
 
   const isOwner = Boolean(user && user.uid === recipe.authorId);
   const hasReviews =
@@ -361,6 +364,22 @@ export default function RecipeDetailClient({
             title={t('Simpan Resep')}
           >
             <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-white' : ''}`} />
+          </button>
+          <button
+            onClick={() => {
+              playClickSound();
+              setReportTarget({
+                type: 'recipe',
+                targetId: recipe.id,
+                recipeSlug: recipe.slug || recipe.id,
+                recipeTitle: recipe.title,
+              });
+            }}
+            className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-outline-variant hover:text-[#B83B2B] font-bold text-xs border-2 border-[#5C3A21]/40 shadow-[2px_2px_0px_#2C1E16] active:translate-y-0.5"
+            title={language === 'en' ? 'Report this recipe' : 'Laporkan resep ini'}
+          >
+            <Flag className="w-3.5 h-3.5" />
+            <span>{language === 'en' ? 'Report' : 'Laporkan'}</span>
           </button>
         </div>
       </div>
@@ -938,14 +957,33 @@ export default function RecipeDetailClient({
                         </div>
                       </div>
 
-                      <button
-                        onClick={() => handleHelpful(comment.id, comment.helpfulCount)}
-                        className="inline-flex min-h-11 items-center gap-1 text-xs text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] transition-colors px-2.5 py-1 rounded-lg hover:bg-[#EFE4CE]"
-                        title={language === 'en' ? 'Helpful' : 'Bermanfaat'}
-                      >
-                        <Heart className="w-3.5 h-3.5 text-[#C85A32]" />
-                        <span className="font-mono font-bold">{comment.helpfulCount || 0}</span>
-                      </button>
+                      <div className="flex items-center shrink-0">
+                        <button
+                          onClick={() => handleHelpful(comment.id, comment.helpfulCount)}
+                          className="inline-flex min-h-11 items-center gap-1 text-xs text-[#5C3A21] dark:text-outline-variant hover:text-[#C85A32] transition-colors px-2.5 py-1 rounded-lg hover:bg-[#EFE4CE]"
+                          title={language === 'en' ? 'Helpful' : 'Bermanfaat'}
+                        >
+                          <Heart className="w-3.5 h-3.5 text-[#C85A32]" />
+                          <span className="font-mono font-bold">{comment.helpfulCount || 0}</span>
+                        </button>
+                        <button
+                          onClick={() => {
+                            playClickSound();
+                            setReportTarget({
+                              type: 'comment',
+                              targetId: comment.id,
+                              recipeSlug: recipe.slug || recipe.id,
+                              recipeTitle: recipe.title,
+                              commentText: comment.text.slice(0, 200),
+                            });
+                          }}
+                          className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-[#8C6239] dark:text-outline-variant hover:text-[#B83B2B] transition-colors px-2.5 py-1 rounded-lg hover:bg-[#EFE4CE]"
+                          title={language === 'en' ? 'Report this comment' : 'Laporkan komentar ini'}
+                        >
+                          <Flag className="w-3.5 h-3.5" />
+                          <span>{language === 'en' ? 'Report' : 'Laporkan'}</span>
+                        </button>
+                      </div>
                     </div>
 
                     <p className="text-xs sm:text-sm text-[#5C3A21] dark:text-outline-variant leading-relaxed pl-0 sm:pl-12">
@@ -985,6 +1023,9 @@ export default function RecipeDetailClient({
         selectedSpiceId={selectedSpiceId}
         initialQuery={almanacInitialQuery}
       />
+
+      {/* Dialog Laporan resep/komentar (Paket 4) */}
+      <ReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
     </div>
   );
 }

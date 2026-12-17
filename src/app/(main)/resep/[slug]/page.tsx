@@ -17,19 +17,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!recipe) {
     return {
-      title: 'Resep Tidak Ditemukan | Resepedia',
+      title: 'Resep Tidak Ditemukan',
+      robots: { index: false, follow: false },
     };
   }
 
+  const canonicalPath = `/resep/${recipe.slug || recipe.id}`;
+  const description =
+    recipe.description ||
+    `Resep ${recipe.title} khas ${recipe.region || 'Nusantara'} lengkap dengan bahan dan langkah memasak di Resepedia.`;
+  const image = recipe.image || '/logo.png';
+
   return {
     title: `${recipe.title} — Resep Asli Khas ${recipe.region || 'Nusantara'}`,
-    description: recipe.description,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: `${recipe.title} | Resepedia`,
-      description: recipe.description,
+      description,
+      url: canonicalPath,
+      siteName: 'Resepedia',
+      locale: 'id_ID',
       images: [
         {
-          url: recipe.image,
+          url: image,
           width: 1200,
           height: 630,
           alt: recipe.title,
@@ -39,9 +52,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: recipe.title,
-      description: recipe.description,
-      images: [recipe.image],
+      title: `${recipe.title} | Resepedia`,
+      description,
+      images: [image],
     },
   };
 }

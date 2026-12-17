@@ -1,10 +1,22 @@
 import { GoogleGenAI } from '@google/genai';
 import { NextRequest } from 'next/server';
+import { checkChatRateLimit, getClientIp, isForeignOrigin } from '@/lib/chat-rate-limit';
 
 export const runtime = 'nodejs';
 
 const MAX_MESSAGES = 10;
 const MAX_TEXT_LENGTH = 4000;
+// Foto bahan: client mengompres ke JPEG maks sisi 1024px, jadi base64
+// wajar jauh di bawah batas ini. ~1,5 MB string base64 ≈ 1,1 MB biner.
+const MAX_IMAGE_BASE64_LENGTH = Math.floor(1.5 * 1024 * 1024);
+const ALLOWED_IMAGE_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+]);
+const BASE64_PATTERN = /^[A-Za-z0-9+/]+={0,2}$/;
+const PHOTO_ONLY_PROMPT =
+  'Kenali bahan-bahan dalam foto ini, lalu sarankan menu Nusantara yang bisa dimasak dari bahan tersebut lengkap dengan resepnya.';
 // How long an exhausted key is skipped by this warm server instance before
 // it is tried again. Failover still works after a cold start: the key is
 // tried once, fails with a quota error, and the next key takes over.
@@ -49,15 +61,76 @@ interface ChatMessage {
   text: string;
 }
 
-function jsonError(message: string, status: number) {
-  return new Response(JSON.stringify({ error: message }), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'X-Content-Type-Options': 'nosniff',
-    },
-  });
+interface ChatImage {
+  mimeType: string;
+  data: string;
+}
+
+type ParsedImage =
+  | { image: ChatImage | null }
+  | { error: string; code: string };
+
+/**
+ * Validasi foto bahan dari body: { image: { mimeType, data } } dengan
+ * data base64 murni (tanpa prefix data:). Foto tidak pernah disimpan
+ * atau dilog di server; hanya diteruskan ke Gemini sebagai inlineData.
+ */
+function parseImage(body: Record<string, unknown>): ParsedImage {
+  const raw = body.image;
+  if (raw === undefined || raw === null) return { image: null };
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
+    return {
+      error: 'Format foto tidak valid. Silakan unggah ulang foto bahannya.',
+      code: 'image_invalid',
+    };
+  }
+  const item = raw as Record<string, unknown>;
+  const mimeType = typeof item.mimeType === 'string' ? item.mimeType.trim().toLowerCase() : '';
+  if (!ALLOWED_IMAGE_MIME_TYPES.has(mimeType)) {
+    return {
+      error: 'Format foto belum didukung. Gunakan foto JPEG, PNG, atau WebP.',
+      code: 'image_invalid',
+    };
+  }
+  const data = typeof item.data === 'string' ? item.data : '';
+  if (!data) {
+    return {
+      error: 'Foto tidak terbaca. Silakan unggah ulang foto bahannya.',
+      code: 'image_invalid',
+    };
+  }
+  if (data.length > MAX_IMAGE_BASE64_LENGTH) {
+    return {
+      error: 'Ukuran foto terlalu besar. Gunakan foto yang lebih kecil ya.',
+      code: 'image_too_large',
+    };
+  }
+  if (data.length % 4 !== 0 || !BASE64_PATTERN.test(data)) {
+    return {
+      error: 'Data foto tidak valid. Silakan unggah ulang foto bahannya.',
+      code: 'image_invalid',
+    };
+  }
+  return { image: { mimeType, data } };
+}
+
+function jsonError(
+  message: string,
+  status: number,
+  options?: { code?: string; headers?: Record<string, string> }
+) {
+  return new Response(
+    JSON.stringify(options?.code ? { error: message, code: options.code } : { error: message }),
+    {
+      status,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+        ...options?.headers,
+      },
+    }
+  );
 }
 
 function cleanText(value: unknown, maxLength: number): string {
@@ -137,6 +210,17 @@ function buildContextPrompt(value: unknown): string {
 }
 
 export async function POST(req: NextRequest) {
+  // Tolak panggilan lintas situs yang jelas (Origin/Referer host lain)
+  // agar kuota Gemini tidak dipakai website lain. Tanpa Origin/Referer
+  // permintaan tetap diproses, tetapi tetap kena rate limit di bawah.
+  if (isForeignOrigin(req.headers)) {
+    return jsonError(
+      'Maaf, Chef Rasa hanya bisa diajak ngobrol dari halaman Resepedia.',
+      403,
+      { code: 'origin_forbidden' }
+    );
+  }
+
   let body: unknown;
   try {
     body = await req.json();
@@ -149,7 +233,21 @@ export async function POST(req: NextRequest) {
   }
 
   const payload = body as Record<string, unknown>;
-  const messages = parseMessages(payload);
+
+  // Validasi foto sebelum cek kunci & rate limit: foto invalid ditolak
+  // 400 tanpa menghabiskan jatah tanya.
+  const parsedImage = parseImage(payload);
+  if ('error' in parsedImage) {
+    return jsonError(parsedImage.error, 400, { code: parsedImage.code });
+  }
+  const image = parsedImage.image;
+
+  let messages = parseMessages(payload);
+  if (!messages && image) {
+    // Foto tanpa teks: pakai prompt bawaan agar Chef Rasa mengenali
+    // bahan dan menyarankan menu Nusantara dari foto itu.
+    messages = [{ role: 'user', text: PHOTO_ONLY_PROMPT }];
+  }
   if (!messages) {
     return jsonError(
       'Pesan tidak valid atau kosong. Silakan tulis pertanyaan kuliner Anda terlebih dahulu.',
@@ -164,6 +262,25 @@ export async function POST(req: NextRequest) {
     return jsonError(
       'Chef Rasa belum dikonfigurasi di server. Silakan coba lagi setelah pengelola Resepedia memasang GEMINI_API_KEY.',
       500
+    );
+  }
+
+  // Rate limit per IP (20/jam, 100/hari, jendela WIB): dihitung di sini —
+  // setelah validasi body dan pemeriksaan kunci, tepat sebelum Gemini
+  // dipanggil — agar body invalid dan keadaan belum terkonfigurasi tidak
+  // menghabiskan jatah. IP mentah tidak disimpan/dilog; counter memakai
+  // hash SHA-256 (lihat src/lib/chat-rate-limit.ts).
+  const rateLimit = await checkChatRateLimit(getClientIp(req.headers));
+  if (!rateLimit.allowed) {
+    return jsonError(
+      rateLimit.scope === 'day'
+        ? 'Chef Rasa sedang istirahat sebentar, batas tanya per hari tercapai. Coba lagi besok ya.'
+        : 'Chef Rasa sedang istirahat sebentar, batas tanya per jam tercapai. Coba lagi nanti ya.',
+      429,
+      {
+        code: rateLimit.scope === 'day' ? 'rate_limit_day' : 'rate_limit_hour',
+        headers: { 'Retry-After': String(rateLimit.retryAfterSeconds) },
+      }
     );
   }
 
@@ -186,9 +303,18 @@ ATURAN FORMATTING:
 5. Jawab dalam bahasa yang dipakai pengguna bila memungkinkan.
 6. Jika ditanya hal di luar kuliner/makanan, arahkan kembali dengan sopan ke topik masakan.${contextPrompt}`;
 
-  const contents = messages.map((message) => ({
+  // Foto dilampirkan sebagai inlineData pada pesan user terakhir,
+  // berdampingan dengan teksnya. Riwayat sebelumnya tetap teks saja.
+  const lastUserIndex = messages.map((m) => m.role).lastIndexOf('user');
+  const contents = messages.map((message, index) => ({
     role: message.role,
-    parts: [{ text: message.text }],
+    parts:
+      image && index === lastUserIndex
+        ? [
+            { text: message.text },
+            { inlineData: { mimeType: image.mimeType, data: image.data } },
+          ]
+        : [{ text: message.text }],
   }));
 
   // Key 1 is used until its quota runs out; only then does the next key
@@ -221,6 +347,9 @@ ATURAN FORMATTING:
         contents,
         config: {
           systemInstruction,
+          // Batasi biaya per jawaban; 1200 token cukup untuk resep lengkap.
+          maxOutputTokens: 1200,
+          temperature: 0.7,
         },
       });
 
@@ -237,6 +366,10 @@ ATURAN FORMATTING:
       if (!answer.trim()) {
         throw new Error('Empty response from model');
       }
+
+      // Monitoring aman: hanya posisi kunci + status, tanpa kunci, tanpa
+      // isi chat, tanpa IP.
+      console.info(`[ai-chef] key ${keyIndex + 1}/${apiKeys.length} ok`);
 
       return new Response(answer, {
         headers: {
