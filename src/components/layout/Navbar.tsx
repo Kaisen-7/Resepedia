@@ -130,7 +130,7 @@ export default function Navbar() {
               onClick={() => playClickSound()}
               className="group flex min-h-11 shrink-0 items-center gap-2.5"
             >
-              <span className="block h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-outline-variant">
+              <span className="block h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-outline-variant sm:h-11 sm:w-11">
                 <Image
                   src="/logo.png"
                   alt="Logo Resepedia"
@@ -141,7 +141,7 @@ export default function Navbar() {
                 />
               </span>
               <span className="min-w-0">
-                <span className="font-display block whitespace-nowrap text-xl font-extrabold leading-none tracking-tight text-on-surface sm:text-2xl">
+                <span className="font-display block whitespace-nowrap text-lg font-extrabold leading-none tracking-tight text-on-surface min-[400px]:text-xl sm:text-2xl">
                   Resepedia
                 </span>
                 <span className="mt-1 hidden whitespace-nowrap font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary min-[1440px]:block">
@@ -179,7 +179,7 @@ export default function Navbar() {
             </nav>
 
             {/* Aksi kanan — semua 44px */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <button
                 onClick={() => {
                   playClickSound();
