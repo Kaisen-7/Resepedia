@@ -1,17 +1,25 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
 /**
  * Transisi rute ringan: fade + naik 4px, 200ms, sekali per navigasi
  * (template remount tiap pergantian rute). Tanpa overlay pemblokir,
  * tanpa mengubah scroll/fokus; mati total saat prefers-reduced-motion.
+ * Muatan pertama TIDAK dianimasikan agar first paint/LCP tidak kosong.
  */
+let hasMountedOnce = false;
+
 export default function MainTemplate({ children }: { children: React.ReactNode }) {
   const reduceMotion = useReducedMotion();
+  const isFirstMount = !hasMountedOnce;
 
-  if (reduceMotion) {
+  useEffect(() => {
+    hasMountedOnce = true;
+  }, []);
+
+  if (reduceMotion || isFirstMount) {
     return <>{children}</>;
   }
 
