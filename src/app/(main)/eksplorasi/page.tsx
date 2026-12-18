@@ -4,7 +4,7 @@ import { getRecipes, getCurrentUser, getSavedRecipeIds } from '@/lib/firebase/fi
 import EksplorasiClient from '@/components/eksplorasi/EksplorasiClient';
 
 export const metadata: Metadata = {
-  title: 'Eksplorasi Resep Nusantara | Resepedia',
+  title: 'Eksplorasi Resep Nusantara',
   description:
     'Cari dan temukan resep masakan autentik Nusantara dari Sumatra, Jawa, Bali, Sulawesi, Kalimantan, hingga Papua dengan filter cerdas.',
 };

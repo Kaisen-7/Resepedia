@@ -4,7 +4,7 @@ import { getCurrentUser, getSavedRecipeIds, getShoppingItems, getRecipes } from 
 import ProfilClient from '@/components/profil/ProfilClient';
 
 export const metadata: Metadata = {
-  title: 'Profil & Preferensi Pengguna | Resepedia',
+  title: 'Profil & Preferensi Pengguna',
   description: 'Kelola preferensi tema, bahasa, diet, serta ringkasan akun Resepedia Anda.',
 };
 

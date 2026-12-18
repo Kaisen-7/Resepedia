@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const recipe = await getRecipeBySlugOrId(slug);
 
   if (!recipe) {
-    return { title: 'Edit Resep | Resepedia' };
+    return { title: 'Edit Resep' };
   }
 
   return {
-    title: `Edit ${recipe.title} | Resepedia`,
+    title: `Edit ${recipe.title}`,
   };
 }
 

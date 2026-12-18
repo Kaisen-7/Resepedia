@@ -4,7 +4,7 @@ import { getCurrentUser, getShoppingItems } from '@/lib/firebase/firestore-queri
 import BelanjaClient from '@/components/belanja/BelanjaClient';
 
 export const metadata: Metadata = {
-  title: 'Daftar Belanja Pasar | Resepedia',
+  title: 'Daftar Belanja Pasar',
   description: 'Daftar belanja bahan masakan otomatis terorganisir per resep Nusantara.',
 };
 

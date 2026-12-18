@@ -4,7 +4,7 @@ import { getRecipes, getCurrentUser, getSavedRecipeIds } from '@/lib/firebase/fi
 import KoleksiClient from '@/components/koleksi/KoleksiClient';
 
 export const metadata: Metadata = {
-  title: 'Koleksi Resep & Kreasi Saya | Resepedia',
+  title: 'Koleksi Resep & Kreasi Saya',
   description: 'Daftar resep favorit tersimpan dan resep kreasi Anda di Resepedia.',
 };
 
