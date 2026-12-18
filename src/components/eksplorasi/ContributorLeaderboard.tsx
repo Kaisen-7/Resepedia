@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { ChefHat, Crown, Medal, Trophy } from 'lucide-react';
 import type { Recipe } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
+import Reveal from '@/components/motion/Reveal';
 
 /**
  * Papan Peringkat Kontributor (Paket 4) — maks. 5 penulis resep terbanyak
@@ -86,10 +87,8 @@ export default function ContributorLeaderboard({ recipes }: { recipes: Recipe[] 
           const rank = RANK_STYLES[idx];
           const RankIcon = rank?.icon || ChefHat;
           return (
-            <li
-              key={contributor.key}
-              className="flex min-w-0 items-center gap-3 rounded-xl border border-outline-variant/70 bg-surface-container/50 p-3"
-            >
+            <Reveal as="li" key={contributor.key} delay={idx * 60} className="min-w-0">
+            <div className="card-lift flex h-full min-w-0 items-center gap-3 rounded-xl border border-outline-variant/70 bg-surface-container/50 p-3">
               <span
                 className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-mono text-sm font-bold ${
                   rank ? rank.badge : 'bg-surface-container-low text-on-surface-variant'
@@ -106,7 +105,8 @@ export default function ContributorLeaderboard({ recipes }: { recipes: Recipe[] 
                   {contributor.count} {en ? (contributor.count === 1 ? 'recipe' : 'recipes') : 'resep'}
                 </span>
               </span>
-            </li>
+            </div>
+            </Reveal>
           );
         })}
       </ol>

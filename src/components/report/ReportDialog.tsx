@@ -8,6 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/contexts/ToastContext';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import { motion, useReducedMotion } from 'motion/react';
 
 /**
  * Dialog Laporan (Paket 4) — melaporkan resep atau komentar.
@@ -49,10 +50,19 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
   const [reasonChoice, setReasonChoice] = useState<string>(REASONS[0].id);
   const [reasonText, setReasonText] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const reduceMotion = useReducedMotion();
+  // Animasi keluar lebih cepat (150ms) sebelum onClose benar-benar dipanggil.
+  const [closing, setClosing] = useState(false);
+  const requestClose = () => {
+    if (closing) return;
+    setClosing(true);
+    window.setTimeout(onClose, reduceMotion ? 0 : 160);
+  };
 
   // Reset isian setiap dialog dibuka untuk target baru.
   useEffect(() => {
     if (target) {
+      setClosing(false);
       setReasonChoice(REASONS[0].id);
       setReasonText('');
       setIsSubmitting(false);
@@ -63,11 +73,11 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
   useEffect(() => {
     if (!target) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') requestClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [target, onClose]);
+  }, [target, onClose, closing, reduceMotion]);
 
   if (!target) return null;
 
@@ -101,7 +111,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
           ? 'Report sent. Thank you for keeping Resepedia friendly!'
           : 'Laporan terkirim. Terima kasih sudah menjaga Resepedia tetap ramah!'
       );
-      onClose();
+      requestClose();
     } catch {
       toast.error(
         en
@@ -114,14 +124,24 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
-      onClick={onClose}
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: closing ? 0 : 1 }}
+      transition={{ duration: closing ? 0.15 : 0.28, ease: 'easeOut' }}
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm"
+      onClick={requestClose}
       role="dialog"
       aria-modal="true"
       aria-label={en ? 'Report content' : 'Laporkan konten'}
     >
-      <div
+      <motion.div
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.99 }}
+        animate={
+          closing
+            ? { opacity: 0, y: reduceMotion ? 0 : 12 }
+            : { opacity: 1, y: 0, scale: 1 }
+        }
+        transition={{ duration: closing ? 0.15 : 0.28, ease: 'easeOut' }}
         className="card-archive w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-t-[1.25rem] sm:rounded-2xl shadow-lift pb-[env(safe-area-inset-bottom)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -147,9 +167,9 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
           <button
             type="button"
             autoFocus
-            onClick={onClose}
+            onClick={requestClose}
             aria-label={en ? 'Close' : 'Tutup'}
-            className="w-11 h-11 shrink-0 grid place-items-center rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors"
+            className="pressable w-11 h-11 shrink-0 grid place-items-center rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-[color,border-color,transform] duration-150 ease-out"
           >
             <X className="w-5 h-5" />
           </button>
@@ -193,7 +213,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
               </button>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={requestClose}
                 className="btn-secondary w-full text-sm"
               >
                 {en ? 'Maybe later' : 'Nanti saja'}
@@ -210,7 +230,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
                   return (
                     <label
                       key={r.id}
-                      className={`flex min-h-12 items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-sm font-semibold cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-primary/40 ${
+                      className={`flex min-h-12 items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-sm font-semibold cursor-pointer transition-[color,background-color,border-color,box-shadow] duration-150 ease-out focus-within:ring-2 focus-within:ring-primary/40 ${
                         selected
                           ? 'bg-primary-fixed border-primary text-on-surface'
                           : 'bg-surface-container-low border-outline-variant text-on-surface-variant hover:border-outline'
@@ -258,7 +278,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={requestClose}
                   disabled={isSubmitting}
                   className="btn-secondary flex-1 min-h-12 text-sm disabled:opacity-50"
                 >
@@ -283,7 +303,7 @@ export default function ReportDialog({ target, onClose }: ReportDialogProps) {
             </>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

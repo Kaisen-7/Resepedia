@@ -16,6 +16,7 @@ import { SPICE_ALMANAC, searchSpices } from '@/lib/data/spice-almanac';
 import { SpiceAlmanacEntry } from '@/types/recipe.types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { playClickSound, playPageTurnSound } from '@/lib/utils/sound-effects';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface SpiceAlmanacDrawerProps {
   isOpen: boolean;
@@ -34,9 +35,18 @@ export default function SpiceAlmanacDrawer({
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeSpice, setActiveSpice] = useState<SpiceAlmanacEntry | null>(null);
+  const reduceMotion = useReducedMotion();
+  // Animasi keluar lebih cepat (150ms) sebelum onClose benar-benar dipanggil.
+  const [closing, setClosing] = useState(false);
+  const requestClose = () => {
+    if (closing) return;
+    setClosing(true);
+    window.setTimeout(onClose, reduceMotion ? 0 : 160);
+  };
 
   useEffect(() => {
     if (isOpen) {
+      setClosing(false);
       playPageTurnSound();
       if (initialQuery) {
         setQuery(initialQuery);
@@ -64,8 +74,20 @@ export default function SpiceAlmanacDrawer({
   const filteredSpices = searchSpices(query, selectedCategory);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: closing ? 0 : 1 }}
+      transition={{ duration: closing ? 0.15 : 0.28, ease: 'easeOut' }}
+      className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm"
+    >
+      <motion.div
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.99 }}
+        animate={
+          closing
+            ? { opacity: 0, y: reduceMotion ? 0 : 10 }
+            : { opacity: 1, y: 0, scale: 1 }
+        }
+        transition={{ duration: closing ? 0.15 : 0.28, ease: 'easeOut' }}
         className="w-full max-w-[calc(100vw)] sm:max-w-4xl h-dvh max-h-dvh sm:h-auto sm:max-h-[92dvh] flex flex-col rounded-none sm:rounded-2xl bg-[#FCF9F2] dark:bg-[#1C1410] border-[3px] border-[#5C3A21] dark:border-[#8C6239] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -89,9 +111,9 @@ export default function SpiceAlmanacDrawer({
           <button
             onClick={() => {
               playClickSound();
-              onClose();
+              requestClose();
             }}
-            className="w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-[#F6EFE2] dark:bg-[#422B1D] text-[#2C1E16] dark:text-[#F6EFE2] hover:bg-[#E2D1B0] border-2 border-[#5C3A21] active:translate-y-0.5 transition-transform"
+            className="pressable w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-[#F6EFE2] dark:bg-[#422B1D] text-[#2C1E16] dark:text-[#F6EFE2] hover:bg-[#E2D1B0] border-2 border-[#5C3A21] transition-[background-color,transform] duration-100 ease-out"
             aria-label="Tutup Kitab"
           >
             <X className="w-5 h-5" />
@@ -111,7 +133,7 @@ export default function SpiceAlmanacDrawer({
                   ? 'Search spice, substitute, or dialect (e.g. kemiri, kluwek, asam)...'
                   : 'Cari nama bumbu, pengganti, atau sebutan daerah (misal: kemiri, laja, kluwek)...'
               }
-              className="w-full min-h-12 pl-10 pr-16 py-2.5 text-base sm:text-sm rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/60 dark:border-[#8C6239]/80 text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 focus:outline-none focus:border-[#C85A32]"
+              className="w-full min-h-12 pl-10 pr-16 py-2.5 text-base sm:text-sm rounded-xl bg-white dark:bg-[#1C1410] border-2 border-[#5C3A21]/60 dark:border-[#8C6239]/80 text-[#2C1E16] dark:text-[#F6EFE2] placeholder-[#8C6239]/60 transition-[border-color,box-shadow] duration-150 ease-out focus:outline-none focus:border-[#C85A32] focus:ring-2 focus:ring-[#C85A32]/30"
             />
             {query && (
               <button
@@ -131,7 +153,7 @@ export default function SpiceAlmanacDrawer({
                   playClickSound();
                   setSelectedCategory(cat.id);
                 }}
-                className={`min-h-11 inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all border ${
+                className={`pressable min-h-11 inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 ease-out border ${
                   selectedCategory === cat.id
                     ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]'
                     : 'bg-[#EFE4CE] dark:bg-[#2C1E16] text-[#5C3A21] dark:text-[#E2D1B0] border-[#5C3A21]/40 hover:bg-[#E2D1B0]'
@@ -163,7 +185,7 @@ export default function SpiceAlmanacDrawer({
                       playClickSound();
                       setActiveSpice(spice);
                     }}
-                    className={`w-full min-h-11 text-left p-3 rounded-xl border-2 transition-all flex items-start justify-between gap-2 ${
+                    className={`pressable w-full min-h-11 text-left p-3 rounded-xl border-2 transition-[background-color,border-color,transform] duration-150 ease-out flex items-start justify-between gap-2 ${
                       isSelected
                         ? 'bg-[#EFE4CE] dark:bg-[#422B1D] border-[#C85A32] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] translate-x-1'
                         : 'bg-white dark:bg-[#241912] border-[#5C3A21]/40 hover:border-[#5C3A21]'
@@ -296,14 +318,14 @@ export default function SpiceAlmanacDrawer({
           <button
             onClick={() => {
               playClickSound();
-              onClose();
+              requestClose();
             }}
-            className="min-h-11 px-4 py-2 rounded-xl bg-[#C85A32] text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5"
+            className="pressable min-h-11 px-4 py-2 rounded-xl bg-[#C85A32] text-white font-bold text-xs border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] transition-transform duration-100 ease-out"
           >
             {language === 'en' ? 'Close Almanac' : 'Tutup Kitab'}
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

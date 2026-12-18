@@ -24,7 +24,7 @@ import { getLocalMastery, UserMastery } from '@/lib/utils/mastery-storage';
 
 /* Tombol ikon chrome: satu ukuran (44px), satu bahasa visual di semua aksi. */
 const iconButtonClass =
-  'h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary';
+  'h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-2 text-sm font-semibold text-on-surface-variant transition hover:border-primary hover:text-primary active:scale-95 motion-reduce:active:scale-100';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -38,7 +38,8 @@ export default function Navbar() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isAlmanacOpen, setIsAlmanacOpen] = useState(false);
   const [almanacInitialQuery, setAlmanacInitialQuery] = useState('');
-  const [soundActive, setSoundActive] = useState(true);
+  // Mati secara bawaan untuk pengunjung baru; disinkronkan setelah mount.
+  const [soundActive, setSoundActive] = useState(false);
   const [mastery, setMastery] = useState<UserMastery | null>(null);
 
   useEffect(() => {
@@ -67,12 +68,21 @@ export default function Navbar() {
       setIsAlmanacOpen(true);
     };
 
+    const handleSoundPrefChanged = (e: Event) => {
+      const detail = (e as CustomEvent<{ enabled?: unknown }>).detail;
+      setSoundActive(
+        typeof detail?.enabled === 'boolean' ? detail.enabled : isSoundEnabled()
+      );
+    };
+
     window.addEventListener('mastery-updated', handleMasteryUpdate);
     window.addEventListener('open-spice-almanac', handleOpenAlmanac);
+    window.addEventListener('sound-pref-changed', handleSoundPrefChanged);
 
     return () => {
       window.removeEventListener('mastery-updated', handleMasteryUpdate);
       window.removeEventListener('open-spice-almanac', handleOpenAlmanac);
+      window.removeEventListener('sound-pref-changed', handleSoundPrefChanged);
     };
   }, [user, language]);
 
@@ -160,7 +170,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => playClickSound()}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-sm transition-colors xl:px-3.5 ${
+                    className={`group relative inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-sm transition-colors duration-200 xl:px-3.5 ${
                       isActive
                         ? 'font-bold text-primary'
                         : 'font-semibold text-on-surface-variant hover:text-on-surface'
@@ -169,8 +179,10 @@ export default function Navbar() {
                     {link.name}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-primary transition-transform duration-200 lg:inset-x-3.5 ${
-                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      className={`absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-primary transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none lg:inset-x-3.5 ${
+                        isActive
+                          ? 'scale-x-100 opacity-100'
+                          : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100'
                       }`}
                     />
                   </Link>
@@ -250,16 +262,33 @@ export default function Navbar() {
               </Link>
 
               <button
+                type="button"
                 onClick={toggleSound}
                 className={`${iconButtonClass} hidden xl:inline-flex`}
-                title={soundActive ? 'Matikan Suara SFX' : 'Nyalakan Suara SFX'}
-                aria-label="Toggle Sound Effects"
+                title={
+                  language === 'en'
+                    ? soundActive
+                      ? 'Mute sound effects'
+                      : 'Turn on sound effects'
+                    : soundActive
+                      ? 'Matikan Suara SFX'
+                      : 'Nyalakan Suara SFX'
+                }
+                aria-label={
+                  language === 'en'
+                    ? soundActive
+                      ? 'Turn sound effects off'
+                      : 'Turn sound effects on'
+                    : soundActive
+                      ? 'Matikan efek suara'
+                      : 'Nyalakan efek suara'
+                }
                 aria-pressed={soundActive}
               >
                 {soundActive ? (
-                  <Volume2 className="h-[18px] w-[18px] text-secondary" />
+                  <Volume2 className="h-[18px] w-[18px] text-secondary transition-opacity duration-200" />
                 ) : (
-                  <VolumeX className="h-[18px] w-[18px]" />
+                  <VolumeX className="h-[18px] w-[18px] opacity-70 transition-opacity duration-200" />
                 )}
               </button>
 

@@ -113,7 +113,7 @@ export default function RecipeCard({
     : 'Simpan resep';
 
   return (
-    <article className="card-archive-interactive group relative flex h-full flex-col overflow-hidden">
+    <article className="card-archive card-lift group relative flex h-full flex-col overflow-hidden">
       {/* Gambar resep rasio 4:3 konsisten */}
       <div className="relative aspect-4/3 w-full overflow-hidden bg-surface-container">
         <Link
@@ -128,7 +128,7 @@ export default function RecipeCard({
               alt={recipe.title}
               fill
               sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 520px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="card-lift-media object-cover"
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
@@ -137,13 +137,13 @@ export default function RecipeCard({
               alt={recipe.title}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="card-lift-media absolute inset-0 h-full w-full object-cover"
             />
           )}
         </Link>
 
         {/* Satu badge saja: stempel daerah */}
-        <span className="stamp-label pointer-events-none absolute bottom-3 left-3 z-10 bg-parchment-50/95 text-wood-900">
+        <span className="stamp-label stamp-tilt pointer-events-none absolute bottom-3 left-3 z-10 bg-parchment-50/95 text-wood-900">
           {recipe.region || 'Nusantara'}
         </span>
 
@@ -156,7 +156,7 @@ export default function RecipeCard({
                 e.stopPropagation();
                 playClickSound();
               }}
-              className="grid h-11 w-11 place-items-center rounded-full bg-parchment-50/95 text-wood-900 shadow-soft transition-colors hover:bg-parchment-100"
+              className="pressable grid h-11 w-11 place-items-center rounded-full bg-parchment-50/95 text-wood-900 shadow-soft hover:bg-parchment-100"
               title={t('Edit Resep Ini')}
               aria-label={t('Edit Resep Ini')}
             >
@@ -169,7 +169,7 @@ export default function RecipeCard({
             disabled={isSaving}
             aria-pressed={localSaved}
             aria-label={saveLabel}
-            className={`grid h-11 w-11 place-items-center rounded-full shadow-soft transition-colors disabled:opacity-60 ${
+            className={`pressable grid h-11 w-11 place-items-center rounded-full shadow-soft disabled:opacity-60 ${
               localSaved
                 ? 'bg-primary text-on-primary'
                 : 'bg-parchment-50/95 text-wood-900 hover:bg-parchment-100'

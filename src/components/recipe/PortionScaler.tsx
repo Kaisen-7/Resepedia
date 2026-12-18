@@ -4,6 +4,7 @@ import React from 'react';
 import { Users, Minus, Plus, Shield } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface PortionScalerProps {
   multiplier: number;
@@ -17,6 +18,7 @@ export default function PortionScaler({
   baseServings = '4 Porsi',
 }: PortionScalerProps) {
   const { t, language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const baseNum = parseInt(baseServings.replace(/[^0-9]/g, '')) || 4;
   const currentServings = Math.round(baseNum * multiplier);
 
@@ -59,7 +61,16 @@ export default function PortionScaler({
               {language === 'en' ? 'Party Size & Portions' : 'Ukuran Rombongan & Porsi'}
             </span>
             <span className="text-[11px] font-semibold text-[#5C3A21] dark:text-[#D9C8AA]">
-              {currentServings} {language === 'en' ? 'Servings' : 'Porsi'} ({multiplier}x {t('takaran')})
+              <motion.span
+                key={currentServings}
+                className="inline-block"
+                initial={reduceMotion ? false : { opacity: 0.4, y: 3 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+              >
+                {currentServings}
+              </motion.span>{' '}
+              {language === 'en' ? 'Servings' : 'Porsi'} ({multiplier}x {t('takaran')})
             </span>
           </div>
         </div>
@@ -68,18 +79,24 @@ export default function PortionScaler({
           <button
             onClick={handleDecrease}
             disabled={multiplier <= 0.5}
-            className="w-11 h-11 rounded-xl bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-colors active:translate-y-0.5"
+            className="pressable w-11 h-11 rounded-xl bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-[background-color,opacity,transform] duration-100 ease-out"
             title={t('Kurangi porsi')}
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
-          <span className="font-mono font-black text-xs w-9 text-center text-[#C85A32] dark:text-[#E26E45]">
+          <motion.span
+            key={multiplier}
+            className="inline-block font-mono font-black text-xs w-9 text-center text-[#C85A32] dark:text-[#E26E45]"
+            initial={reduceMotion ? false : { scale: 1.18 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+          >
             {multiplier}x
-          </span>
+          </motion.span>
           <button
             onClick={handleIncrease}
             disabled={multiplier >= 5}
-            className="w-11 h-11 rounded-xl bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-colors active:translate-y-0.5"
+            className="pressable w-11 h-11 rounded-xl bg-[#FCF9F2] dark:bg-[#422B1D] border border-[#5C3A21] flex items-center justify-center text-[#2C1E16] dark:text-[#F6EFE2] disabled:opacity-40 hover:bg-[#E2D1B0] transition-[background-color,opacity,transform] duration-100 ease-out"
             title={t('Tambah porsi')}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -95,7 +112,7 @@ export default function PortionScaler({
             <button
               key={idx}
               onClick={() => handleSelectPreset(p.mult)}
-              className={`min-h-11 py-2 px-1 rounded-xl text-[11px] font-bold text-center border transition-all ${
+              className={`pressable min-h-11 py-2 px-1 rounded-xl text-[11px] font-bold text-center border transition-[color,background-color,border-color,transform] duration-150 ease-out ${
                 isSelected
                   ? 'bg-[#C85A32] text-white border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]'
                   : 'bg-[#FCF9F2] dark:bg-[#241912] text-[#5C3A21] dark:text-[#D9C8AA] border-[#5C3A21]/30 hover:border-[#5C3A21]'

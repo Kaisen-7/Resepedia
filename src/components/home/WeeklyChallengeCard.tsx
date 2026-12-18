@@ -6,6 +6,7 @@ import { ArrowRight, Check, Trophy } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getWeeklyChallenge, type WeeklyChallengeSelection } from '@/lib/utils/weekly-challenge';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import Reveal from '@/components/motion/Reveal';
 
 const DONE_KEY = 'resepedia_weekly_challenge_done';
 
@@ -46,9 +47,10 @@ export default function WeeklyChallengeCard() {
   };
 
   return (
+    <Reveal>
     <section
       aria-label={en ? 'Weekly cooking challenge' : 'Tantangan memasak mingguan'}
-      className="card-archive p-5 sm:p-8"
+      className="card-archive card-lift p-5 sm:p-8"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 max-w-2xl">
@@ -69,7 +71,7 @@ export default function WeeklyChallengeCard() {
             {en ? challenge.descriptionEn : challenge.descriptionId}
           </p>
           {done && (
-            <p className="stamp-label mt-4 inline-flex items-center gap-1.5 text-secondary">
+            <p className="stamp-label stamp-settle mt-4 inline-flex items-center gap-1.5 text-secondary">
               <Check className="h-3.5 w-3.5 stroke-3" />
               {en ? 'Done this week' : 'Selesai minggu ini'}
             </p>
@@ -109,5 +111,6 @@ export default function WeeklyChallengeCard() {
         </div>
       </div>
     </section>
+    </Reveal>
   );
 }

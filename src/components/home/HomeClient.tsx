@@ -15,6 +15,7 @@ import {
 import { Recipe } from '@/types';
 import RecipeCard from '@/components/recipe/RecipeCard';
 import WeeklyChallengeCard from '@/components/home/WeeklyChallengeCard';
+import Reveal from '@/components/motion/Reveal';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAI } from '@/contexts/AIContext';
@@ -42,7 +43,9 @@ function SectionHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="archive-rule pt-6 sm:pt-8">
+    <div>
+      <Reveal variant="line" aria-hidden="true" className="archive-rule" />
+      <Reveal className="pt-6 sm:pt-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0 max-w-2xl">
           <p className="archive-kicker">
@@ -55,8 +58,17 @@ function SectionHeading({
         </div>
         {action}
       </div>
+      </Reveal>
     </div>
   );
+}
+
+/* Headline hero dipecah dua baris agar naik bertahap (momen signature
+   tunggal beranda); teks tetap terbaca sejak paint pertama. */
+function splitHeroTitle(title: string): [string, string] {
+  const words = title.split(' ');
+  const mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
 }
 
 export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClientProps) {
@@ -228,8 +240,19 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
             <p className="archive-kicker">
               {en ? 'Archipelago Kitchen Archive' : 'Arsip Dapur Nusantara'} — {greeting.time}
             </p>
-            <h1 className="type-hero mt-4 max-w-[16ch] break-words text-on-surface">
-              {greeting.title}
+            <div aria-hidden="true" className="archive-rule hero-rule-draw mt-5 w-28" />
+            <h1 className="type-hero mt-5 max-w-[16ch] break-words text-on-surface">
+              {splitHeroTitle(greeting.title).map((line, i) =>
+                line ? (
+                  <span
+                    key={i}
+                    className="hero-line"
+                    style={i > 0 ? { animationDelay: '80ms' } : undefined}
+                  >
+                    {line}
+                  </span>
+                ) : null
+              )}
             </h1>
             <p className="type-lede mt-5 max-w-xl text-on-surface-variant">
               {t(
@@ -250,7 +273,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
               <Link
                 href="/resep/tambah"
                 onClick={() => playClickSound()}
-                className="inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+                className="pressable inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface hover:text-primary"
               >
                 {t('Tulis Resep')}
               </Link>
@@ -275,7 +298,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-1.5 top-1/2 min-h-11 -translate-y-1/2 px-3 text-sm font-bold text-on-surface-variant transition-colors hover:text-primary"
+                    className="pressable absolute right-1.5 top-1/2 min-h-11 -translate-y-1/2 px-3 text-sm font-bold text-on-surface-variant hover:text-primary"
                   >
                     {en ? 'Clear' : 'Hapus'}
                   </button>
@@ -297,7 +320,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                     playClickSound();
                     openAI();
                   }}
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-4 text-sm font-bold text-on-surface transition-colors hover:border-accent"
+                  className="pressable group inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low py-1 pl-1 pr-4 text-sm font-bold text-on-surface hover:border-accent"
                 >
                   <span className="chef-rasa-wiggle-hover relative block h-8 w-8 shrink-0 overflow-hidden rounded-full border border-outline-variant bg-surface">
                     <Image
@@ -310,7 +333,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                     />
                   </span>
                   {en ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
-                  <Sparkles aria-hidden="true" className="chef-rasa-twinkle h-4 w-4 shrink-0 text-primary" />
+                  <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
                 </button>
               </div>
 
@@ -337,7 +360,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
               <Link
                 href={`/resep/${featuredRecipe.slug || featuredRecipe.id}`}
                 onClick={() => playClickSound()}
-                className="card-archive-interactive group block overflow-hidden"
+                className="card-archive card-lift pressable group block overflow-hidden"
               >
                 <span className="relative block aspect-[4/3] lg:aspect-[4/5]">
                   {featuredOptimizable ? (
@@ -347,7 +370,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                       fill
                       priority
                       sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="object-cover"
+                      className="card-lift-media object-cover"
                     />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -356,18 +379,21 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                       alt={featuredRecipe.title}
                       loading="eager"
                       fetchPriority="high"
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="card-lift-media absolute inset-0 h-full w-full object-cover"
                     />
                   )}
                   {featuredRecipe.region && (
-                    <span className="stamp-label absolute left-4 top-4 bg-surface/90 text-primary">
+                    <span
+                      className="stamp-label stamp-settle absolute left-4 top-4 bg-surface/90 text-primary"
+                      style={{ animationDelay: '180ms' }}
+                    >
                       {featuredRecipe.region}
                     </span>
                   )}
                 </span>
                 <span className="block p-5 sm:p-6">
                   <span className="archive-kicker">{en ? 'From the Archive' : 'Dari Arsip'}</span>
-                  <span className="font-display mt-2 block text-2xl font-bold leading-tight text-on-surface group-hover:text-primary">
+                  <span className="font-display mt-2 block text-2xl font-bold leading-tight text-on-surface transition-colors group-hover:text-primary">
                     {featuredRecipe.title}
                   </span>
                   {(featuredRecipe.prepTime || featuredRecipe.cookTime) && (
@@ -384,8 +410,12 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
               <div className="card-archive p-6 sm:p-8">
                 <p className="archive-kicker">{en ? 'From the Archive' : 'Dari Arsip'}</p>
                 <div className="mt-5 flex flex-wrap gap-2.5">
-                  {regions.slice(1).map((reg) => (
-                    <span key={reg.name} className="stamp-label text-primary">
+                  {regions.slice(1).map((reg, i) => (
+                    <span
+                      key={reg.name}
+                      className="stamp-label stamp-settle text-primary"
+                      style={{ animationDelay: `${i * 60}ms` }}
+                    >
                       {reg.label}
                     </span>
                   ))}
@@ -415,7 +445,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                     playClickSound();
                     setSelectedIngredients([]);
                   }}
-                  className="inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+                  className="pressable inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface hover:text-primary"
                 >
                   {en ? 'Reset Ingredients' : 'Atur Ulang Bahan'}
                 </button>
@@ -430,7 +460,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                   key={ing}
                   onClick={() => toggleIngredient(ing)}
                   aria-pressed={isSelected}
-                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors ${
+                  className={`pressable inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold ${
                     isSelected
                       ? 'border-primary bg-primary text-on-primary'
                       : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary hover:text-primary'
@@ -462,7 +492,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
               <Link
                 href="/eksplorasi"
                 onClick={() => playClickSound()}
-                className="inline-flex min-h-11 items-center gap-1.5 border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+                className="pressable inline-flex min-h-11 items-center gap-1.5 border-b-2 border-primary text-sm font-bold text-on-surface hover:text-primary"
               >
                 {en ? 'View All Recipes' : 'Lihat Semua Resep'}
                 <ArrowRight className="h-4 w-4" />
@@ -480,7 +510,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                     setSelectedRegion(reg.name);
                   }}
                   aria-pressed={isSelected}
-                  className={`min-h-11 rounded-lg border p-3 text-left transition-colors last:col-span-2 sm:last:col-span-1 ${
+                  className={`pressable min-h-11 rounded-lg border p-3 text-left last:col-span-2 sm:last:col-span-1 ${
                     isSelected
                       ? 'border-primary bg-primary text-on-primary'
                       : 'border-outline-variant bg-surface-container-low text-on-surface hover:border-primary'
@@ -532,7 +562,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                     setSelectedCategory(cat.id);
                   }}
                   aria-pressed={isSelected}
-                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors ${
+                  className={`pressable inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold ${
                     isSelected
                       ? 'border-secondary bg-secondary text-on-secondary'
                       : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-secondary hover:text-secondary'
@@ -546,16 +576,21 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
 
           {filteredRecipes.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredRecipes.map((recipe) => (
-                <RecipeCard
+              {filteredRecipes.map((recipe, i) => (
+                <Reveal
                   key={recipe.id}
-                  recipe={recipe}
-                  isSaved={savedRecipeIds.includes(recipe.id)}
-                />
+                  delay={i < 6 ? i * 60 : 0}
+                  className="h-full"
+                >
+                  <RecipeCard
+                    recipe={recipe}
+                    isSaved={savedRecipeIds.includes(recipe.id)}
+                  />
+                </Reveal>
               ))}
             </div>
           ) : (
-            <div className="card-archive border-dashed px-4 py-14 text-center">
+            <Reveal className="card-archive border-dashed px-4 py-14 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-primary">
                 <Search className="h-6 w-6" />
               </div>
@@ -579,7 +614,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
               >
                 {en ? 'Reset All Filters' : 'Reset Semua Filter'}
               </button>
-            </div>
+            </Reveal>
           )}
         </section>
 
@@ -601,8 +636,10 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
           />
           <ol>
             {almanacRows.map((row, i) => (
-              <li
+              <Reveal
+                as="li"
                 key={row.title}
+                delay={i * 60}
                 className="grid gap-1 border-b border-outline-variant py-5 sm:grid-cols-12 sm:gap-6"
               >
                 <span className="font-mono text-sm font-semibold text-primary sm:col-span-1">
@@ -614,7 +651,7 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
                 <p className="text-sm leading-relaxed text-on-surface-variant sm:col-span-7">
                   {row.text}
                 </p>
-              </li>
+              </Reveal>
             ))}
           </ol>
           <button onClick={() => openAlmanac()} className="btn-secondary text-sm">
@@ -624,7 +661,9 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
         </section>
 
         {/* CTA penutup */}
-        <section className="archive-rule pt-10 text-left sm:pt-14">
+        <section className="text-left">
+          <Reveal variant="line" aria-hidden="true" className="archive-rule" />
+          <Reveal className="pt-10 sm:pt-14">
           <p className="archive-kicker">{en ? 'Contribute' : 'Ikut Mengarsipkan'}</p>
           <h2 className="type-h2 mt-3 max-w-[22ch] text-on-surface">
             {en ? 'Have a family recipe worth keeping?' : 'Punya resep keluarga yang layak disimpan?'}
@@ -641,11 +680,12 @@ export default function HomeClient({ initialRecipes, savedRecipeIds }: HomeClien
             <Link
               href="/eksplorasi"
               onClick={() => playClickSound()}
-              className="inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface transition-colors hover:text-primary"
+              className="pressable inline-flex min-h-11 items-center border-b-2 border-primary text-sm font-bold text-on-surface hover:text-primary"
             >
               {en ? 'Explore the catalog' : 'Jelajahi katalog'}
             </Link>
           </div>
+          </Reveal>
         </section>
       </div>
     </div>

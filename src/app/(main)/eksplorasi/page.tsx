@@ -22,7 +22,7 @@ export default async function EksplorasiPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-7xl mx-auto px-4 py-12 animate-pulse space-y-6">
+        <div className="max-w-7xl mx-auto px-4 py-12 space-y-6">
           <div className="h-8 w-full max-w-64 bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
           <div className="h-20 bg-zinc-200 dark:bg-zinc-800 rounded-2xl" />
           <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">

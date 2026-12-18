@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   BookPlus,
   ImagePlus,
@@ -199,6 +199,8 @@ export default function AIChatDrawer() {
   const [isAddingShopping, setIsAddingShopping] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   // Riwayat hanya dimuat sekali, saat drawer pertama dibuka; sebelum itu
   // state sapaan awal tidak boleh menimpa riwayat tersimpan.
   const [historyReady, setHistoryReady] = useState(false);
@@ -245,6 +247,19 @@ export default function AIChatDrawer() {
     setSpeechSupported(getSpeechRecognitionConstructor() !== null);
   }, []);
 
+  // Jeda animasi loop tombol melayang saat tab tersembunyi. Saat drawer
+  // terbuka tombol itu sendiri sudah unmount ({!isOpen && ...} di bawah),
+  // jadi tidak ada animasi loop yang berjalan di belakang drawer.
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      setIsTabHidden(document.hidden);
+    };
+    handleVisibilityChange();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () =>
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
   // Hentikan perekaman saat drawer ditutup / komponen dilepas.
   useEffect(() => {
     if (!isOpen && recognitionRef.current) {
@@ -283,7 +298,7 @@ export default function AIChatDrawer() {
     if (!isOpen || isAdminRoute) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 250);
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 280);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeAI();
     };
@@ -740,7 +755,11 @@ export default function AIChatDrawer() {
             playClickSound();
             openAI();
           }}
-          className="group chef-rasa-float fixed right-3 sm:right-6 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-6 z-40 min-w-11 min-h-11 inline-flex items-center justify-center gap-2.5 pl-1.5 pr-1.5 sm:pr-4 py-1.5 rounded-full bg-primary text-on-primary text-sm font-bold border-[1.5px] border-wood-900 shadow-[3px_3px_0_0_var(--color-wood-900)] overflow-hidden transition-transform duration-200 hover:scale-105 active:scale-95"
+          className={`group chef-rasa-float fixed right-3 sm:right-6 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-6 z-40 min-w-11 min-h-11 inline-flex items-center justify-center gap-2.5 pl-1.5 pr-1.5 sm:pr-4 py-1.5 rounded-full bg-primary text-on-primary text-sm font-bold border-[1.5px] border-wood-900 shadow-[3px_3px_0_0_var(--color-wood-900)] overflow-hidden transition-transform duration-200 hover:scale-105 active:scale-95 ${
+            isTabHidden
+              ? 'chef-rasa-paused [animation-play-state:paused] [&_*]:[animation-play-state:paused]'
+              : ''
+          }`}
           title={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
           aria-label={language === 'en' ? 'Ask Chef Rasa' : 'Tanya Chef Rasa'}
         >
@@ -766,15 +785,22 @@ export default function AIChatDrawer() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.2,
+                ease: 'easeOut',
+              }}
               onClick={closeAI}
               className="fixed inset-0 bg-black/55 backdrop-blur-sm"
             />
 
             <motion.div
-              initial={{ x: '100%' }}
+              initial={{ x: prefersReducedMotion ? 0 : '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 260 }}
+              exit={{ x: prefersReducedMotion ? 0 : '100%' }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.28,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="relative w-full max-w-full sm:max-w-md h-dvh max-h-dvh bg-surface text-on-surface shadow-lift flex flex-col z-10 border-l border-outline-variant pt-[env(safe-area-inset-top)]"
             >
               {/* Header */}
@@ -835,7 +861,7 @@ export default function AIChatDrawer() {
                   <button
                     type="button"
                     onClick={closeAI}
-                    className="min-w-11 min-h-11 grid place-items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary hover:rotate-90 transition-all duration-300 shrink-0"
+                    className="min-w-11 min-h-11 grid place-items-center rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary hover:rotate-90 transition-[transform,color,border-color] duration-300 shrink-0"
                     title={language === 'en' ? 'Close' : 'Tutup'}
                     aria-label={language === 'en' ? 'Close Chef Rasa' : 'Tutup Chef Rasa'}
                   >
@@ -860,6 +886,10 @@ export default function AIChatDrawer() {
                   <div key={index}>
                   <div
                     className={`chef-rasa-pop-in flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                    style={{
+                      animationDuration: '240ms',
+                      animationTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
                   >
                     {msg.role === 'model' && (
                       <div className="w-9 h-9 rounded-full overflow-hidden border border-outline-variant shrink-0 mt-0.5 bg-surface shadow-soft">
@@ -957,7 +987,7 @@ export default function AIChatDrawer() {
                         type="button"
                         onClick={() => void handleAddIngredientsToShopping(msg.text)}
                         disabled={isAddingShopping}
-                        className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary text-on-secondary text-xs font-bold shadow-soft hover:-translate-y-0.5 active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 transition-all"
+                        className="min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary text-on-secondary text-xs font-bold shadow-soft hover:-translate-y-0.5 active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 transition-[transform,opacity] duration-200"
                         aria-label={
                           language === 'en'
                             ? 'Add these ingredients to your shopping list'
@@ -978,7 +1008,7 @@ export default function AIChatDrawer() {
                       <button
                         type="button"
                         onClick={() => handleMakeRecipeDraft(msg.text)}
-                        className="btn-secondary min-h-11 px-4 py-2 text-xs hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-95 transition-all"
+                        className="btn-secondary min-h-11 px-4 py-2 text-xs hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-95 transition-[transform,color,border-color] duration-200"
                         aria-label={
                           language === 'en'
                             ? 'Turn this answer into a recipe draft'
@@ -1020,7 +1050,7 @@ export default function AIChatDrawer() {
                     type="button"
                     onClick={() => void handleSend(chip)}
                     disabled={isStreaming}
-                    className="min-h-11 whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-soft active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none text-xs font-semibold text-on-surface-variant border border-outline-variant transition-all duration-200 shrink-0"
+                    className="min-h-11 whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-low hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-soft active:scale-95 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none text-xs font-semibold text-on-surface-variant border border-outline-variant transition-[transform,color,border-color,box-shadow] duration-200 shrink-0"
                   >
                     {chip}
                   </button>
@@ -1181,7 +1211,7 @@ export default function AIChatDrawer() {
                       isStreaming ||
                       isProcessingPhoto
                     }
-                    className="group w-12 h-12 grid place-items-center bg-primary text-on-primary rounded-full border-[1.5px] border-wood-900 shadow-[2px_2px_0_0_var(--color-wood-900)] hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-200 active:scale-95 shrink-0"
+                    className="group w-12 h-12 grid place-items-center bg-primary text-on-primary rounded-full border-[1.5px] border-wood-900 shadow-[2px_2px_0_0_var(--color-wood-900)] hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0 transition-[transform,opacity] duration-200 active:scale-95 shrink-0"
                     title={language === 'en' ? 'Send message' : 'Kirim pesan'}
                     aria-label={language === 'en' ? 'Send message' : 'Kirim pesan'}
                   >

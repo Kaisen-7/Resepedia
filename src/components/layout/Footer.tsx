@@ -1,14 +1,41 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ChefHat } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import {
+  isSoundEnabled,
+  setSoundEnabled,
+  playClickSound,
+} from '@/lib/utils/sound-effects';
 
 export default function Footer() {
   const { t, language } = useLanguage();
   const en = language === 'en';
+  // Mati secara bawaan untuk pengunjung baru; disinkronkan setelah mount.
+  const [soundActive, setSoundActive] = useState(false);
+
+  useEffect(() => {
+    setSoundActive(isSoundEnabled());
+    const handleSoundPrefChanged = (event: Event) => {
+      const detail = (event as CustomEvent<{ enabled?: unknown }>).detail;
+      setSoundActive(
+        typeof detail?.enabled === 'boolean' ? detail.enabled : isSoundEnabled()
+      );
+    };
+    window.addEventListener('sound-pref-changed', handleSoundPrefChanged);
+    return () =>
+      window.removeEventListener('sound-pref-changed', handleSoundPrefChanged);
+  }, []);
+
+  const toggleSound = () => {
+    const next = !soundActive;
+    setSoundActive(next);
+    setSoundEnabled(next);
+    if (next) playClickSound();
+  };
 
   const regionLinks = [
     { href: '/daerah/sumatra', label: 'Sumatra', note: 'Rendang, Gulai' },
@@ -113,7 +140,28 @@ export default function Footer() {
               © {new Date().getFullYear()} Resepedia —{' '}
               {en ? 'For Indonesian culinary heritage' : 'Untuk pusaka kuliner Nusantara'}
             </p>
-            <p>{en ? 'Offline-first · Kitchen-friendly' : 'Offline-first · Ramah dapur'}</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-pressed={soundActive}
+                aria-label={
+                  en
+                    ? soundActive
+                      ? 'Turn sound effects off'
+                      : 'Turn sound effects on'
+                    : soundActive
+                      ? 'Matikan efek suara'
+                      : 'Nyalakan efek suara'
+                }
+                className="-mx-2 inline-flex min-h-11 items-center px-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-on-surface-variant transition hover:text-primary active:scale-95 motion-reduce:active:scale-100"
+              >
+                {en
+                  ? `Sound: ${soundActive ? 'On' : 'Off'}`
+                  : `Suara: ${soundActive ? 'Aktif' : 'Mati'}`}
+              </button>
+              <p>{en ? 'Offline-first · Kitchen-friendly' : 'Offline-first · Ramah dapur'}</p>
+            </div>
           </div>
         </div>
       </div>

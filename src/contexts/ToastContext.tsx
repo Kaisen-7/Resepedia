@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { CheckCircle, Info, AlertCircle, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'info' | 'error';
@@ -23,6 +23,7 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const reduceMotion = useReducedMotion();
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -55,14 +56,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ addToast, success, error, info }}>
       {children}
-      <div className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-9999 flex flex-col gap-2 pointer-events-none sm:max-w-sm sm:w-full">
+      <div aria-live="polite" className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-9999 flex flex-col gap-2 pointer-events-none sm:max-w-sm sm:w-full">
         <AnimatePresence>
           {toasts.map((toast) => (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 30, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.2, ease: 'easeOut' } }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
               className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md ${bgColors[toast.type]}`}
             >
               <div className="flex items-center gap-3">
@@ -71,7 +73,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               </div>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="w-11 h-11 grid place-items-center -my-2 hover:bg-black/10 dark:hover:bg-white/10 rounded-full transition-colors shrink-0"
+                className="pressable w-11 h-11 grid place-items-center -my-2 hover:bg-black/10 dark:hover:bg-white/10 rounded-full transition-[background-color,transform] duration-150 ease-out shrink-0"
               >
                 <X className="w-4 h-4 opacity-60" />
               </button>

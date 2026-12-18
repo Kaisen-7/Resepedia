@@ -39,7 +39,14 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import { getLocalMastery, UserMastery } from '@/lib/utils/mastery-storage';
-import { isSoundEnabled, setSoundEnabled, playClickSound } from '@/lib/utils/sound-effects';
+import {
+  isSoundEnabled,
+  setSoundEnabled,
+  getSoundVolume,
+  setSoundVolume,
+  playClickSound,
+  playStampSound,
+} from '@/lib/utils/sound-effects';
 
 interface ProfilClientProps {
   savedCount: number;
@@ -57,7 +64,10 @@ export default function ProfilClient({
   const toast = useToast();
 
   const [darkMode, setDarkMode] = useState(false);
-  const [soundActive, setSoundActive] = useState(true);
+  // Suara mati secara bawaan; nilai awal mengikuti itu agar pengunjung
+  // baru tidak melihat toggle menyala sesaat sebelum sinkronisasi.
+  const [soundActive, setSoundActive] = useState(false);
+  const [soundVolume, setSoundVolumeState] = useState(0.7);
   const [selectedDiet, setSelectedDiet] = useState('None');
   const [localShoppingCount, setLocalShoppingCount] = useState(shoppingCount);
   const [localMyRecipesCount, setLocalMyRecipesCount] = useState(myRecipesCount);
@@ -102,6 +112,7 @@ export default function ProfilClient({
     const isDark = document.documentElement.classList.contains('dark');
     setDarkMode(isDark);
     setSoundActive(isSoundEnabled());
+    setSoundVolumeState(getSoundVolume());
     setMastery(getLocalMastery(user?.uid, language));
 
     const saved = localStorage.getItem('culinary_prefs');
@@ -164,6 +175,22 @@ export default function ProfilClient({
     };
   }, [user, userData, shoppingCount, myRecipesCount, language]);
 
+  // Sinkron bila suara diubah dari navbar/footer.
+  useEffect(() => {
+    const handleSoundPrefChanged = (event: Event) => {
+      const detail = (event as CustomEvent<{ enabled?: unknown; volume?: unknown }>).detail;
+      setSoundActive(
+        typeof detail?.enabled === 'boolean' ? detail.enabled : isSoundEnabled()
+      );
+      setSoundVolumeState(
+        typeof detail?.volume === 'number' ? detail.volume : getSoundVolume()
+      );
+    };
+    window.addEventListener('sound-pref-changed', handleSoundPrefChanged);
+    return () =>
+      window.removeEventListener('sound-pref-changed', handleSoundPrefChanged);
+  }, []);
+
   const handleToggleDark = () => {
     playClickSound();
     const next = !darkMode;
@@ -209,6 +236,12 @@ export default function ProfilClient({
         ? 'Procedural Sound Effects Muted'
         : 'Efek Suara Taktil Dibisukan'
     );
+  };
+
+  const handleSoundVolumeChange = (percent: number) => {
+    const next = Math.min(1, Math.max(0, percent / 100));
+    setSoundVolumeState(next);
+    setSoundVolume(next);
   };
 
   const handleLanguageChange = (newLang: Language) => {
@@ -436,7 +469,7 @@ export default function ProfilClient({
             aria-label={language === 'en' ? 'Cooking XP progress' : 'Progres XP memasak'}
           >
             <div
-              className="h-full rounded-full bg-linear-to-r from-accent to-primary transition-all duration-300"
+              className="h-full rounded-full bg-linear-to-r from-accent to-primary transition-[width] duration-300"
               style={{ width: `${mastery.progressPercent}%` }}
             />
           </div>
@@ -608,7 +641,7 @@ export default function ProfilClient({
                     aria-label={badge.name}
                   >
                     <div
-                      className="h-full rounded-full transition-all duration-300"
+                      className="h-full rounded-full transition-[width] duration-300"
                       style={{
                         width: `${progressPercent}%`,
                         backgroundColor: achieved ? badge.color : '#8C6239',
@@ -696,38 +729,116 @@ export default function ProfilClient({
           </button>
         </div>
 
-        {/* Procedural Sound Effects Toggle */}
-        <div className="flex items-center justify-between gap-4 pt-5 border-t border-outline-variant">
-          <div>
-            <span className="font-bold text-sm sm:text-base block">
-              {language === 'en' ? 'Procedural Sound Effects' : 'Efek Suara Taktil (Web Audio SFX)'}
-            </span>
-            <span className="text-sm text-on-surface-variant leading-relaxed">
-              {language === 'en'
-                ? 'Woodblock taps, page turns, and victory fanfares without external audio downloads'
-                : 'Suara ketukan kayu lembut, gesekan perkamen, dan fanfare gamelan pentatonik'}
-            </span>
+        {/* Pengaturan Suara — terjangkau di HP, mati secara bawaan */}
+        <div className="space-y-4 pt-5 border-t border-outline-variant">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <span className="archive-kicker block">
+                {language === 'en' ? 'Sound Settings' : 'Pengaturan Suara'}
+              </span>
+              <span className="font-bold text-sm sm:text-base block mt-1">
+                {language === 'en' ? 'Procedural Sound Effects' : 'Efek Suara Taktil (Web Audio SFX)'}
+              </span>
+              <span className="text-sm text-on-surface-variant leading-relaxed">
+                {language === 'en'
+                  ? 'Off by default. Woodblock taps, page turns, and soft chimes without external audio downloads.'
+                  : 'Mati secara bawaan. Ketukan kayu lembut, gesekan perkamen, dan lonceng pelan tanpa unduhan audio.'}
+              </span>
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] block mt-1.5 text-on-surface-variant">
+                {soundActive
+                  ? language === 'en'
+                    ? 'Sound: On'
+                    : 'Suara: Aktif'
+                  : language === 'en'
+                    ? 'Sound: Off'
+                    : 'Suara: Mati'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleToggleSound}
+              className={`w-16 h-11 rounded-full p-1.5 flex items-center shrink-0 border border-outline-variant transition active:scale-95 motion-reduce:active:scale-100 ${
+                soundActive ? 'bg-secondary' : 'bg-surface-container'
+              }`}
+              aria-pressed={soundActive}
+              aria-label={
+                language === 'en'
+                  ? soundActive
+                    ? 'Turn sound effects off'
+                    : 'Turn sound effects on'
+                  : soundActive
+                    ? 'Matikan efek suara'
+                    : 'Nyalakan efek suara'
+              }
+            >
+              <div
+                className={`w-6 h-6 rounded-full bg-white shadow-md transform transition-transform duration-200 ${
+                  soundActive ? 'translate-x-7' : 'translate-x-0'
+                } flex items-center justify-center`}
+              >
+                {soundActive ? (
+                  <Volume2 className="w-3.5 h-3.5 text-secondary" />
+                ) : (
+                  <VolumeX className="w-3.5 h-3.5 text-on-surface-variant" />
+                )}
+              </div>
+            </button>
           </div>
-          <button
-            onClick={handleToggleSound}
-            className={`w-16 h-11 rounded-full p-1.5 flex items-center transition-colors shrink-0 border border-outline-variant ${
-              soundActive ? 'bg-secondary' : 'bg-surface-container'
-            }`}
-            aria-pressed={soundActive}
-            aria-label="Toggle Sound Effects"
-          >
-            <div
-              className={`w-6 h-6 rounded-full bg-white shadow-md transform transition-transform ${
-                soundActive ? 'translate-x-7' : 'translate-x-0'
-              } flex items-center justify-center`}
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-5">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-baseline justify-between gap-3">
+                <label
+                  htmlFor="sound-volume"
+                  className="font-bold text-sm"
+                >
+                  {language === 'en' ? 'Sound volume' : 'Volume suara'}
+                </label>
+                <span className="font-mono text-xs font-bold text-on-surface-variant">
+                  {Math.round(soundVolume * 100)}%
+                </span>
+              </div>
+              <input
+                id="sound-volume"
+                type="range"
+                min={0}
+                max={100}
+                step={5}
+                value={Math.round(soundVolume * 100)}
+                disabled={!soundActive}
+                onChange={(event) =>
+                  handleSoundVolumeChange(Number(event.target.value))
+                }
+                aria-label={language === 'en' ? 'Sound volume' : 'Volume suara'}
+                className="w-full min-h-11 accent-secondary disabled:opacity-40 disabled:cursor-not-allowed"
+              />
+            </div>
+            <button
+              type="button"
+              disabled={!soundActive}
+              onClick={() => playStampSound()}
+              className="btn-secondary min-h-11 shrink-0 text-sm transition active:scale-95 motion-reduce:active:scale-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              aria-label={
+                language === 'en'
+                  ? 'Try the stamp sound'
+                  : 'Coba suara stempel'
+              }
             >
               {soundActive ? (
-                <Volume2 className="w-3.5 h-3.5 text-secondary" />
+                <Volume2 className="w-4 h-4" aria-hidden="true" />
               ) : (
-                <VolumeX className="w-3.5 h-3.5 text-on-surface-variant" />
+                <VolumeX className="w-4 h-4" aria-hidden="true" />
               )}
-            </div>
-          </button>
+              {language === 'en' ? 'Try sound' : 'Coba suara'}
+            </button>
+          </div>
+          {!soundActive && (
+            <p className="text-xs text-on-surface-variant leading-relaxed">
+              {language === 'en'
+                ? 'Turn sound on first, then use “Try sound” to hear the stamp.'
+                : 'Nyalakan suara dulu, lalu gunakan “Coba suara” untuk mendengar stempelnya.'}
+            </p>
+          )}
         </div>
 
         {/* Language Selection */}
@@ -744,7 +855,7 @@ export default function ProfilClient({
             <button
               onClick={() => handleLanguageChange('id')}
               aria-pressed={language === 'id'}
-              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors text-center ${
+              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition text-center active:scale-95 motion-reduce:active:scale-100 ${
                 language === 'id'
                   ? 'bg-primary text-on-primary shadow-soft'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -755,7 +866,7 @@ export default function ProfilClient({
             <button
               onClick={() => handleLanguageChange('en')}
               aria-pressed={language === 'en'}
-              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors text-center ${
+              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition text-center active:scale-95 motion-reduce:active:scale-100 ${
                 language === 'en'
                   ? 'bg-primary text-on-primary shadow-soft'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -782,7 +893,7 @@ export default function ProfilClient({
                 key={opt}
                 onClick={() => handleDietChange(opt)}
                 aria-pressed={selectedDiet === opt}
-                className={`min-h-11 px-4 py-2 rounded-full text-sm font-bold transition-colors border ${
+                className={`min-h-11 px-4 py-2 rounded-full text-sm font-bold transition border active:scale-95 motion-reduce:active:scale-100 ${
                   selectedDiet === opt
                     ? 'bg-secondary text-on-secondary border-secondary shadow-soft'
                     : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-outline hover:text-on-surface'

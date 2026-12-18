@@ -87,7 +87,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div className="min-h-dvh bg-surface text-on-surface flex items-center justify-center px-4">
         <div className="card-archive text-center px-8 py-10">
-          <div className="w-12 h-12 mx-auto rounded-full bg-primary text-on-primary flex items-center justify-center animate-pulse">
+          <div className="w-12 h-12 mx-auto rounded-full bg-primary text-on-primary flex items-center justify-center">
             <ChefHat className="w-6 h-6" aria-hidden="true" />
           </div>
           <p className="archive-kicker mt-4">Panel Admin</p>

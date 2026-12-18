@@ -25,6 +25,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { playClickSound, playChimeSound } from '@/lib/utils/sound-effects';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import Reveal from '@/components/motion/Reveal';
 
 interface BelanjaClientProps {
   initialItems: ShoppingItem[];
@@ -38,6 +40,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
   const [customName, setCustomName] = useState('');
   const [customDetail, setCustomDetail] = useState('');
   const [viewMode, setViewMode] = useState<'recipe' | 'market'>('recipe');
+  const reduceMotion = useReducedMotion();
 
   // Load from local storage and sync with Firestore
   useEffect(() => {
@@ -250,7 +253,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
           aria-label={language === 'en' ? 'Basket progress' : 'Kesiapan belanja'}
         >
           <div
-            className="h-full rounded-full bg-secondary transition-all duration-300"
+            className="h-full rounded-full bg-secondary transition-[width] duration-300 ease-out"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -267,7 +270,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                 setViewMode('recipe');
               }}
               aria-pressed={viewMode === 'recipe'}
-              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors flex items-center justify-center gap-1.5 ${
+              className={`pressable flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-[color,background-color,transform] duration-150 ease-out flex items-center justify-center gap-1.5 ${
                 viewMode === 'recipe'
                   ? 'bg-primary text-on-primary shadow-soft'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -282,7 +285,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                 setViewMode('market');
               }}
               aria-pressed={viewMode === 'market'}
-              className={`flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-colors flex items-center justify-center gap-1.5 ${
+              className={`pressable flex-1 min-h-11 sm:flex-initial px-4 py-2 rounded-full text-sm font-bold transition-[color,background-color,transform] duration-150 ease-out flex items-center justify-center gap-1.5 ${
                 viewMode === 'market'
                   ? 'bg-primary text-on-primary shadow-soft'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -310,7 +313,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
               : 'Tambah bahan tambahan (misal: telur, minyak goreng)...'
           }
           aria-label={language === 'en' ? 'Item name' : 'Nama bahan'}
-          className="input-archive flex-1 min-w-0 min-h-12 text-sm"
+          className="input-archive flex-1 min-w-0 min-h-12 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
         />
         <input
           type="text"
@@ -320,7 +323,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
             language === 'en' ? 'Amount (e.g. 1 kg)' : 'Jumlah (misal: 1 kg)'
           }
           aria-label={language === 'en' ? 'Amount' : 'Jumlah'}
-          className="input-archive sm:w-36 min-h-12 text-sm"
+          className="input-archive sm:w-36 min-h-12 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
         />
         <button
           type="submit"
@@ -357,11 +360,17 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
               </div>
 
               <div className="px-2 sm:px-3 py-1.5 divide-y divide-outline-variant/60">
+                <AnimatePresence initial={false}>
                 {group.list.map((item) => (
-                  <div
+                  <motion.div
                     key={item.id}
+                    layout={!reduceMotion}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, transition: { duration: 0.15, ease: 'easeOut' } }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
                     onClick={() => handleToggleCheck(item)}
-                    className="min-h-14 py-1.5 px-1.5 flex items-center justify-between gap-1 hover:bg-surface-container/50 rounded-xl transition-colors cursor-pointer"
+                    className="min-h-14 py-1.5 px-1.5 flex items-center justify-between gap-1 hover:bg-surface-container/50 rounded-xl transition-colors duration-150 cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <button
@@ -378,21 +387,28 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                         }
                         className="w-11 h-11 grid place-items-center shrink-0 rounded-full"
                       >
-                        <span
+                        <motion.span
                           aria-hidden="true"
-                          className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-colors ${
+                          className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-[color,background-color,border-color] duration-150 ease-out ${
                             item.checked
                               ? 'bg-secondary border-secondary text-on-secondary'
                               : 'bg-surface-container-lowest border-outline text-transparent'
                           }`}
+                          initial={false}
+                          animate={
+                            reduceMotion
+                              ? { scale: 1 }
+                              : { scale: item.checked ? [1, 1.28, 1] : 1 }
+                          }
+                          transition={{ duration: 0.22, ease: 'easeOut' }}
                         >
                           <CheckCircle2 className="w-4 h-4" />
-                        </span>
+                        </motion.span>
                       </button>
 
                       <div className="min-w-0 flex-1">
                         <span
-                          className={`text-sm sm:text-base font-semibold block truncate ${
+                          className={`text-sm sm:text-base font-semibold block truncate transition-opacity duration-200 ease-out ${
                             item.checked
                               ? 'line-through decoration-2 decoration-secondary text-on-surface-variant opacity-70'
                               : ''
@@ -401,7 +417,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                           {item.name}
                         </span>
                         {item.detail && (
-                          <span className={`text-xs font-mono block truncate ${item.checked ? 'text-on-surface-variant line-through opacity-70' : 'text-primary'}`}>
+                          <span className={`text-xs font-mono block truncate transition-opacity duration-200 ease-out ${item.checked ? 'text-on-surface-variant line-through opacity-70' : 'text-primary'}`}>
                             {item.detail}
                           </span>
                         )}
@@ -414,20 +430,21 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
                         e.stopPropagation();
                         handleDeleteItem(item.id);
                       }}
-                      className="w-11 h-11 grid place-items-center rounded-full text-on-surface-variant hover:text-[#B83B2B] dark:hover:text-[#F0937F] transition-colors shrink-0"
+                      className="pressable w-11 h-11 grid place-items-center rounded-full text-on-surface-variant hover:text-[#B83B2B] dark:hover:text-[#F0937F] transition-[color,transform] duration-150 ease-out shrink-0"
                       title={language === 'en' ? 'Delete' : 'Hapus'}
                       aria-label={language === 'en' ? `Delete ${item.name}` : `Hapus ${item.name}`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
-                  </div>
+                  </motion.div>
                 ))}
+                </AnimatePresence>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
+        <Reveal variant="rise" className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
           <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center mx-auto">
             <ShoppingBag className="w-8 h-8" aria-hidden="true" />
           </div>
@@ -447,7 +464,7 @@ export default function BelanjaClient({ initialItems }: BelanjaClientProps) {
             <span>{language === 'en' ? 'Explore Recipe Scrolls' : 'Jelajahi Gulungan Resep'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
-        </div>
+        </Reveal>
       )}
     </div>
   );

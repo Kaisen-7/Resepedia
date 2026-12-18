@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { playTimerDoneSound } from '@/lib/utils/sound-effects';
 
 interface TimerContextType {
   isOpen: boolean;
@@ -30,47 +31,12 @@ export function TimerProvider({ children }: { children: React.ReactNode }) {
   const [recipeTitle, setRecipeTitle] = useState('Timer Dapur');
   const [isCompleted, setIsCompleted] = useState(false);
 
-  const audioContextRef = useRef<AudioContext | null>(null);
   const beepIntervalRef = useRef<number | null>(null);
 
+  // Bunyi selesai timer memakai palet SFX bersama: hanya berbunyi bila
+  // pengguna sudah mengaktifkan suara (default mati), volume terhormat.
   const playBeep = () => {
-    try {
-      if (!audioContextRef.current) {
-        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-        audioContextRef.current = new AudioCtx();
-      }
-      const ctx = audioContextRef.current;
-      if (ctx.state === 'suspended') {
-        ctx.resume();
-      }
-
-      // Cozy RPG Gamelan Pelog/Slendro Chime Arpeggio
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      const now = ctx.currentTime;
-
-      notes.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
-
-        const start = now + idx * 0.12;
-        const duration = 0.4;
-
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.25, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(start);
-        osc.stop(start + duration + 0.02);
-      });
-    } catch (e) {
-      console.warn('Web Audio API not supported or blocked:', e);
-    }
+    playTimerDoneSound();
   };
 
   const startBeeping = () => {

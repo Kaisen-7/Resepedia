@@ -13,6 +13,7 @@ import {
   Youtube,
   AlertCircle,
   CheckCircle2,
+  Loader2,
 } from 'lucide-react';
 import { Recipe } from '@/types';
 import { updateRecipeAction, deleteRecipeAction } from '@/actions/recipe.actions';
@@ -23,6 +24,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface EditRecipeClientProps {
   recipe: Recipe;
@@ -33,6 +35,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
   const { user } = useAuth();
   const toast = useToast();
   const { t, language } = useLanguage();
+  const reduceMotion = useReducedMotion();
 
   const [title, setTitle] = useState(recipe.title || '');
   const [description, setDescription] = useState(recipe.description || '');
@@ -280,7 +283,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Contoh: Rendang Sapi Asli Payakumbuh"
-                className="input-archive min-h-12 text-sm"
+                className="input-archive min-h-12 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                 required
               />
             </div>
@@ -295,7 +298,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Ceritakan cita rasa khas, keunikan rempah, atau latar belakang masakan ini..."
                 rows={3}
-                className="input-archive min-h-12 text-sm"
+                className="input-archive min-h-12 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                 required
               />
             </div>
@@ -318,7 +321,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 value={imageUrl}
                     onChange={(e) => setImageUrl(e.target.value)}
                     placeholder="Masukkan URL foto (https://...)"
-                    className="input-archive min-h-11 text-sm"
+                    className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                   />
                   <div className="flex items-center gap-2">
                     <label className="btn-secondary cursor-pointer text-sm px-4">
@@ -351,7 +354,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 value={youtubeUrl}
                   onChange={(e) => setYoutubeUrl(e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=..."
-                  className="input-archive pl-10 min-h-11 text-sm"
+                  className="input-archive pl-10 min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                 />
               </div>
             </div>
@@ -374,7 +377,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 id="edit-recipe-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
-                className="input-archive min-h-12 text-sm font-semibold"
+                className="input-archive min-h-12 text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               >
                 <option value="Main Course">Makanan Utama (Main Course)</option>
                 <option value="Appetizer">Hidangan Pembuka / Camilan</option>
@@ -391,7 +394,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 id="edit-recipe-region"
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="input-archive min-h-12 text-sm font-semibold"
+                className="input-archive min-h-12 text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               >
                 <option value="Sumatra">Sumatra (Minang, Batak, Aceh, Palembang)</option>
                 <option value="Jawa">Jawa (Sunda, Jawa Tengah, Jawa Timur, Betawi)</option>
@@ -411,7 +414,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 id="edit-recipe-difficulty"
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as any)}
-                className="input-archive min-h-12 text-sm font-semibold"
+                className="input-archive min-h-12 text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               >
                 <option value="Easy">★ Rank C (Mudah / Easy)</option>
                 <option value="Medium">★★ Rank B (Menengah / Medium)</option>
@@ -429,7 +432,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 value={prepTime}
                 onChange={(e) => setPrepTime(e.target.value)}
                 placeholder="15 Mnt"
-                className="input-archive min-h-11 text-sm"
+                className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               />
             </div>
 
@@ -443,7 +446,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 value={cookTime}
                 onChange={(e) => setCookTime(e.target.value)}
                 placeholder="30 Mnt"
-                className="input-archive min-h-11 text-sm"
+                className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               />
             </div>
 
@@ -457,7 +460,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 value={servings}
                 onChange={(e) => setServings(e.target.value)}
                 placeholder="4 Porsi"
-                className="input-archive min-h-11 text-sm"
+                className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               />
             </div>
           </div>
@@ -471,7 +474,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 setSpicy(!spicy);
               }}
               aria-pressed={spicy}
-              className={`px-4 min-h-11 py-2.5 rounded-full text-sm font-bold flex items-center gap-1.5 border transition-colors ${spicy
+              className={`pressable px-4 min-h-11 py-2.5 rounded-full text-sm font-bold flex items-center gap-1.5 border transition-[color,background-color,border-color,transform] duration-150 ease-out ${spicy
                   ? 'bg-[#B83B2B] text-white border-transparent shadow-soft'
                   : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-outline'
                 }`}
@@ -498,7 +501,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
             <button
               type="button"
               onClick={handleAddIngredient}
-              className="min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity"
+              className="pressable min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-[opacity,transform] duration-150 ease-out"
             >
               <Plus className="w-3.5 h-3.5" /> Tambah Bahan
             </button>
@@ -521,7 +524,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                     }}
                     aria-label={`Nama bahan ${idx + 1}`}
                     placeholder="Nama bahan (Daging Sapi, Santan...)"
-                    className="input-archive min-h-11 text-sm"
+                    className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                   />
                   <button
                     type="button"
@@ -545,7 +548,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                       }}
                       aria-label={`Takaran bahan ${idx + 1}`}
                       placeholder="Takaran (500 gr...)"
-                      className="input-archive min-h-11 text-sm font-mono"
+                      className="input-archive min-h-11 text-sm font-mono transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                     />
                   </div>
                   <div className="sm:col-span-3">
@@ -559,7 +562,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                       }}
                       aria-label={`Keterangan bahan ${idx + 1} (opsional)`}
                       placeholder="Keterangan (opsional)"
-                      className="input-archive min-h-11 text-sm"
+                      className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                     />
                   </div>
                 </div>
@@ -592,7 +595,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
             <button
               type="button"
               onClick={handleAddInstruction}
-              className="min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity"
+              className="pressable min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-[opacity,transform] duration-150 ease-out"
             >
               <Plus className="w-3.5 h-3.5" /> Tambah Langkah
             </button>
@@ -619,7 +622,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                       }}
                       aria-label={`Judul langkah ${idx + 1}`}
                       placeholder={`Judul langkah (misal: Menumis Bumbu)`}
-                      className="input-archive min-h-11 text-sm font-semibold"
+                      className="input-archive min-h-11 text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                     />
                   </div>
                   <button
@@ -642,7 +645,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                   aria-label={`Detail langkah ${idx + 1}`}
                   placeholder="Jelaskan detail tindakan pada langkah ini (masukkan durasi misal: 'tumis selama 5 menit' untuk mengaktifkan timer otomatis)..."
                   rows={2}
-                  className="input-archive min-h-11 text-sm"
+                  className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                 />
               </div>
             ))}
@@ -662,7 +665,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
             <button
               type="button"
               onClick={handleAddVariation}
-              className="min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-opacity"
+              className="pressable min-h-11 px-4 py-2.5 rounded-full bg-secondary text-on-secondary text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:opacity-90 transition-[opacity,transform] duration-150 ease-out"
             >
               <Plus className="w-3.5 h-3.5" /> Tambah Tips
             </button>
@@ -686,7 +689,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                       }}
                       aria-label={`Judul tips ${idx + 1}`}
                       placeholder="Judul Tips (misal: Versi Rendah Lemak)"
-                      className="input-archive min-h-11 text-sm font-semibold"
+                      className="input-archive min-h-11 text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                     />
                     <button
                       type="button"
@@ -706,7 +709,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                     aria-label={`Penjelasan tips ${idx + 1}`}
                     placeholder="Penjelasan tips modifikasi..."
                     rows={2}
-                    className="input-archive min-h-11 text-sm"
+                    className="input-archive min-h-11 text-sm transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
                   />
                 </div>
               ))}
@@ -718,7 +721,11 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
 
         {/* Submit Bar */}
         {formMessage && (
-          <div
+          <motion.div
+            key={`${formMessage.type}-${formMessage.text}`}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
             role={formMessage.type === 'error' ? 'alert' : 'status'}
             className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm font-semibold ${
               formMessage.type === 'error'
@@ -732,7 +739,7 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
               <CheckCircle2 className="w-5 h-5 shrink-0 text-secondary" aria-hidden="true" />
             )}
             <span>{formMessage.text}</span>
-          </div>
+          </motion.div>
         )}
 
         <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-4 z-20 card-archive bg-surface-container-low/95 backdrop-blur-md p-3 flex items-center justify-between gap-3">
@@ -747,10 +754,17 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
           <button
             type="submit"
             disabled={isSubmitting}
+            aria-busy={isSubmitting}
             onClick={() => playClickSound()}
-            className="btn-primary flex-1 sm:flex-initial min-h-12 px-4 sm:px-8 text-sm disabled:opacity-50"
+            className="btn-primary flex-1 sm:flex-initial min-h-12 px-4 sm:px-8 text-sm transition-opacity duration-150 disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
+            {isSubmitting ? (
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            ) : formMessage?.type === 'success' ? (
+              <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Save className="w-4 h-4" />
+            )}
             <span>{isSubmitting ? 'Menyimpan Perubahan...' : 'Simpan Perubahan'}</span>
           </button>
         </div>
@@ -758,8 +772,21 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="card-archive w-full max-w-[min(28rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto p-5 sm:p-6 space-y-4" role="alertdialog" aria-modal="true" aria-label="Hapus resep ini">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.28, ease: 'easeOut' }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-black/60 backdrop-blur-sm"
+        >
+          <motion.div
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.28, ease: 'easeOut' }}
+            className="card-archive w-full max-w-[min(28rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto p-5 sm:p-6 space-y-4"
+            role="alertdialog"
+            aria-modal="true"
+            aria-label="Hapus resep ini"
+          >
             <div className="w-12 h-12 rounded-full bg-primary-fixed text-[#B83B2B] dark:text-[#F0937F] flex items-center justify-center">
               <AlertCircle className="w-6 h-6" />
             </div>
@@ -789,12 +816,16 @@ export default function EditRecipeClient({ recipe }: EditRecipeClientProps) {
                 disabled={isDeleting}
                 className="px-5 min-h-12 py-2.5 rounded-full text-sm font-bold bg-[#B83B2B] hover:bg-[#9C2F21] text-white transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                {isDeleting ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Trash2 className="w-3.5 h-3.5" />
+                )}
                 <span>{isDeleting ? 'Menghapus...' : 'Ya, Hapus Resep'}</span>
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
     </div>
   );

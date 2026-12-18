@@ -139,7 +139,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-12 py-3 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] hover:bg-[#A64422] active:shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-x-0.5 active:translate-y-0.5 transition-all disabled:opacity-60"
+            className="w-full min-h-12 py-3 rounded-xl bg-[#C85A32] text-white text-sm font-black border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] hover:bg-[#A64422] active:shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-x-0.5 active:translate-y-0.5 transition-[background-color,transform,box-shadow,opacity] duration-200 disabled:opacity-60"
           >
             {loading ? 'Memeriksa…' : 'Masuk ke Admin'}
           </button>

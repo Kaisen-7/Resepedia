@@ -44,6 +44,8 @@ import {
 import { findSpiceByIngredientName } from '@/lib/data/spice-almanac';
 import { playClickSound, playChimeSound } from '@/lib/utils/sound-effects';
 import { getYouTubeEmbedInfo } from '@/lib/utils/youtube';
+import { motion, useReducedMotion } from 'motion/react';
+import Reveal from '@/components/motion/Reveal';
 
 // next/image hanya untuk host yang terdaftar di next.config remotePatterns;
 // URL gambar bebas dari pengguna tetap memakai <img> agar tidak error.
@@ -109,6 +111,11 @@ export default function RecipeDetailClient({
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
   const [recipeState, setRecipeState] = useState(recipe);
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
+  const reduceMotion = useReducedMotion();
+  // Konfirmasi visual sesaat tombol belanja (ikon/teks berubah sebentar);
+  // alur tambah ke daftar belanja tidak berubah.
+  const [justAddedIdx, setJustAddedIdx] = useState<number | null>(null);
+  const [justAddedAll, setJustAddedAll] = useState(false);
 
   const isOwner = Boolean(user && user.uid === recipe.authorId);
   const hasReviews =
@@ -193,6 +200,8 @@ export default function RecipeDetailClient({
         const scaledDetail = scaleQuantity(ing.detail, multiplier);
         await addShoppingItem(ing.name, scaledDetail, recipe.title, user?.uid);
       }
+      setJustAddedAll(true);
+      window.setTimeout(() => setJustAddedAll(false), 1600);
       toast.success(
         language === 'en'
           ? `Added ${recipe.ingredients.length} items to shopping list!`
@@ -207,11 +216,18 @@ export default function RecipeDetailClient({
     }
   };
 
-  const handleAddSingleIngredient = async (name: string, detail: string) => {
+  const handleAddSingleIngredient = async (name: string, detail: string, idx?: number) => {
     playClickSound();
     try {
       const scaledDetail = scaleQuantity(detail, multiplier);
       await addShoppingItem(name, scaledDetail, recipe.title, user?.uid);
+      if (idx !== undefined) {
+        setJustAddedIdx(idx);
+        window.setTimeout(
+          () => setJustAddedIdx((prev) => (prev === idx ? null : prev)),
+          1600
+        );
+      }
       toast.success(
         language === 'en'
           ? `Added ${name} to shopping list`
@@ -336,7 +352,7 @@ export default function RecipeDetailClient({
     recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c';
   const metaItemClass = 'inline-flex items-center gap-1.5';
   const iconButtonClass =
-    'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition-colors hover:border-outline hover:text-primary';
+    'pressable grid h-11 w-11 shrink-0 place-items-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant transition-[color,border-color,transform] duration-150 ease-out hover:border-outline hover:text-primary';
 
   return (
     <div className="container-archive space-y-8 pb-28 pt-4 sm:space-y-10 sm:pt-8 md:pb-16">
@@ -345,7 +361,7 @@ export default function RecipeDetailClient({
         <Link
           href="/eksplorasi"
           onClick={() => playClickSound()}
-          className="-ml-2 inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-bold text-on-surface-variant transition-colors hover:text-primary"
+          className="pressable -ml-2 inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-bold text-on-surface-variant transition-[color,transform] duration-150 ease-out hover:text-primary"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden /> {t('Kembali ke Katalog')}
         </Link>
@@ -480,7 +496,15 @@ export default function RecipeDetailClient({
               isSaved ? 'border-primary bg-primary-fixed text-primary' : ''
             }`}
           >
-            <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} aria-hidden />
+            <motion.span
+              key={isSaved ? 'saved' : 'unsaved'}
+              className="grid place-items-center"
+              initial={reduceMotion ? false : { scale: 0.7 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
+              <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} aria-hidden />
+            </motion.span>
             {isSaved
               ? language === 'en'
                 ? 'Saved'
@@ -516,7 +540,7 @@ export default function RecipeDetailClient({
                 recipeTitle: recipe.title,
               });
             }}
-            className="inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-semibold text-on-surface-variant transition-colors hover:text-error"
+            className="pressable inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-semibold text-on-surface-variant transition-[color,transform] duration-150 ease-out hover:text-error"
             title={language === 'en' ? 'Report this recipe' : 'Laporkan resep ini'}
           >
             <Flag className="h-4 w-4" aria-hidden />
@@ -609,22 +633,29 @@ export default function RecipeDetailClient({
                     }
                     className="-ml-2 grid h-11 w-11 shrink-0 place-items-center"
                   >
-                    <span
-                      className={`grid h-6 w-6 place-items-center rounded-md border-2 transition-colors ${
+                    <motion.span
+                      className={`grid h-6 w-6 place-items-center rounded-md border-2 transition-[color,background-color,border-color] duration-150 ease-out ${
                         isPrepared
                           ? 'border-secondary bg-secondary text-on-secondary'
                           : 'border-outline bg-surface-container-lowest text-transparent'
                       }`}
+                      initial={false}
+                      animate={
+                        reduceMotion
+                          ? { scale: 1 }
+                          : { scale: isPrepared ? [1, 1.28, 1] : 1 }
+                      }
+                      transition={{ duration: 0.22, ease: 'easeOut' }}
                     >
                       <Check className="h-4 w-4 stroke-3" aria-hidden />
-                    </span>
+                    </motion.span>
                   </button>
 
                   <div className="min-w-0 flex-1 py-2">
                     <button
                       type="button"
                       onClick={() => handleToggleIngredientPrepared(idx)}
-                      className={`inline-flex min-h-11 items-center text-left text-sm font-semibold leading-snug text-on-surface sm:text-[15px] ${
+                      className={`inline-flex min-h-11 items-center text-left text-sm font-semibold leading-snug text-on-surface transition-opacity duration-200 ease-out sm:text-[15px] ${
                         isPrepared ? 'line-through opacity-60' : ''
                       }`}
                     >
@@ -639,7 +670,7 @@ export default function RecipeDetailClient({
                       <button
                         type="button"
                         onClick={() => handleOpenAlmanacForIngredient(ing.name, matchedSpice.id)}
-                        className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant px-3 text-xs font-bold text-accent transition-colors hover:border-accent"
+                        className="pressable mt-1 inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant px-3 text-xs font-bold text-accent transition-[color,border-color,transform] duration-150 ease-out hover:border-accent"
                         title={language === 'en' ? 'Inspect Spice Substitute' : 'Cek Pengganti Rempah'}
                       >
                         <Search className="h-3 w-3" aria-hidden />
@@ -653,8 +684,10 @@ export default function RecipeDetailClient({
                   </span>
                   <button
                     type="button"
-                    onClick={() => handleAddSingleIngredient(ing.name, ing.detail)}
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-outline transition-colors hover:text-primary"
+                    onClick={() => handleAddSingleIngredient(ing.name, ing.detail, idx)}
+                    className={`pressable grid h-11 w-11 shrink-0 place-items-center rounded-full transition-[color,transform] duration-150 ease-out ${
+                      justAddedIdx === idx ? 'text-secondary' : 'text-outline hover:text-primary'
+                    }`}
                     title={language === 'en' ? 'Add to shopping basket' : 'Tambah ke bakul belanja'}
                     aria-label={
                       language === 'en'
@@ -662,16 +695,49 @@ export default function RecipeDetailClient({
                         : `Tambah ${ing.name} ke daftar belanja`
                     }
                   >
-                    <ShoppingBag className="h-4 w-4" aria-hidden />
+                    <motion.span
+                      key={justAddedIdx === idx ? 'added' : 'add'}
+                      className="grid place-items-center"
+                      initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.18, ease: 'easeOut' }}
+                    >
+                      {justAddedIdx === idx ? (
+                        <Check className="h-4 w-4 stroke-3" aria-hidden />
+                      ) : (
+                        <ShoppingBag className="h-4 w-4" aria-hidden />
+                      )}
+                    </motion.span>
                   </button>
                 </li>
               );
             })}
           </ul>
 
-          <button onClick={handleAddAllIngredientsToShopping} className="btn-secondary w-full text-sm">
-            <ShoppingBag className="h-4 w-4 text-primary" aria-hidden />
-            {t('Masukkan Semua ke Daftar Belanja')}
+          <button
+            onClick={handleAddAllIngredientsToShopping}
+            className={`btn-secondary w-full text-sm ${
+              justAddedAll ? 'border-secondary bg-secondary-fixed text-secondary' : ''
+            }`}
+          >
+            <motion.span
+              key={justAddedAll ? 'added-all' : 'add-all'}
+              className="grid place-items-center"
+              initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+            >
+              {justAddedAll ? (
+                <Check className="h-4 w-4 stroke-3" aria-hidden />
+              ) : (
+                <ShoppingBag className="h-4 w-4 text-primary" aria-hidden />
+              )}
+            </motion.span>
+            {justAddedAll
+              ? language === 'en'
+                ? 'Added to shopping list'
+                : 'Ditambahkan ke daftar belanja'
+              : t('Masukkan Semua ke Daftar Belanja')}
           </button>
         </aside>
 
@@ -703,7 +769,7 @@ export default function RecipeDetailClient({
                   aria-valuemax={100}
                 >
                   <div
-                    className="h-full rounded-full bg-secondary transition-all duration-300"
+                    className="h-full rounded-full bg-secondary transition-[width] duration-300 ease-out"
                     style={{ width: `${questProgress}%` }}
                   />
                 </div>
@@ -720,20 +786,24 @@ export default function RecipeDetailClient({
                   <li key={idx} className="grid grid-cols-[2.75rem_1fr] gap-3 py-6 sm:gap-5">
                     <span
                       aria-hidden
-                      className={`font-display text-4xl font-extrabold leading-none ${
+                      className={`font-display text-4xl font-extrabold leading-none transition-colors duration-200 ${
                         isStepDone ? 'text-secondary' : 'text-primary-bright'
                       }`}
                     >
                       {idx + 1}
                     </span>
-                    <div className="min-w-0 max-w-[65ch]">
+                    <Reveal
+                      variant="rise"
+                      delay={Math.min(idx, 5) * 40}
+                      className="min-w-0 max-w-[65ch]"
+                    >
                       {step.title && (
                         <h3 className="font-display text-lg font-bold leading-snug text-on-surface">
                           {step.title}
                         </h3>
                       )}
                       <p
-                        className={`mt-1.5 text-[15px] leading-8 text-on-surface-variant sm:text-base ${
+                        className={`mt-1.5 text-[15px] leading-8 text-on-surface-variant transition-opacity duration-200 ease-out sm:text-base ${
                           isStepDone ? 'opacity-70' : ''
                         }`}
                       >
@@ -749,7 +819,7 @@ export default function RecipeDetailClient({
                                 `${recipe.title} (${language === 'en' ? 'Step' : 'Tahap'} ${idx + 1})`
                               );
                             }}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3.5 text-xs font-bold text-primary transition-colors hover:border-primary"
+                            className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3.5 text-xs font-bold text-primary transition-[color,border-color,transform] duration-150 ease-out hover:border-primary"
                             title={language === 'en' ? 'Start timer for this step' : 'Nyalakan timer untuk langkah ini'}
                           >
                             <Bell className="h-3.5 w-3.5" aria-hidden /> {stepMinutes}{' '}
@@ -759,7 +829,7 @@ export default function RecipeDetailClient({
                         <button
                           onClick={() => handleToggleStepCompleted(idx)}
                           aria-pressed={isStepDone}
-                          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors ${
+                          className={`pressable inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-[color,background-color,border-color,transform] duration-150 ease-out ${
                             isStepDone
                               ? 'border-secondary bg-secondary text-on-secondary'
                               : 'border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary'
@@ -776,7 +846,7 @@ export default function RecipeDetailClient({
                             : 'Tandai selesai'}
                         </button>
                       </div>
-                    </div>
+                    </Reveal>
                   </li>
                 );
               })}
@@ -936,7 +1006,7 @@ export default function RecipeDetailClient({
                       }}
                       onMouseEnter={() => setHoverRating(star)}
                       onMouseLeave={() => setHoverRating(0)}
-                      className="grid h-11 w-11 place-items-center transition-transform hover:scale-110"
+                      className="grid h-11 w-11 place-items-center transition-transform duration-100 ease-out hover:scale-110 active:scale-95"
                       title={`${language === 'en' ? 'Rate' : 'Beri Bintang'} ${star}`}
                       aria-label={`${language === 'en' ? 'Rate' : 'Beri Bintang'} ${star}`}
                     >

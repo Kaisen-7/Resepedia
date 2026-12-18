@@ -11,6 +11,8 @@ import { getMyLocalRecipes } from '@/lib/utils/recipe-storage';
 import { collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase/client';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import { motion, useReducedMotion } from 'motion/react';
+import Reveal from '@/components/motion/Reveal';
 
 interface KoleksiClientProps {
   allRecipes: Recipe[];
@@ -26,6 +28,7 @@ export default function KoleksiClient({
   const { user, signInWithGoogle, savedRecipeIds: authSavedRecipeIds } = useAuth();
   const { t, language } = useLanguage();
   const [activeTab, setActiveTab] = useState<'saved' | 'my-recipes'>('saved');
+  const reduceMotion = useReducedMotion();
   const [localMyRecipes, setLocalMyRecipes] = useState<Recipe[]>([]);
   const [cloudAuthoredRecipes, setCloudAuthoredRecipes] = useState<Recipe[]>([]);
 
@@ -120,7 +123,7 @@ export default function KoleksiClient({
             setActiveTab('saved');
           }}
           aria-pressed={activeTab === 'saved'}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
+          className={`pressable flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-bold transition-[color,background-color,transform] duration-150 ease-out whitespace-nowrap shrink-0 ${
             activeTab === 'saved'
               ? 'bg-primary text-on-primary shadow-soft'
               : 'text-on-surface-variant hover:text-on-surface'
@@ -138,7 +141,7 @@ export default function KoleksiClient({
             setActiveTab('my-recipes');
           }}
           aria-pressed={activeTab === 'my-recipes'}
-          className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
+          className={`pressable flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-3 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-bold transition-[color,background-color,transform] duration-150 ease-out whitespace-nowrap shrink-0 ${
             activeTab === 'my-recipes'
               ? 'bg-primary text-on-primary shadow-soft'
               : 'text-on-surface-variant hover:text-on-surface'
@@ -155,13 +158,28 @@ export default function KoleksiClient({
       {activeTab === 'saved' ? (
         <div>
           {savedRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-              {savedRecipes.map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} isSaved={true} />
+            <div
+              key="saved"
+              className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"
+            >
+              {savedRecipes.map((recipe, idx) => (
+                <motion.div
+                  key={recipe.id}
+                  className="h-full"
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.22,
+                    ease: 'easeOut',
+                    delay: reduceMotion ? 0 : Math.min(idx, 5) * 0.04,
+                  }}
+                >
+                  <RecipeCard recipe={recipe} isSaved={true} />
+                </motion.div>
               ))}
             </div>
           ) : (
-            <div className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
+            <Reveal variant="rise" className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
               <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center mx-auto">
                 <Bookmark className="w-8 h-8" />
               </div>
@@ -178,7 +196,7 @@ export default function KoleksiClient({
               >
                 {t('Jelajahi Resep Sekarang')} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            </div>
+            </Reveal>
           )}
         </div>
       ) : (
@@ -207,18 +225,32 @@ export default function KoleksiClient({
               </button>
             </div>
           ) : myRecipes.length > 0 ? (
-            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-              {myRecipes.map((recipe) => (
-                <RecipeCard
+            <div
+              key="my-recipes"
+              className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"
+            >
+              {myRecipes.map((recipe, idx) => (
+                <motion.div
                   key={recipe.id}
-                  recipe={recipe}
-                  isSaved={activeSavedIds.includes(recipe.id)}
-                  canEdit={true}
-                />
+                  className="h-full"
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.22,
+                    ease: 'easeOut',
+                    delay: reduceMotion ? 0 : Math.min(idx, 5) * 0.04,
+                  }}
+                >
+                  <RecipeCard
+                    recipe={recipe}
+                    isSaved={activeSavedIds.includes(recipe.id)}
+                    canEdit={true}
+                  />
+                </motion.div>
               ))}
             </div>
           ) : (
-            <div className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
+            <Reveal variant="rise" className="card-archive border-dashed text-center px-6 py-14 sm:py-20 space-y-4">
               <div className="w-16 h-16 rounded-full bg-surface-container text-primary flex items-center justify-center mx-auto">
                 <ChefHat className="w-8 h-8" />
               </div>
@@ -235,7 +267,7 @@ export default function KoleksiClient({
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" /> {t('Tulis Resep Baru')}
               </Link>
-            </div>
+            </Reveal>
           )}
         </div>
       )}

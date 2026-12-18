@@ -8,6 +8,7 @@ import RecipeCard from '@/components/recipe/RecipeCard';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { playClickSound } from '@/lib/utils/sound-effects';
 import type { RegionSummary } from '@/lib/utils/recipe-discovery';
+import Reveal from '@/components/motion/Reveal';
 
 interface DaerahClientProps {
   regionName: string;
@@ -39,13 +40,14 @@ export default function DaerahClient({
           {language === 'en' ? 'Back to Explore' : 'Kembali ke Eksplorasi'}
         </Link>
 
-        <div className="archive-rule mt-8" aria-hidden />
+        <Reveal variant="line" aria-hidden="true" className="archive-rule mt-8" />
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <p className="archive-kicker">
             {language === 'en' ? 'Regional Archive' : 'Arsip Daerah'}
           </p>
-          <span className="stamp-label text-primary">{displayName}</span>
+          <span className="stamp-label stamp-settle text-primary">{displayName}</span>
         </div>
+        <Reveal>
         <h1 className="type-h2 mt-3 text-on-surface">
           {language === 'en'
             ? `Recipes from ${displayName}`
@@ -65,21 +67,23 @@ export default function DaerahClient({
             </>
           )}
         </p>
+        </Reveal>
       </header>
 
       {/* Grid resep daerah — ritme sama dengan Eksplorasi */}
       {recipes.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-          {recipes.map((recipe) => (
-            <RecipeCard
-              key={recipe.id}
-              recipe={recipe}
-              isSaved={savedRecipeIds.includes(recipe.id)}
-            />
+          {recipes.map((recipe, i) => (
+            <Reveal key={recipe.id} delay={i < 6 ? i * 60 : 0} className="h-full">
+              <RecipeCard
+                recipe={recipe}
+                isSaved={savedRecipeIds.includes(recipe.id)}
+              />
+            </Reveal>
           ))}
         </div>
       ) : (
-        <div className="card-archive border-dashed px-6 py-16 text-center sm:py-20">
+        <Reveal className="card-archive border-dashed px-6 py-16 text-center sm:py-20">
           <p className="archive-kicker">
             {language === 'en' ? 'Archive · Empty shelf' : 'Arsip · Rak kosong'}
           </p>
@@ -100,7 +104,7 @@ export default function DaerahClient({
           >
             {language === 'en' ? 'Explore All Recipes' : 'Eksplorasi Semua Resep'}
           </Link>
-        </div>
+        </Reveal>
       )}
 
       {/* Daerah lain */}
@@ -118,7 +122,7 @@ export default function DaerahClient({
               key={region.slug}
               href={`/daerah/${region.slug}`}
               onClick={() => playClickSound()}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+              className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface-variant hover:border-primary hover:text-primary"
             >
               {language === 'en' && region.name === 'Jawa' ? 'Java' : region.name}
               <span className="font-mono text-[11px] text-outline">({region.count})</span>

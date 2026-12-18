@@ -6,10 +6,12 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Home, Compass, Feather, ShoppingBag, BookOpen } from 'lucide-react';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import { motion, useReducedMotion } from 'motion/react';
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion();
 
   const tabs = [
     {
@@ -56,12 +58,12 @@ export default function MobileBottomNav() {
                 href={tab.href}
                 onClick={() => playClickSound()}
                 aria-current={isActive ? 'page' : undefined}
-                className="group -mt-5 flex min-h-14 min-w-0 flex-1 flex-col items-center justify-start rounded-xl"
+                className="pressable group -mt-5 flex min-h-14 min-w-0 flex-1 flex-col items-center justify-start rounded-xl"
                 title="Tulis Resep Masakan Baru"
                 aria-label={tab.label}
               >
                 {/* Tombol primer: satu-satunya hard shadow di nav bawah */}
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-wood-900 bg-primary text-on-primary shadow-[3px_3px_0_0_var(--color-wood-900)] ring-4 ring-surface transition-transform group-active:translate-y-0.5">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-wood-900 bg-primary text-on-primary shadow-[3px_3px_0_0_var(--color-wood-900)] ring-4 ring-surface transition-transform duration-100 ease-out group-active:translate-y-0.5">
                   <Feather className="h-5 w-5 stroke-[2.5]" />
                 </span>
                 <span className="mt-1 text-[11px] font-bold leading-tight tracking-tight text-primary">
@@ -80,20 +82,30 @@ export default function MobileBottomNav() {
               onClick={() => playClickSound()}
               aria-label={tab.label}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center rounded-xl px-1 py-1.5 transition-colors active:scale-95 ${
+              className={`pressable relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center rounded-xl px-1 py-1.5 transition-[color,transform] duration-150 ease-out ${
                 isActive
                   ? 'font-bold text-primary'
                   : 'font-semibold text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              {/* Indikator aktif: garis terracotta di tepi atas */}
-              <span
-                aria-hidden="true"
-                className={`absolute -top-1 h-0.5 w-8 rounded-full bg-primary transition-opacity ${
-                  isActive ? 'opacity-100' : 'opacity-0'
+              {/* Indikator aktif: garis terracotta yang bergeser antar tab */}
+              {isActive && (
+                <motion.span
+                  layoutId="mobile-nav-indicator"
+                  aria-hidden="true"
+                  className="absolute -top-1 h-0.5 w-8 rounded-full bg-primary"
+                  transition={
+                    reduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.25, ease: 'easeOut' }
+                  }
+                />
+              )}
+              <Icon
+                className={`h-5 w-5 transition-transform duration-150 ease-out ${
+                  isActive ? 'scale-110 stroke-[2.5]' : 'stroke-2'
                 }`}
               />
-              <Icon className={`h-5 w-5 ${isActive ? 'stroke-[2.5]' : 'stroke-2'}`} />
               <span className="mt-0.5 max-w-full truncate text-[11px] leading-tight tracking-tight">
                 {tab.label}
               </span>

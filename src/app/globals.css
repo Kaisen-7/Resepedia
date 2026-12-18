@@ -72,6 +72,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  /* Token gerak bersama Arsip Dapur Nusantara.
+     feedback: respons sentuh/klik; control: hover & kontrol;
+     panel: panel/stempel; reveal: kemunculan editorial sekali jalan. */
+  :root {
+    --motion-feedback: 120ms;
+    --motion-control: 200ms;
+    --motion-panel: 280ms;
+    --motion-reveal: 550ms;
+    --ease-out-archive: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-archive: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+    --ease-inout-archive: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
   .dark {
     --color-primary: #E8845F;
     --color-primary-bright: #E26E45;
@@ -246,12 +259,14 @@
     border: 1px solid color-mix(in srgb, var(--color-wood-700) 28%, transparent);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-soft);
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    transition: transform var(--motion-control) var(--ease-out-archive), box-shadow var(--motion-control) var(--ease-out-archive), border-color var(--motion-control) var(--ease-out-archive);
   }
-  .card-archive-interactive:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lift);
-    border-color: color-mix(in srgb, var(--color-wood-700) 55%, transparent);
+  @media (hover: hover) {
+    .card-archive-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
+      border-color: color-mix(in srgb, var(--color-wood-700) 55%, transparent);
+    }
   }
   .card-archive-interactive:active { transform: translateY(-1px); }
 
@@ -269,7 +284,7 @@
     border: 1.5px solid var(--color-wood-900);
     box-shadow: 3px 3px 0 0 var(--color-wood-900);
     font-weight: 700;
-    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    transition: transform var(--motion-feedback) var(--ease-out-archive), box-shadow var(--motion-feedback) var(--ease-out-archive), background-color var(--motion-control) var(--ease-out-archive);
   }
   .btn-primary:hover {
     background-color: var(--color-primary-container);
@@ -292,7 +307,7 @@
     color: var(--color-on-surface);
     border: 1.5px solid color-mix(in srgb, var(--color-wood-700) 55%, transparent);
     font-weight: 700;
-    transition: border-color 140ms ease, background-color 140ms ease;
+    transition: border-color var(--motion-control) var(--ease-out-archive), background-color var(--motion-control) var(--ease-out-archive);
   }
   .btn-secondary:hover {
     border-color: var(--color-wood-900);
@@ -308,7 +323,7 @@
     background-color: var(--color-surface-container-lowest);
     color: var(--color-on-surface);
     padding: 0.625rem 0.875rem;
-    transition: border-color 140ms ease, box-shadow 140ms ease;
+    transition: border-color var(--motion-control) var(--ease-out-archive), box-shadow var(--motion-control) var(--ease-out-archive);
   }
   .dark .input-archive { background-color: var(--color-surface-container-low); }
   .input-archive:focus {
@@ -329,11 +344,13 @@
     border: 1px solid color-mix(in srgb, var(--color-wood-700) 28%, transparent);
     box-shadow: var(--shadow-soft);
     border-radius: var(--radius-lg);
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    transition: transform var(--motion-control) var(--ease-out-archive), box-shadow var(--motion-control) var(--ease-out-archive);
   }
-  .rpg-card-interactive:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lift);
+  @media (hover: hover) {
+    .rpg-card-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
+    }
   }
   .rpg-card-interactive:active { transform: translateY(-1px); }
   .rpg-button-primary {
@@ -342,7 +359,7 @@
     border: 1.5px solid var(--color-wood-900);
     box-shadow: 3px 3px 0 0 var(--color-wood-900);
     font-weight: 700;
-    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    transition: transform var(--motion-feedback) var(--ease-out-archive), box-shadow var(--motion-feedback) var(--ease-out-archive), background-color var(--motion-control) var(--ease-out-archive);
   }
   .rpg-button-primary:hover { background-color: var(--color-primary-container); }
   .rpg-button-primary:active {
@@ -354,13 +371,127 @@
     color: var(--color-on-surface);
     border: 1.5px solid color-mix(in srgb, var(--color-wood-700) 55%, transparent);
     font-weight: 700;
-    transition: border-color 140ms ease, background-color 140ms ease;
+    transition: border-color var(--motion-control) var(--ease-out-archive), background-color var(--motion-control) var(--ease-out-archive);
   }
   .rpg-button-secondary:hover { border-color: var(--color-wood-900); }
   .rpg-slot {
     background-color: var(--color-surface-container-low);
     border: 1px solid color-mix(in srgb, var(--color-wood-700) 30%, transparent);
     border-radius: var(--radius-md);
+  }
+
+  /*
+    Fondasi gerak editorial — hanya transform/opacity, sekali jalan.
+    Keadaan awal .reveal HANYA berlaku bila html.js-reveal (ditambahkan
+    komponen Reveal saat JS berjalan): tanpa JS konten selalu tampil.
+  */
+  html.js-reveal .reveal {
+    transition:
+      opacity var(--motion-reveal) var(--ease-out-archive),
+      transform var(--motion-reveal) var(--ease-out-archive);
+  }
+  html.js-reveal .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  html.js-reveal .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Garis arsip menggambar dari kiri (pasangan .archive-rule) */
+  .reveal-line { transform-origin: left center; }
+  html.js-reveal .reveal-line:not(.is-in) {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  html.js-reveal .reveal-line.is-in { transform: scaleX(1); }
+  /* Stempel daerah menempel sekali; sudut akhir bisa diatur --stamp-rest-rotate */
+  html.js-reveal .reveal-stamp:not(.is-in) {
+    opacity: 0;
+    transform: rotate(-6deg) scale(1.15);
+  }
+  html.js-reveal .reveal-stamp.is-in {
+    opacity: 1;
+    transform: rotate(var(--stamp-rest-rotate, 0deg)) scale(1);
+  }
+  /* Versi animasi CSS (hero/di atas lipatan, tanpa menunggu JS) */
+  .stamp-settle {
+    animation: stamp-settle var(--motion-panel) var(--ease-out-archive) both;
+  }
+  /* Hero beranda: baris headline naik bertahap, teks terbaca sejak awal
+     (opacity mulai 0.35, bukan 0; total gerak <= 600ms dengan delay baris). */
+  .hero-line {
+    display: block;
+    animation: hero-line-rise 520ms var(--ease-out-archive) both;
+  }
+  .hero-rule-draw {
+    transform-origin: left center;
+    animation: hero-rule-draw var(--motion-reveal) var(--ease-out-archive) both;
+  }
+
+  /* Umpan balik tekan; transisi warna disertakan agar aman digabung
+     dengan chip/tombol yang sebelumnya memakai transition-colors. */
+  .pressable {
+    transition:
+      transform var(--motion-feedback) var(--ease-out-archive),
+      box-shadow var(--motion-control) var(--ease-out-archive),
+      border-color var(--motion-control) var(--ease-out-archive),
+      background-color var(--motion-control) var(--ease-out-archive),
+      color var(--motion-control) var(--ease-out-archive);
+  }
+  .pressable:active { transform: scale(0.97); }
+
+  /* Kartu terangkat hanya pada perangkat yang benar-benar bisa hover */
+  .card-lift {
+    transition:
+      transform var(--motion-control) var(--ease-out-archive),
+      box-shadow var(--motion-control) var(--ease-out-archive),
+      border-color var(--motion-control) var(--ease-out-archive);
+  }
+  .card-lift-media {
+    transition: transform var(--motion-reveal) var(--ease-out-archive);
+  }
+  .stamp-tilt {
+    transition: transform var(--motion-control) var(--ease-out-archive);
+  }
+  /* Gabungan kartu terangkat + bisa ditekan (mis. kartu arsip hero):
+     transform mengikuti umpan balik tekan, bayangan tetap kontrol. */
+  .card-lift.pressable {
+    transition:
+      transform var(--motion-feedback) var(--ease-out-archive),
+      box-shadow var(--motion-control) var(--ease-out-archive),
+      border-color var(--motion-control) var(--ease-out-archive),
+      background-color var(--motion-control) var(--ease-out-archive),
+      color var(--motion-control) var(--ease-out-archive);
+  }
+  @media (hover: hover) {
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
+    }
+    .card-lift:hover .card-lift-media { transform: scale(1.04); }
+    .card-lift:hover .stamp-tilt { transform: rotate(-4deg) translateY(-1px); }
+  }
+
+  /* Skeleton arsip: kilau sangat halus, geser pelan via transform */
+  .skeleton-archive {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-surface-container);
+  }
+  .skeleton-archive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      color-mix(in srgb, var(--color-on-surface) 7%, transparent) 50%,
+      transparent 80%
+    );
+    opacity: 0.5;
+    transform: translateX(-100%);
+    animation: skeleton-archive-shimmer 1.8s var(--ease-inout-archive) infinite;
   }
 }
 /* Chef Rasa — animasi maskot & chat AI */
@@ -412,4 +543,39 @@
   .chef-rasa-wiggle-slow, .group:hover .chef-rasa-wiggle-hover,
   .chef-rasa-pop-in, .chef-rasa-typing-dot, .chef-rasa-shine,
   .chef-rasa-online { animation: none !important; }
+}
+
+/* Gerak editorial sekali jalan (transform/opacity saja) */
+@keyframes stamp-settle {
+  from { opacity: 0; transform: rotate(-6deg) scale(1.15); }
+  to { opacity: 1; transform: rotate(var(--stamp-rest-rotate, -1.5deg)) scale(1); }
+}
+@keyframes hero-line-rise {
+  from { opacity: 0.35; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes skeleton-archive-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* Reduced-motion: matikan reveal/stempel/shimmer/hero dan loop Chef Rasa;
+   konten selalu tampil pada keadaan akhir. */
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal,
+  html.js-reveal .reveal:not(.is-in),
+  html.js-reveal .reveal-line:not(.is-in),
+  html.js-reveal .reveal-stamp:not(.is-in) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .stamp-settle, .hero-line, .hero-rule-draw { animation: none !important; }
+  .skeleton-archive::after { animation: none !important; opacity: 0 !important; }
+  .pressable:active { transform: none !important; }
+  .card-lift:hover, .card-lift:hover .card-lift-media,
+  .card-lift:hover .stamp-tilt { transform: none !important; }
 }

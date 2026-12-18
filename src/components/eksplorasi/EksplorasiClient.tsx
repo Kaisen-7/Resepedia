@@ -9,6 +9,8 @@ import RecipeCard from '@/components/recipe/RecipeCard';
 import ContributorLeaderboard from '@/components/eksplorasi/ContributorLeaderboard';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { playClickSound } from '@/lib/utils/sound-effects';
+import { motion, useReducedMotion } from 'motion/react';
+import Reveal from '@/components/motion/Reveal';
 import {
   listRegions,
   matchesCookingTimeFilter,
@@ -25,6 +27,7 @@ export default function EksplorasiClient({
   savedRecipeIds,
 }: EksplorasiClientProps) {
   const { t, language } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const initialRegion = searchParams.get('region') || 'All';
@@ -127,7 +130,7 @@ export default function EksplorasiClient({
   };
 
   const chipClass = (active: boolean) =>
-    `inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+    `pressable inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-150 ease-out ${
       active
         ? 'border-primary bg-primary text-on-primary'
         : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-outline hover:text-on-surface'
@@ -135,7 +138,7 @@ export default function EksplorasiClient({
   const selectLabelClass =
     'font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant';
   const regionLinkClass =
-    'inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary';
+    'pressable inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface-variant transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-primary hover:text-primary';
 
   return (
     <div className="container-archive space-y-8 pb-28 pt-8 sm:space-y-10 sm:py-14 md:pb-16">
@@ -208,7 +211,7 @@ export default function EksplorasiClient({
                 setSpicyOnly(!spicyOnly);
               }}
               aria-pressed={spicyOnly}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`pressable inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-150 ease-out ${
                 spicyOnly
                   ? 'border-cabai-600 bg-cabai-600 text-white'
                   : 'border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-cabai-600 hover:text-cabai-600'
@@ -239,7 +242,7 @@ export default function EksplorasiClient({
                   playClickSound();
                   setSelectedCategory(e.target.value);
                 }}
-                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
+                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -260,7 +263,7 @@ export default function EksplorasiClient({
                   playClickSound();
                   setSelectedDifficulty(e.target.value);
                 }}
-                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
+                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               >
                 {difficulties.map((d) => (
                   <option key={d} value={d}>
@@ -282,7 +285,7 @@ export default function EksplorasiClient({
                   setSelectedTime(e.target.value as CookingTimeFilter);
                 }}
                 aria-label={language === 'en' ? 'Filter by total cooking time' : 'Filter berdasarkan waktu total memasak'}
-                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
+                className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
               >
                 {timeFilters.map((filter) => (
                   <option key={filter} value={filter}>
@@ -304,7 +307,7 @@ export default function EksplorasiClient({
                 playClickSound();
                 setSortBy(e.target.value as any);
               }}
-              className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold"
+              className="input-archive min-h-11 w-full min-w-0 max-w-full text-sm font-semibold transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary/35"
             >
               <option value="newest">{t('Terbaru')}</option>
               <option value="rating">{t('Rating Tertinggi')}</option>
@@ -370,17 +373,31 @@ export default function EksplorasiClient({
         </div>
 
         {filteredRecipes.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredRecipes.map((recipe) => (
-              <RecipeCard
+          <div
+            key={`${query}|${selectedRegion}|${selectedCategory}|${selectedDifficulty}|${spicyOnly}|${selectedTime}|${sortBy}`}
+            className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4"
+          >
+            {filteredRecipes.map((recipe, idx) => (
+              <motion.div
                 key={recipe.id}
-                recipe={recipe}
-                isSaved={savedRecipeIds.includes(recipe.id)}
-              />
+                className="h-full"
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.22,
+                  ease: 'easeOut',
+                  delay: reduceMotion ? 0 : Math.min(idx, 5) * 0.04,
+                }}
+              >
+                <RecipeCard
+                  recipe={recipe}
+                  isSaved={savedRecipeIds.includes(recipe.id)}
+                />
+              </motion.div>
             ))}
           </div>
         ) : (
-          <div className="card-archive border-dashed px-6 py-16 text-center sm:py-20">
+          <Reveal variant="rise" className="card-archive border-dashed px-6 py-16 text-center sm:py-20">
             <p className="archive-kicker">
               {language === 'en' ? 'Archive · No matches' : 'Arsip · Tidak ditemukan'}
             </p>
@@ -398,7 +415,7 @@ export default function EksplorasiClient({
               <FilterX className="h-4 w-4" aria-hidden />
               {language === 'en' ? 'Reset Filters' : 'Reset Filter'}
             </button>
-          </div>
+          </Reveal>
         )}
       </div>
     </div>

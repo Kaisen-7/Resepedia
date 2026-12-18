@@ -21,6 +21,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { playClickSound, playLevelUpFanfare } from '@/lib/utils/sound-effects';
 import { claimRecipeCooked } from '@/lib/utils/mastery-storage';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface HandsFreeCookModalProps {
   recipe: Recipe;
@@ -44,6 +45,14 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
   } | null>(null);
 
   const { startTimer } = useCookingTimer();
+  const reduceMotion = useReducedMotion();
+  // Animasi keluar lebih cepat (150ms) sebelum onClose benar-benar dipanggil.
+  const [closing, setClosing] = useState(false);
+  const requestClose = () => {
+    if (closing) return;
+    setClosing(true);
+    window.setTimeout(onClose, reduceMotion ? 0 : 160);
+  };
   const wakeLockRef = useRef<any>(null);
 
   const instructions = recipe.instructions || [];
@@ -134,7 +143,16 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
     : null;
 
   return (
-    <div className="fixed inset-0 z-[9999] h-dvh bg-[#1C1410] text-[#F6EFE2] flex flex-col justify-between p-3 min-[420px]:p-4 sm:p-8 pb-[max(1rem,env(safe-area-inset-bottom))] select-none border-2 sm:border-4 border-[#5C3A21] overflow-y-auto">
+    <motion.div
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+      animate={
+        closing
+          ? { opacity: 0, scale: reduceMotion ? 1 : 0.99 }
+          : { opacity: 1, scale: 1 }
+      }
+      transition={{ duration: closing ? 0.15 : 0.28, ease: 'easeOut' }}
+      className="fixed inset-0 z-[9999] h-dvh bg-[#1C1410] text-[#F6EFE2] flex flex-col justify-between p-3 min-[420px]:p-4 sm:p-8 pb-[max(1rem,env(safe-area-inset-bottom))] select-none border-2 sm:border-4 border-[#5C3A21] overflow-y-auto"
+    >
       {/* Top Header - Perapian Dapur */}
       <div className="flex items-center justify-between border-b-2 border-[#5C3A21]/50 pb-3 sm:pb-4 gap-2">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -163,7 +181,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
               playClickSound();
               setIsMuted(!isMuted);
             }}
-            className="w-11 h-11 grid place-items-center shrink-0 rounded-xl bg-[#2C1E16] border-2 border-[#5C3A21] text-[#E2D1B0] hover:text-white"
+            className="pressable w-11 h-11 grid place-items-center shrink-0 rounded-xl bg-[#2C1E16] border-2 border-[#5C3A21] text-[#E2D1B0] hover:text-white transition-[color,transform] duration-100 ease-out"
             title={
               isMuted
                 ? language === 'en'
@@ -183,9 +201,9 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
           <button
             onClick={() => {
               playClickSound();
-              onClose();
+              requestClose();
             }}
-            className="w-11 h-11 grid place-items-center shrink-0 rounded-xl bg-[#2C1E16] border-2 border-[#5C3A21] text-[#E2D1B0] hover:text-white"
+            className="pressable w-11 h-11 grid place-items-center shrink-0 rounded-xl bg-[#2C1E16] border-2 border-[#5C3A21] text-[#E2D1B0] hover:text-white transition-[color,transform] duration-100 ease-out"
             title={language === 'en' ? 'Exit Hearth' : 'Tutup Mode Perapian'}
           >
             <X className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -195,7 +213,13 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
 
       {/* Main Content Area */}
       {!isCompleted ? (
-        <div className="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full my-6 text-center px-4">
+        <motion.div
+          key={currentStepIndex}
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+          className="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full my-6 text-center px-4"
+        >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#2C1E16] border-2 border-[#D99B26] text-[#D99B26] text-xs font-black uppercase tracking-wider mb-6 shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)]">
             <span>
               {language === 'en'
@@ -235,10 +259,15 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
               </button>
             </div>
           )}
-        </div>
+        </motion.div>
       ) : (
         /* RPG Victory Screen */
-        <div className="flex-1 flex flex-col items-center justify-center max-w-lg mx-auto w-full my-6 text-center px-4 space-y-6 animate-in zoom-in-95 duration-300">
+        <motion.div
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.28, ease: 'easeOut' }}
+          className="flex-1 flex flex-col items-center justify-center max-w-lg mx-auto w-full my-6 text-center px-4 space-y-6"
+        >
           <div className="w-20 h-20 rounded-2xl bg-[#D99B26] text-[#2C1E16] flex items-center justify-center border-4 border-[#2C1E16] shadow-[0_12px_32px_-18px_rgba(44,30,22,0.35)]">
             <Award className="w-10 h-10" />
           </div>
@@ -284,13 +313,13 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
           <button
             onClick={() => {
               playClickSound();
-              onClose();
+              requestClose();
             }}
             className="w-full min-h-12 py-3.5 rounded-xl bg-[#C85A32] text-white font-black text-sm border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5"
           >
             {language === 'en' ? 'Return to Crafting Table' : 'Kembali ke Meja Dapur'}
           </button>
-        </div>
+        </motion.div>
       )}
 
       {/* Bottom Controls */}
@@ -300,7 +329,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
           <div className="w-full sm:w-1/3">
             <div className="w-full h-3 rounded-full bg-[#2C1E16] border border-[#5C3A21] overflow-hidden">
               <div
-                className="h-full bg-linear-to-r from-[#D99B26] to-[#C85A32] transition-all duration-300 rounded-full"
+                className="h-full bg-linear-to-r from-[#D99B26] to-[#C85A32] transition-[width] duration-300 ease-out rounded-full"
                 style={{
                   width: `${((currentStepIndex + 1) / instructions.length) * 100}%`,
                 }}
@@ -329,7 +358,7 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
             {isLastStep ? (
               <button
                 onClick={handleFinishCooking}
-                className="flex-1 min-w-0 min-h-12 sm:flex-initial px-3 sm:px-8 py-3 rounded-xl bg-[#4A7C59] text-white font-black flex items-center justify-center gap-2 text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] active:translate-y-0.5 animate-pulse"
+                className="flex-1 min-w-0 min-h-12 sm:flex-initial px-3 sm:px-8 py-3 rounded-xl bg-[#4A7C59] text-white font-black flex items-center justify-center gap-2 text-xs sm:text-sm border-2 border-[#2C1E16] shadow-[0_6px_18px_-10px_rgba(44,30,22,0.35)] transition-transform duration-100 ease-out active:translate-y-0.5"
               >
                 <CheckCircle2 className="w-4 h-4" />{' '}
                 {language === 'en' ? 'Complete Feast (+XP)' : 'Hidangan Selesai (+XP)'}
@@ -346,6 +375,6 @@ export default function HandsFreeCookModal({ recipe, onClose }: HandsFreeCookMod
           </div>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
