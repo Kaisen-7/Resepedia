@@ -11,7 +11,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-rendang-sapi',
     title: 'Authentic Beef Rendang',
     description: 'Nikmati cita rasa kaya rempah dan daging sapi empuk khas Minangkabau yang dimasak perlahan dalam kuah santan gurih pekat beraroma khas.',
-    image: 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rendang_daging_sapi_asli_Padang.JPG/960px-Rendang_daging_sapi_asli_Padang.JPG',
     prepTime: '30 Mins',
     cookTime: '4 Hours',
     difficulty: 'Hard',
@@ -21,7 +21,6 @@ export const SEED_RECIPES: Array<
     spicy: true,
     servings: '4 Servings',
     youtubeUrl: 'https://www.youtube-nocookie.com/embed/fEpt5JX7nQc',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cooking-fresh-vegetables-in-a-pan-4315-large.mp4',
     nutrition: { protein: '28g', fat: '32g', carbs: '12g' },
     variations: [
       { title: 'Level Pedas Ekstra', description: 'Tambahkan 10 buah cabai rawit merah pada bumbu halus untuk sensasi pedas khas Padang.' },
@@ -50,7 +49,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-gado-gado',
     title: 'Fresh Gado-Gado Betawi',
     description: 'Salad sayuran segar khas Indonesia berpadu dengan siraman saus kacang legit gurih, tahu tempe goreng renyah, dan kerupuk emping.',
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Gado-gado_in_Jakarta.JPG/960px-Gado-gado_in_Jakarta.JPG',
     prepTime: '20 Mins',
     cookTime: '10 Mins',
     difficulty: 'Easy',
@@ -59,8 +58,7 @@ export const SEED_RECIPES: Array<
     region: 'Jawa',
     spicy: false,
     servings: '2 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/6Dh3EwMo4-A',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-serving-food-on-a-plate-at-a-buffet-4309-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/5q0Fs62k3qw',
     nutrition: { protein: '14g', fat: '18g', carbs: '26g' },
     variations: [
       { title: 'Versi Vegan', description: 'Gunakan kecap manis dan garam tanpa terasi udang dalam saus kacang.' },
@@ -87,7 +85,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-sate-ayam-madura',
     title: 'Sate Ayam Madura Autentik',
     description: 'Tusukan daging ayam empuk juicy yang dipanggang di atas arang, berbalut saus kacang manis gurih khas Madura dan kecap kental manis.',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Sate_ayam-1.JPG/960px-Sate_ayam-1.JPG',
     prepTime: '45 Mins',
     cookTime: '15 Mins',
     difficulty: 'Medium',
@@ -96,8 +94,7 @@ export const SEED_RECIPES: Array<
     region: 'Jawa',
     spicy: true,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/e5-WcIiO_rQ',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-putting-raw-meat-on-a-hot-grill-4304-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/TejXE4oIeRg',
     nutrition: { protein: '24g', fat: '16g', carbs: '18g' },
     variations: [
       { title: 'Sate Daging Kambing', description: 'Gunakan potongan paha kambing muda dengan marinasi ketumbar dan kecap manis ekstra.' },
@@ -123,7 +120,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-sate-lilit-bali',
     title: 'Sate Lilit Ikan Khas Bali',
     description: 'Sate cincang ikan tenggiri yang dibumbui Base Gede Bali berlimpah serai, dililitkan pada batang serai segar lalu dipanggang harum.',
-    image: 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Pork_Sate_Lilit_Bali_1.JPG/960px-Pork_Sate_Lilit_Bali_1.JPG',
     prepTime: '30 Mins',
     cookTime: '20 Mins',
     difficulty: 'Medium',
@@ -132,8 +129,7 @@ export const SEED_RECIPES: Array<
     region: 'Bali',
     spicy: true,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/x2i2A2rwXmY',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-chef-cutting-vegetables-on-a-wooden-board-4301-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/TA5MJy8HVeU',
     nutrition: { protein: '24g', fat: '12g', carbs: '8g' },
     variations: [
       { title: 'Sate Lilit Ayam', description: 'Bisa diganti daging ayam cincang dengan tambahan sedikit lemak kulit untuk rasa lebih gurih.' }
@@ -158,7 +154,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-papeda-ikan-kuah-kuning',
     title: 'Papeda & Ikan Kuah Kuning Papua',
     description: 'Bubur sagu kenyal lembut khas Papua dan Maluku yang dinikmati bersama kuah ikan kakap kuning asam segar beraroma daun kemangi.',
-    image: 'https://images.unsplash.com/photo-1596791550796-03612803fe9e?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Papeda%2C_Kuah_Kuning%2C_Ikan_Tude_Bakar_1.jpg/960px-Papeda%2C_Kuah_Kuning%2C_Ikan_Tude_Bakar_1.jpg',
     prepTime: '15 Mins',
     cookTime: '25 Mins',
     difficulty: 'Medium',
@@ -167,8 +163,7 @@ export const SEED_RECIPES: Array<
     region: 'Papua',
     spicy: true,
     servings: '2 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/158wvOi62Eo',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-stirring-a-stew-in-a-pot-4306-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/3Oh8-vJjw4c',
     nutrition: { protein: '20g', fat: '6g', carbs: '45g' },
     variations: [
       { title: 'Ikan Tongkol atau Baronang', description: 'Dapat menggunakan jenis ikan laut segar lainnya yang berdaging padat.' }
@@ -193,7 +188,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-sop-konro-makassar',
     title: 'Sop Konro Asli Makassar',
     description: 'Sup iga sapi berdaging tebal khas Sulawesi Selatan dengan kuah hitam pekat bumbu kluwek yang kaya rempah pala dan cengkeh.',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Sop_Konro.JPG/960px-Sop_Konro.JPG',
     prepTime: '40 Mins',
     cookTime: '3 Hours',
     difficulty: 'Hard',
@@ -202,8 +197,7 @@ export const SEED_RECIPES: Array<
     region: 'Sulawesi',
     spicy: true,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/6XSW5iqUuUU',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-frying-food-in-a-pan-4307-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/CkBZYun1S_Y',
     nutrition: { protein: '35g', fat: '38g', carbs: '15g' },
     variations: [
       { title: 'Konro Bakar', description: 'Angkat iga yang sudah empuk direbus, balur dengan bumbu kacang kecap lalu bakar di atas bara api.' }
@@ -228,7 +222,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-soto-banjar',
     title: 'Soto Banjar Kuah Susu Gurih',
     description: 'Soto ayam khas Kalimantan Selatan berkuah gurih beraroma kapulaga, cengkeh, dan kayu manis, berpadu dengan kelezatan susu evaporasi.',
-    image: 'https://images.unsplash.com/photo-1548946526-f69e2424cfac?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Soto_Banjar_ketupat.jpg/960px-Soto_Banjar_ketupat.jpg',
     prepTime: '30 Mins',
     cookTime: '1 Hour',
     difficulty: 'Medium',
@@ -237,8 +231,7 @@ export const SEED_RECIPES: Array<
     region: 'Kalimantan',
     spicy: false,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/ljKgmrjmqk4',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-chef-cutting-vegetables-on-a-wooden-board-4301-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/A8O2UdrYtP8',
     nutrition: { protein: '22g', fat: '14g', carbs: '30g' },
     variations: [
       { title: 'Perkedel Singkong', description: 'Sajikan dengan perkedel singkong goreng renyah sebagai pengganti perkedel kentang.' }
@@ -264,7 +257,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-mie-aceh-special',
     title: 'Mie Aceh Kuah Kari Spesial',
     description: 'Mi kuning tebal dengan potongan daging sapi dan udang dalam siraman kuah kari kental rempah pedas khas Serambi Mekkah.',
-    image: 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mie_Aceh_with_beef.jpg/960px-Mie_Aceh_with_beef.jpg',
     prepTime: '25 Mins',
     cookTime: '15 Mins',
     difficulty: 'Medium',
@@ -273,8 +266,7 @@ export const SEED_RECIPES: Array<
     region: 'Sumatra',
     spicy: true,
     servings: '2 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/q9X1-i4h8kw',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-frying-food-in-a-pan-4307-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/OGtn3u23Yjw',
     nutrition: { protein: '26g', fat: '22g', carbs: '48g' },
     variations: [
       { title: 'Mie Aceh Goreng Kering', description: 'Kurangi kaldu dan masak hingga bumbu kari terserap pekat ke dalam helai mie.' },
@@ -300,7 +292,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-es-cendol-dawet',
     title: 'Es Cendol Dawet Gula Aren',
     description: 'Minuman penutup manis segar berisikan butiran cendol pandan kenyal, santan kelapa gurih creamy, dan lelehan sirup gula aren murni.',
-    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Jakarta_street-side_Es_Cendol_4.jpg/960px-Jakarta_street-side_Es_Cendol_4.jpg',
     prepTime: '15 Mins',
     cookTime: '10 Mins',
     difficulty: 'Easy',
@@ -310,7 +302,6 @@ export const SEED_RECIPES: Array<
     spicy: false,
     servings: '2 Servings',
     youtubeUrl: 'https://www.youtube-nocookie.com/embed/pR4W0nRrbCQ',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-milk-into-a-glass-of-ice-4318-large.mp4',
     nutrition: { protein: '2g', fat: '12g', carbs: '35g' },
     variations: [
       { title: 'Topping Nangka', description: 'Tambahkan irisan buah nangka matang manis untuk aroma wangi tropis yang khas.' }
@@ -335,7 +326,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-es-teh-tarik',
     title: 'Es Teh Tarik Melayu Busabusa',
     description: 'Minuman teh susu klasik yang ditarik berulang kali hingga menghasilkan lapisan busa lembut kental dengan cita rasa manis creamy.',
-    image: 'https://images.unsplash.com/photo-1544787210-221272718afc?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Teh_Tarik.jpg/960px-Teh_Tarik.jpg',
     prepTime: '5 Mins',
     cookTime: '5 Mins',
     difficulty: 'Easy',
@@ -344,8 +335,7 @@ export const SEED_RECIPES: Array<
     region: 'Sumatra',
     spicy: false,
     servings: '1 Serving',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/pR4W0nRrbCQ',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-tea-into-a-cup-4316-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/tc4YTmxQvE0',
     nutrition: { protein: '3g', fat: '5g', carbs: '22g' },
     variations: [
       { title: 'Hangat atau Dingin', description: 'Dapat dinikmati hangat saat cuaca dingin atau dengan es batu saat terik.' }
@@ -369,7 +359,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-nasi-goreng-kampung',
     title: 'Nasi Goreng Kampung',
     description: 'Nasi goreng tradisional desa dengan bumbu ulek terasi bakar, bawang merah, cabai rawit pedas, dan aroma smokey wajan wangi.',
-    image: 'https://images.unsplash.com/photo-1601050690597-df056fb4ce78?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Nasi_Goreng_Kampung_%2811967588375%29.jpg/960px-Nasi_Goreng_Kampung_%2811967588375%29.jpg',
     prepTime: '10 Mins',
     cookTime: '10 Mins',
     difficulty: 'Easy',
@@ -379,7 +369,6 @@ export const SEED_RECIPES: Array<
     spicy: true,
     servings: '2 Servings',
     youtubeUrl: 'https://www.youtube-nocookie.com/embed/q9X1-i4h8kw',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cooking-fresh-vegetables-in-a-pan-4315-large.mp4',
     nutrition: { protein: '12g', fat: '18g', carbs: '52g' },
     variations: [
       { title: 'Topping Teri Medan', description: 'Goreng renyah teri medan dan taburkan di atas nasi goreng panas.' }
@@ -405,7 +394,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-ayam-betutu-bali',
     title: 'Ayam Betutu Khas Gilimanuk',
     description: 'Ayam kampung utuh yang dimarinasi bumbu base genep lengkap, dibungkus daun pisang dan dipanggang pelan hingga dagingnya empuk terlepas dari tulang.',
-    image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ayam_Betutu.jpg/960px-Ayam_Betutu.jpg',
     prepTime: '30 Mins',
     cookTime: '2 Hours',
     difficulty: 'Hard',
@@ -415,7 +404,6 @@ export const SEED_RECIPES: Array<
     spicy: true,
     servings: '4 Servings',
     youtubeUrl: 'https://www.youtube-nocookie.com/embed/8L2FdhuVbQM',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cooking-fresh-vegetables-in-a-pan-4315-large.mp4',
     nutrition: { protein: '34g', fat: '28g', carbs: '10g' },
     variations: [
       { title: 'Bebek Betutu', description: 'Gunakan bebek muda dengan waktu ungkep 3 jam agar bau amis hilang dan daging sangat empuk.' }
@@ -440,7 +428,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-soto-ayam-lamongan',
     title: 'Soto Ayam Lamongan Tabur Koya',
     description: 'Soto ayam kuning gurih khas Jawa Timur dengan suwiran ayam renyah, soun, tauge, dan taburan bubuk koya gurih melimpah.',
-    image: 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Soto_Lamongan.jpg/960px-Soto_Lamongan.jpg',
     prepTime: '25 Mins',
     cookTime: '45 Mins',
     difficulty: 'Medium',
@@ -450,7 +438,6 @@ export const SEED_RECIPES: Array<
     spicy: false,
     servings: '4 Servings',
     youtubeUrl: 'https://www.youtube-nocookie.com/embed/ljKgmrjmqk4',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-serving-food-on-a-plate-at-a-buffet-4309-large.mp4',
     nutrition: { protein: '22g', fat: '14g', carbs: '28g' },
     variations: [
       { title: 'Koya Udang Spesial', description: 'Campurkan kerupuk udang goreng kualitas super dengan bawang putih goreng lalu haluskan.' }
@@ -475,7 +462,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-pempek-palembang',
     title: 'Pempek Palembang & Cuko Kental',
     description: 'Pempek kapal selam dan lenjer renyah berbahan ikan tenggiri segar disajikan dengan cuko pedas manis asam kental khas Palembang.',
-    image: 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pempek_Kuah_Cuko.jpg/960px-Pempek_Kuah_Cuko.jpg',
     prepTime: '40 Mins',
     cookTime: '30 Mins',
     difficulty: 'Hard',
@@ -484,8 +471,7 @@ export const SEED_RECIPES: Array<
     region: 'Sumatra',
     spicy: true,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/E6nx40lpCQQ',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-frying-food-in-a-pan-4307-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/P1v2Tbza8_A',
     nutrition: { protein: '18g', fat: '10g', carbs: '54g' },
     variations: [
       { title: 'Pempek Kulit Crispy', description: 'Gunakan campuran kulit ikan tenggiri giling dan daun bawang untuk pempek renyah gurih.' }
@@ -512,7 +498,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-bakso-sapi-klasik',
     title: 'Bakso Sapi Kuah Sumsum Klasik',
     description: 'Butiran bakso sapi kenyal gurih alami tanpa pengawet yang disajikan dalam kuah kaldu tulang sumsum gurih panas dengan mi dan caisim.',
-    image: 'https://images.unsplash.com/photo-1548946526-f69e2424cfac?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Bakso_Daging_Sapi_2.jpg/960px-Bakso_Daging_Sapi_2.jpg',
     prepTime: '30 Mins',
     cookTime: '1 Hour',
     difficulty: 'Medium',
@@ -522,7 +508,6 @@ export const SEED_RECIPES: Array<
     spicy: false,
     servings: '4 Servings',
     youtubeUrl: 'https://www.youtube-nocookie.com/embed/gqcRtvIFArA',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-stirring-a-stew-in-a-pot-4306-large.mp4',
     nutrition: { protein: '28g', fat: '20g', carbs: '32g' },
     variations: [
       { title: 'Bakso Urat Granat', description: 'Campurkan cincangan urat sapi dan potongan cabai rawit merah di dalam bulatan bakso.' }
@@ -547,7 +532,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-martabak-manis',
     title: 'Martabak Manis Bangka Bersarang',
     description: 'Kue martabak tebal dengan pori-pori bersarang sempurna, olesan mentega Wijsman melimpah, parutan keju cheddar, dan cokelat meses lezat.',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/MartabakManis.JPG/960px-MartabakManis.JPG',
     prepTime: '20 Mins',
     cookTime: '15 Mins',
     difficulty: 'Medium',
@@ -556,8 +541,7 @@ export const SEED_RECIPES: Array<
     region: 'Jawa',
     spicy: false,
     servings: '6 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/6NRCul0jlAw',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-milk-into-a-glass-of-ice-4318-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/d7pvZvDfszE',
     nutrition: { protein: '8g', fat: '22g', carbs: '64g' },
     variations: [
       { title: 'Martabak Pandan Jagung Keju', description: 'Tambahkan pasta pandan asli ke dalam adonan dan topping pipilan jagung manis susu.' }
@@ -582,7 +566,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-ayam-goreng-lengkuas',
     title: 'Ayam Goreng Lengkuas Serundeng Gurih',
     description: 'Ayam ungkep rempah kuning yang digoreng garing keemasan dengan taburan serundeng lengkuas parut renyah yang melimpah ruah.',
-    image: 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Ayam_goreng_in_Jakarta.JPG/960px-Ayam_goreng_in_Jakarta.JPG',
     prepTime: '20 Mins',
     cookTime: '40 Mins',
     difficulty: 'Easy',
@@ -591,8 +575,7 @@ export const SEED_RECIPES: Array<
     region: 'Jawa',
     spicy: false,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/vLtyXxyUSjQ',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-frying-food-in-a-pan-4307-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/QinXnt857XE',
     nutrition: { protein: '28g', fat: '24g', carbs: '12g' },
     variations: [
       { title: 'Sambal Terasi Lalap', description: 'Sajikan dengan lalapan daun kemangi, ketimun, dan sambal terasi dadak pedas.' }
@@ -617,7 +600,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-es-teler-klasik',
     title: 'Es Teler Sultan Buah Komplit',
     description: 'Minuman es campur legendaris berisikan serutan alpukat mentega creamy, kelapa muda segar, irisan nangka wangi dalam kuah santan susu legit.',
-    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Es_Teller_77.jpg/960px-Es_Teller_77.jpg',
     prepTime: '15 Mins',
     cookTime: '0 Mins',
     difficulty: 'Easy',
@@ -626,8 +609,7 @@ export const SEED_RECIPES: Array<
     region: 'Jawa',
     spicy: false,
     servings: '2 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/pR4W0nRrbCQ',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-milk-into-a-glass-of-ice-4318-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/TN3mXkp1Tl8',
     nutrition: { protein: '3g', fat: '12g', carbs: '38g' },
     variations: [
       { title: 'Es Teler Durian', description: 'Tambahkan 1-2 butir daging durian montong manis legit di atas es teler.' }
@@ -652,7 +634,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-sambal-goreng-kentang-ati',
     title: 'Sambal Goreng Kentang Ati Sapi',
     description: 'Potongan dadu kentang goreng dan hati sapi empuk berbalut kuah sambal balado santan kental yang gurih pedas manis khas hajatan Jawa.',
-    image: 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Sambal_Goreng_Kentang_Kering.jpg/960px-Sambal_Goreng_Kentang_Kering.jpg',
     prepTime: '25 Mins',
     cookTime: '25 Mins',
     difficulty: 'Medium',
@@ -661,8 +643,7 @@ export const SEED_RECIPES: Array<
     region: 'Jawa',
     spicy: true,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/-rkMW2dLCsU',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cooking-fresh-vegetables-in-a-pan-4315-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/RNkzq46a-iY',
     nutrition: { protein: '16g', fat: '18g', carbs: '20g' },
     variations: [
       { title: 'Tambah Petai Wangi', description: 'Masukkan potongan petai segar saat kuah sambal mulai mengering.' }
@@ -687,7 +668,7 @@ export const SEED_RECIPES: Array<
     customId: 'resep-ayam-taliwang-lombok',
     title: 'Ayam Taliwang Bakar Khas Lombok',
     description: 'Ayam bakar khas pulau Lombok dengan olesan bumbu cabai rawit pedas menyengat, terasi bakar harum, dan aroma smoky khas panggangan arang.',
-    image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=800&auto=format&fit=crop',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ayam_bakar_khas_Taliwang_2.JPG/960px-Ayam_bakar_khas_Taliwang_2.JPG',
     prepTime: '25 Mins',
     cookTime: '40 Mins',
     difficulty: 'Medium',
@@ -696,8 +677,7 @@ export const SEED_RECIPES: Array<
     region: 'Bali',
     spicy: true,
     servings: '4 Servings',
-    youtubeUrl: 'https://www.youtube-nocookie.com/embed/8L2FdhuVbQM',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-putting-raw-meat-on-a-hot-grill-4304-large.mp4',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/Iw_KY_HiQWo',
     nutrition: { protein: '32g', fat: '22g', carbs: '8g' },
     variations: [
       { title: 'Taliwang Goreng', description: 'Setelah diungkep dengan bumbu, ayam digoreng dalam minyak panas melimpah.' }

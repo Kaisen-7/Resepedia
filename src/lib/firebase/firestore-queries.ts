@@ -10,6 +10,7 @@ import {
   FALLBACK_RECIPES,
   getFallbackRecipeBySlugOrId,
 } from '@/lib/data/seed-recipes';
+import { applyCuratedMedia } from '@/lib/data/curated-media';
 
 /**
  * Helper to ensure objects passed to Client Components are plain JSON-serializable,
@@ -74,10 +75,12 @@ export async function getRecipes(): Promise<RecipeDocument[]> {
 
       return snapshot.docs.map((doc) => {
         const data = doc.data();
-        return sanitizeDoc<RecipeDocument>({
-          id: doc.id,
-          ...data,
-        });
+        return applyCuratedMedia(
+          sanitizeDoc<RecipeDocument>({
+            id: doc.id,
+            ...data,
+          })
+        );
       });
     })(),
     4000,
@@ -103,13 +106,13 @@ export async function getRecipeBySlugOrId(slugOrId: string): Promise<RecipeDocum
 
       if (!bySlug.empty) {
         const docSnap = bySlug.docs[0];
-        return sanitizeDoc<RecipeDocument>({ id: docSnap.id, ...docSnap.data() });
+        return applyCuratedMedia(sanitizeDoc<RecipeDocument>({ id: docSnap.id, ...docSnap.data() }));
       }
 
       // 2. Try matching document ID directly
       const byId = await adminDb.collection('recipes').doc(slugOrId).get();
       if (byId.exists) {
-        return sanitizeDoc<RecipeDocument>({ id: byId.id, ...byId.data() });
+        return applyCuratedMedia(sanitizeDoc<RecipeDocument>({ id: byId.id, ...byId.data() }));
       }
 
       return fallback;
