@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#F6EFE2"/>
+  <path d="M110 84 h240 l72 72 v272 a16 16 0 0 1 -16 16 H110 a16 16 0 0 1 -16-16 V100 a16 16 0 0 1 16-16 z" fill="#FFFDF6" stroke="#2C1E16" stroke-width="12"/>
+  <path d="M350 84 v56 a16 16 0 0 0 16 16 h56 z" fill="#A64422"/>
+  <text x="258" y="356" font-family="DejaVu Serif" font-size="208" font-weight="700" fill="#2C1E16" text-anchor="middle">R</text>
+  <line x1="150" y1="396" x2="366" y2="396" stroke="#D99B26" stroke-width="8" stroke-linecap="round"/>
+</svg>
