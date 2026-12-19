@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#F6EFE2"/>
-  <path d="M110 84 h240 l72 72 v272 a16 16 0 0 1 -16 16 H110 a16 16 0 0 1 -16-16 V100 a16 16 0 0 1 16-16 z" fill="#FFFDF6" stroke="#2C1E16" stroke-width="12"/>
-  <path d="M350 84 v56 a16 16 0 0 0 16 16 h56 z" fill="#A64422"/>
-  <text x="258" y="356" font-family="DejaVu Serif" font-size="208" font-weight="700" fill="#2C1E16" text-anchor="middle">R</text>
-  <line x1="150" y1="396" x2="366" y2="396" stroke="#D99B26" stroke-width="8" stroke-linecap="round"/>
+  <!-- atap joglo bertingkat -->
+  <path d="M196 92 h120 l34 58 H162 z" fill="#2C1E16"/>
+  <path d="M128 178 h256 l44 66 H84 z" fill="#A64422"/>
+  <!-- badan / pintu lengkung -->
+  <path d="M140 244 h232 v168 a14 14 0 0 1 -14 14 H154 a14 14 0 0 1 -14-14 z" fill="#FFFDF6" stroke="#2C1E16" stroke-width="12"/>
+  <path d="M206 426 v-96 a50 50 0 0 1 100 0 v96 z" fill="#D99B26"/>
+  <!-- lentera cabai -->
+  <line x1="256" y1="244" x2="256" y2="282" stroke="#2C1E16" stroke-width="8"/>
+  <circle cx="256" cy="300" r="17" fill="#A64422"/>
+  <path d="M256 284 q4-14 18-18 q-2 14-14 20 z" fill="#4A7C59"/>
 </svg>

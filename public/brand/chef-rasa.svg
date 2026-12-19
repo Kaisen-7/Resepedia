@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#F6EFE2"/>
-  <path d="M256 118 C260 82 288 58 326 52 C318 90 294 114 260 124 Z" fill="#4A7C59"/>
-  <rect x="242" y="112" width="28" height="36" rx="12" fill="#4A7C59"/>
-  <path d="M256 136 C350 136 404 202 404 286 C404 382 338 448 240 448 C204 448 174 438 150 420 L102 456 L116 400 C96 368 108 328 108 286 C108 202 162 136 256 136 Z" fill="#A64422"/>
-  <circle cx="204" cy="276" r="14" fill="#FFFDF6"/>
-  <circle cx="308" cy="276" r="14" fill="#FFFDF6"/>
-  <path d="M214 324 Q256 360 298 324" fill="none" stroke="#FFFDF6" stroke-width="14" stroke-linecap="round"/>
-  <circle cx="164" cy="318" r="12" fill="#D99B26"/>
-  <circle cx="348" cy="318" r="12" fill="#D99B26"/>
+  <!-- daun -->
+  <path d="M196 150 C186 112 202 82 234 66 C240 102 226 132 200 152 Z" fill="#4A7C59"/>
+  <!-- badan cobek -->
+  <path d="M92 196 h328 a164 150 0 0 1 -328 0 z" fill="#A64422"/>
+  <rect x="72" y="182" width="368" height="28" rx="14" fill="#2C1E16"/>
+  <!-- wajah di badan cobek -->
+  <circle cx="206" cy="272" r="14" fill="#FFFDF6"/>
+  <circle cx="306" cy="272" r="14" fill="#FFFDF6"/>
+  <path d="M216 314 Q256 344 296 314" fill="none" stroke="#FFFDF6" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="166" cy="308" r="12" fill="#D99B26"/>
+  <circle cx="346" cy="308" r="12" fill="#D99B26"/>
+  <!-- alas -->
+  <rect x="196" y="410" width="120" height="18" rx="9" fill="#2C1E16"/>
 </svg>
