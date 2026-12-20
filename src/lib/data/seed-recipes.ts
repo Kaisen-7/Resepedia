@@ -697,6 +697,461 @@ export const SEED_RECIPES: Array<
     ratingCount: 0,
     authorName: 'Resepedia Official',
     isDefault: true
+  },
+  {
+    customId: 'resep-nasi-liwet-solo',
+    title: 'Nasi Liwet Solo Gurih',
+    description: 'Nasi gurih santan khas Solo disajikan dengan ayam suwir, areh kental, telur pindang, dan sambal goreng labu siam di atas daun pisang.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Nasi_Liwet_Solo.jpg/960px-Nasi_Liwet_Solo.jpg',
+    prepTime: '20 Mins',
+    cookTime: '45 Mins',
+    difficulty: 'Medium',
+    calories: '480 kcal',
+    category: 'Main Course',
+    region: 'Jawa',
+    spicy: false,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/3z3HLt_W3T0',
+    nutrition: { protein: '18g', fat: '20g', carbs: '55g' },
+    variations: [
+      { title: 'Versi Magic Com', description: 'Masak nasi gurih langsung di rice cooker dengan takaran santan yang sama.' },
+      { title: 'Tambah Pete', description: 'Taburkan pete goreng untuk aroma dan rasa yang lebih mantap.' }
+    ],
+    ingredients: [
+      { name: 'Beras', detail: '500 gram, cuci bersih', role: 'Bahan utama nasi liwet yang pulen.' },
+      { name: 'Santan Kelapa', detail: '750 ml', role: 'Memberikan rasa gurih khas nasi liwet.' },
+      { name: 'Ayam Kampung', detail: '1/2 ekor, rebus lalu suwir', role: 'Lauk utama yang lembut dan gurih.' },
+      { name: 'Daun Salam & Serai', detail: '3 lembar & 2 batang', role: 'Aroma wangi yang meresap ke nasi.' },
+      { name: 'Labu Siam', detail: '1 buah, iris korek api', role: 'Bahan sambal goreng pelengkap.' },
+      { name: 'Telur Pindang', detail: '4 butir', role: 'Pelengkap klasik penyajian liwet Solo.' }
+    ],
+    instructions: [
+      { title: 'Masak Nasi Gurih', text: 'Masak beras dengan santan, daun salam, serai, dan garam hingga tanak dan pulen.' },
+      { title: 'Rebus & Suwir Ayam', text: 'Rebus ayam dengan bumbu bawang dan ketumbar hingga empuk, lalu suwir-suwir dagingnya.' },
+      { title: 'Buat Areh', text: 'Masak santan kental dengan sedikit tepung beras sambil diaduk hingga mengental seperti bubur gurih.' },
+      { title: 'Sajikan', text: 'Tata nasi di daun pisang, beri ayam suwir, areh, telur pindang, dan sambal goreng labu siam.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-ayam-woku-manado',
+    title: 'Ayam Woku Manado Pedas',
+    description: 'Ayam bumbu woku khas Manado yang pedas harum dengan kemangi, daun jeruk, dan cabai rawit melimpah.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ayam_Woku_Manado-1.jpg/960px-Ayam_Woku_Manado-1.jpg',
+    prepTime: '20 Mins',
+    cookTime: '35 Mins',
+    difficulty: 'Medium',
+    calories: '420 kcal',
+    category: 'Main Course',
+    region: 'Sulawesi',
+    spicy: true,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/sxCxXUICb-c',
+    nutrition: { protein: '26g', fat: '24g', carbs: '10g' },
+    variations: [
+      { title: 'Woku Belanga Kering', description: 'Masak lebih lama hingga kuah menyusut dan bumbu menempel pekat.' },
+      { title: 'Ganti Ikan', description: 'Bumbu yang sama cocok untuk ikan tongkol atau kakap.' }
+    ],
+    ingredients: [
+      { name: 'Ayam', detail: '1 ekor, potong 12', role: 'Protein utama yang menyerap bumbu woku.' },
+      { name: 'Cabai Rawit Merah', detail: '20 buah', role: 'Sumber pedas khas masakan Manado.' },
+      { name: 'Kemangi', detail: '2 ikat, petik daunnya', role: 'Aroma segar penanda woku.' },
+      { name: 'Daun Jeruk & Serai', detail: '6 lembar & 2 batang', role: 'Wangi rempah yang mengangkat rasa.' },
+      { name: 'Kunyit & Jahe', detail: '2 ruas masing-masing', role: 'Warna kuning dan kehangatan bumbu.' },
+      { name: 'Tomat', detail: '2 buah, potong-potong', role: 'Memberi rasa asam segar seimbang.' }
+    ],
+    instructions: [
+      { title: 'Haluskan Bumbu', text: 'Haluskan cabai, bawang merah, bawang putih, kunyit, dan jahe.' },
+      { title: 'Tumis Bumbu', text: 'Tumis bumbu halus dengan serai dan daun jeruk hingga harum dan matang.' },
+      { title: 'Masak Ayam', text: 'Masukkan ayam, aduk hingga berubah warna, tuang sedikit air, masak hingga empuk dan bumbu meresap.' },
+      { title: 'Finishing Kemangi', text: 'Masukkan tomat dan kemangi, masak sebentar hingga layu, koreksi garam.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-coto-makassar',
+    title: 'Coto Makassar Kuah Rempah',
+    description: 'Sop daging dan jeroan sapi khas Makassar dengan kuah rempah kacang yang pekat, disajikan bersama ketupat dan sambal tauco.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Coto_Makassar-dish.JPG/960px-Coto_Makassar-dish.JPG',
+    prepTime: '30 Mins',
+    cookTime: '2 Hours',
+    difficulty: 'Hard',
+    calories: '450 kcal',
+    category: 'Main Course',
+    region: 'Sulawesi',
+    spicy: true,
+    servings: '6 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/rDJLAxjZ114',
+    nutrition: { protein: '28g', fat: '26g', carbs: '14g' },
+    variations: [
+      { title: 'Tanpa Jeroan', description: 'Gunakan daging sapi saja untuk versi yang lebih ringan.' },
+      { title: 'Ekstra Kacang', description: 'Tambahkan kacang sangrai untuk kuah lebih pekat.' }
+    ],
+    ingredients: [
+      { name: 'Daging Sapi & Jeroan', detail: '1 kg, rebus empuk', role: 'Isi utama coto yang lembut.' },
+      { name: 'Kacang Tanah Sangrai', detail: '150 gram, haluskan', role: 'Pengental dan pemberi rasa gurih kuah.' },
+      { name: 'Air Cucian Beras', detail: '2 liter', role: 'Kuah khas coto yang gurih ringan.' },
+      { name: 'Serai & Lengkuas', detail: '4 batang & 2 ruas', role: 'Aroma rempah dasar kuah.' },
+      { name: 'Ketumbar, Jintan, Pala', detail: '1 sdt masing-masing', role: 'Rempah hangat penanda coto.' },
+      { name: 'Ketupat & Sambal Tauco', detail: 'secukupnya', role: 'Pendamping wajib penyajian.' }
+    ],
+    instructions: [
+      { title: 'Rebus Daging', text: 'Rebus daging dan jeroan dengan serai hingga empuk, potong-potong, saring kaldunya.' },
+      { title: 'Tumis Bumbu', text: 'Tumis bumbu halus bawang, ketumbar, jintan, dan pala hingga harum.' },
+      { title: 'Satukan Kuah', text: 'Masukkan bumbu tumis dan kacang halus ke kaldu, masak hingga kuah mengental dan berminyak.' },
+      { title: 'Sajikan', text: 'Tata daging di mangkuk, siram kuah panas, taburi daun bawang dan bawang goreng, sajikan dengan ketupat.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-bubur-manado-tinutuan',
+    title: 'Bubur Manado Tinutuan',
+    description: 'Bubur sayuran khas Manado dengan labu kuning, jagung, singkong, dan kangkung, disajikan dengan sambal roa dan ikan asin.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Tinutuan_bubur_Manado.JPG/960px-Tinutuan_bubur_Manado.JPG',
+    prepTime: '20 Mins',
+    cookTime: '40 Mins',
+    difficulty: 'Easy',
+    calories: '310 kcal',
+    category: 'Main Course',
+    region: 'Sulawesi',
+    spicy: true,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/Xw34gx14Lbg',
+    nutrition: { protein: '9g', fat: '6g', carbs: '58g' },
+    variations: [
+      { title: 'Tambah Ubi Jalar', description: 'Ubi menambah manis dan kekentalan bubur.' },
+      { title: 'Versi Tanpa Singkong', description: 'Ganti singkong dengan kentang untuk tekstur lebih lembut.' }
+    ],
+    ingredients: [
+      { name: 'Beras', detail: '200 gram', role: 'Dasar bubur yang lembut.' },
+      { name: 'Labu Kuning', detail: '300 gram, potong dadu', role: 'Warna kuning dan rasa manis alami.' },
+      { name: 'Jagung Manis', detail: '1 buah, pipil', role: 'Tekstur dan manis segar.' },
+      { name: 'Singkong', detail: '150 gram, potong kecil', role: 'Pengental alami bubur.' },
+      { name: 'Kangkung & Kemangi', detail: '1 ikat masing-masing', role: 'Sayuran hijau khas tinutuan.' },
+      { name: 'Ikan Asin & Sambal Roa', detail: 'secukupnya', role: 'Pelengkap gurih pedas saat penyajian.' }
+    ],
+    instructions: [
+      { title: 'Masak Beras', text: 'Masak beras dengan air banyak hingga mulai pecah menjadi bubur.' },
+      { title: 'Masukkan Umbi & Labu', text: 'Tambahkan singkong, labu kuning, dan jagung, masak hingga semua empuk dan menyatu.' },
+      { title: 'Bumbui', text: 'Beri garam dan sedikit gula, aduk hingga bubur kental berwarna kuning.' },
+      { title: 'Sayuran Terakhir', text: 'Masukkan kangkung dan kemangi, masak sebentar hingga layu, sajikan dengan ikan asin dan sambal.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-ketoprak-jakarta',
+    title: 'Ketoprak Jakarta Bumbu Kacang',
+    description: 'Lontong, bihun, tauge, dan tahu goreng disiram bumbu kacang bawang khas Jakarta, ditaburi kerupuk dan bawang goreng.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ketoprak_Boplo.JPG/960px-Ketoprak_Boplo.JPG',
+    prepTime: '20 Mins',
+    cookTime: '15 Mins',
+    difficulty: 'Easy',
+    calories: '390 kcal',
+    category: 'Main Course',
+    region: 'Jawa',
+    spicy: true,
+    servings: '2 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/baKKkc-NMDA',
+    nutrition: { protein: '13g', fat: '19g', carbs: '42g' },
+    variations: [
+      { title: 'Pakai Telur Rebus', description: 'Tambahkan telur rebus untuk protein ekstra.' },
+      { title: 'Bumbu Lebih Encer', description: 'Tambahkan air hangat sedikit demi sedikit sesuai selera.' }
+    ],
+    ingredients: [
+      { name: 'Lontong', detail: '2 buah, potong-potong', role: 'Karbohidrat utama ketoprak.' },
+      { name: 'Bihun', detail: '100 gram, seduh', role: 'Tekstur lembut pelengkap.' },
+      { name: 'Tauge', detail: '150 gram, seduh air panas', role: 'Kesegaran renyah.' },
+      { name: 'Tahu Putih', detail: '4 buah, goreng', role: 'Protein nabati gurih.' },
+      { name: 'Kacang Tanah Goreng', detail: '150 gram', role: 'Dasar bumbu kacang.' },
+      { name: 'Bawang Putih & Cabai Rawit', detail: '2 siung & 5 buah', role: 'Aroma dan pedas khas bumbu ketoprak.' }
+    ],
+    instructions: [
+      { title: 'Siapkan Isi', text: 'Seduh bihun dan tauge, goreng tahu hingga berkulit, potong lontong.' },
+      { title: 'Ulek Bumbu', text: 'Ulek bawang putih, cabai, garam, dan gula merah, tambahkan kacang halus dan air hangat hingga kental.' },
+      { title: 'Tata Piring', text: 'Susun lontong, bihun, tauge, dan tahu di piring saji.' },
+      { title: 'Siram & Sajikan', text: 'Siram bumbu kacang melimpah, beri kecap manis, bawang goreng, dan kerupuk.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-siomay-bandung',
+    title: 'Siomay Bandung Sambal Kacang',
+    description: 'Siomay ikan tenggiri kukus khas Bandung lengkap dengan tahu, kentang, telur, dan pare, disiram sambal kacang kental.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Siomay_Bandung.jpg/960px-Siomay_Bandung.jpg',
+    prepTime: '30 Mins',
+    cookTime: '25 Mins',
+    difficulty: 'Medium',
+    calories: '360 kcal',
+    category: 'Appetizer',
+    region: 'Jawa',
+    spicy: true,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/hW6CNrPvSHk',
+    nutrition: { protein: '17g', fat: '16g', carbs: '36g' },
+    variations: [
+      { title: 'Siomay Ayam', description: 'Ganti tenggiri dengan ayam giling untuk versi ekonomis.' },
+      { title: 'Sambal Lebih Pedas', description: 'Tambahkan cabai rawit rebus ke sambal kacang.' }
+    ],
+    ingredients: [
+      { name: 'Ikan Tenggiri Giling', detail: '500 gram', role: 'Bahan utama siomay yang gurih.' },
+      { name: 'Tepung Tapioka', detail: '150 gram', role: 'Pengikat tekstur kenyal.' },
+      { name: 'Labu Siam Parut', detail: '100 gram, peras', role: 'Menjaga siomay tetap lembut.' },
+      { name: 'Tahu, Kentang, Telur, Pare', detail: 'secukupnya', role: 'Pelengkap kukusan khas Bandung.' },
+      { name: 'Kacang Tanah Goreng', detail: '200 gram', role: 'Dasar sambal kacang.' },
+      { name: 'Jeruk Limau', detail: '2 buah', role: 'Aroma segar saat penyajian.' }
+    ],
+    instructions: [
+      { title: 'Buat Adonan', text: 'Campur ikan giling, tapioka, labu siam, bawang putih, garam, dan gula hingga rata.' },
+      { title: 'Bentuk Siomay', text: 'Sendokkan adonan membentuk bola kasar, isi juga ke tahu dan pare.' },
+      { title: 'Kukus', text: 'Kukus siomay beserta kentang dan telur selama 20 menit hingga matang.' },
+      { title: 'Sajikan', text: 'Potong-potong, siram sambal kacang, kecap manis, dan perasan jeruk limau.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-klepon-gula-aren',
+    title: 'Klepon Gula Aren Lumer',
+    description: 'Bola ketan hijau pandan berisi gula aren cair yang lumer di mulut, dibalut kelapa parut gurih.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Klepon.JPG/960px-Klepon.JPG',
+    prepTime: '25 Mins',
+    cookTime: '15 Mins',
+    difficulty: 'Easy',
+    calories: '210 kcal',
+    category: 'Dessert',
+    region: 'Jawa',
+    spicy: false,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/M2asgYKevVU',
+    nutrition: { protein: '3g', fat: '7g', carbs: '34g' },
+    variations: [
+      { title: 'Klepon Ubi Ungu', description: 'Campur adonan dengan ubi ungu kukus untuk warna berbeda.' },
+      { title: 'Isi Gula Kelapa', description: 'Gula kelapa memberi rasa karamel yang lebih lembut.' }
+    ],
+    ingredients: [
+      { name: 'Tepung Ketan', detail: '250 gram', role: 'Kulit klepon yang kenyal.' },
+      { name: 'Air Pandan', detail: '200 ml hangat', role: 'Warna hijau dan aroma wangi.' },
+      { name: 'Gula Aren', detail: '100 gram, sisir halus', role: 'Isian manis yang lumer.' },
+      { name: 'Kelapa Parut', detail: '1/2 butir, kukus dengan garam', role: 'Balutan gurih khas klepon.' },
+      { name: 'Garam', detail: '1/2 sdt', role: 'Penyeimbang rasa manis.' }
+    ],
+    instructions: [
+      { title: 'Uleni Adonan', text: 'Campur tepung ketan, garam, dan air pandan hangat sedikit demi sedikit hingga kalis.' },
+      { title: 'Isi Gula Aren', text: 'Ambil adonan, pipihkan, isi gula aren, bulatkan rapat tanpa celah.' },
+      { title: 'Rebus', text: 'Rebus dalam air mendidih hingga klepon mengapung, angkat dan tiriskan.' },
+      { title: 'Balut Kelapa', text: 'Gulingkan klepon hangat di kelapa parut kukus hingga rata.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-gudeg-jogja',
+    title: 'Gudeg Jogja Nangka Muda',
+    description: 'Nangka muda dimasak perlahan dengan santan dan gula aren hingga cokelat legit khas Yogyakarta, disajikan dengan krecek dan telur pindang.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Nasi_Gudeg.jpg/960px-Nasi_Gudeg.jpg',
+    prepTime: '30 Mins',
+    cookTime: '4 Hours',
+    difficulty: 'Hard',
+    calories: '460 kcal',
+    category: 'Main Course',
+    region: 'Jawa',
+    spicy: false,
+    servings: '6 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/_jD64GEb1zg',
+    nutrition: { protein: '14g', fat: '22g', carbs: '50g' },
+    variations: [
+      { title: 'Gudeg Kering', description: 'Masak hingga benar-benar kering agar lebih awet.' },
+      { title: 'Pakai Panci Presto', description: 'Mempercepat empuknya nangka, lalu lanjutkan pengeringan di wajan.' }
+    ],
+    ingredients: [
+      { name: 'Nangka Muda', detail: '1 kg, potong-potong', role: 'Bahan utama gudeg yang legit.' },
+      { name: 'Santan Kelapa', detail: '1,5 liter', role: 'Kuah gurih yang meresap perlahan.' },
+      { name: 'Gula Aren', detail: '200 gram', role: 'Warna cokelat dan manis khas gudeg.' },
+      { name: 'Daun Jati & Daun Salam', detail: '3 lembar masing-masing', role: 'Pewarna alami kemerahan.' },
+      { name: 'Telur Rebus', detail: '6 butir', role: 'Telur pindang pelengkap.' },
+      { name: 'Krecek & Ayam', detail: 'secukupnya', role: 'Lauk pendamping penyajian.' }
+    ],
+    instructions: [
+      { title: 'Rebus Nangka', text: 'Rebus nangka muda sebentar, buang airnya untuk mengurangi getah.' },
+      { title: 'Masak Perlahan', text: 'Masak nangka dengan santan, gula aren, bumbu halus, dan daun jati dengan api kecil.' },
+      { title: 'Ungkep Hingga Cokelat', text: 'Masak 3-4 jam hingga santan menyusut, nangka empuk dan berwarna cokelat gelap.' },
+      { title: 'Sajikan', text: 'Sajikan gudeg dengan nasi, krecek pedas, telur pindang, dan ayam.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-opor-ayam',
+    title: 'Opor Ayam Kuah Santan',
+    description: 'Ayam dimasak dalam kuah santan kuning lembut berempah ketumbar dan jintan, hidangan wajib Lebaran bersama ketupat.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Opor_Ayam_Telur_Pindang.JPG/960px-Opor_Ayam_Telur_Pindang.JPG',
+    prepTime: '20 Mins',
+    cookTime: '45 Mins',
+    difficulty: 'Medium',
+    calories: '430 kcal',
+    category: 'Main Course',
+    region: 'Jawa',
+    spicy: false,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/AMegomagooQ',
+    nutrition: { protein: '25g', fat: '29g', carbs: '12g' },
+    variations: [
+      { title: 'Opor Putih', description: 'Lewatkan kunyit untuk kuah putih khas Jawa Tengah.' },
+      { title: 'Tambah Kentang', description: 'Kentang membuat kuah lebih kental dan mengenyangkan.' }
+    ],
+    ingredients: [
+      { name: 'Ayam Kampung', detail: '1 ekor, potong 8', role: 'Protein utama opor.' },
+      { name: 'Santan Kelapa', detail: '1 liter', role: 'Kuah gurih lembut khas opor.' },
+      { name: 'Ketumbar & Jintan', detail: '1 sdm & 1 sdt, sangrai', role: 'Rempah penanda aroma opor.' },
+      { name: 'Serai & Daun Salam', detail: '2 batang & 3 lembar', role: 'Wangi segar kuah santan.' },
+      { name: 'Kunyit', detail: '1 ruas', role: 'Warna kuning pucat opor.' },
+      { name: 'Telur Rebus', detail: '4 butir', role: 'Pelengkap klasik.' }
+    ],
+    instructions: [
+      { title: 'Tumis Bumbu', text: 'Tumis bumbu halus bawang, ketumbar, jintan, dan kunyit dengan serai hingga harum.' },
+      { title: 'Masak Ayam', text: 'Masukkan ayam, aduk hingga berubah warna dan bumbu meresap.' },
+      { title: 'Tuang Santan', text: 'Tuang santan, masak api kecil sambil diaduk agar tidak pecah hingga ayam empuk.' },
+      { title: 'Sajikan', text: 'Masukkan telur rebus, koreksi garam, sajikan hangat dengan ketupat dan bawang goreng.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-ikan-arsik-batak',
+    title: 'Ikan Arsik Khas Batak',
+    description: 'Ikan mas dimasak kering dengan andaliman, kecombrang, dan asam cikala khas Batak Toba, pedas getir yang khas.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Arsik_Ikan_Mas_1.jpg/960px-Arsik_Ikan_Mas_1.jpg',
+    prepTime: '25 Mins',
+    cookTime: '40 Mins',
+    difficulty: 'Medium',
+    calories: '380 kcal',
+    category: 'Main Course',
+    region: 'Sumatra',
+    spicy: true,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/yQ62qbSEMEQ',
+    nutrition: { protein: '27g', fat: '18g', carbs: '9g' },
+    variations: [
+      { title: 'Arsik Ikan Nila', description: 'Nila lebih mudah didapat dengan rasa tetap gurih.' },
+      { title: 'Lebih Berkuah', description: 'Tambahkan air untuk versi arsik berkuah.' }
+    ],
+    ingredients: [
+      { name: 'Ikan Mas', detail: '1 kg, bersihkan', role: 'Ikan utama arsik yang gurih.' },
+      { name: 'Andaliman', detail: '1 sdm', role: 'Pedas getir khas Batak.' },
+      { name: 'Kecombrang', detail: '2 batang, iris', role: 'Aroma segar yang unik.' },
+      { name: 'Kacang Panjang', detail: '150 gram', role: 'Alas dan pelengkap arsik.' },
+      { name: 'Asam Cikala / Asam Gelugur', detail: '3 buah', role: 'Rasa asam khas arsik.' },
+      { name: 'Cabai Merah & Bawang Batak', detail: '10 buah & 1 ikat', role: 'Pedas dan aroma bawang khas.' }
+    ],
+    instructions: [
+      { title: 'Susun Alas', text: 'Tata kacang panjang, serai, dan kecombrang di dasar wajan.' },
+      { title: 'Letakkan Ikan', text: 'Susun ikan mas di atas alas, lumuri bumbu halus andaliman dan cabai.' },
+      { title: 'Masak Kering', text: 'Tuang sedikit air, masak api kecil hingga air menyusut dan bumbu meresap tanpa mengaduk ikan.' },
+      { title: 'Sajikan', text: 'Angkat perlahan agar ikan utuh, sajikan dengan nasi hangat.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-pecel-madiun',
+    title: 'Pecel Madiun Bumbu Kacang',
+    description: 'Sayuran rebus disiram sambal kacang kental berdaun jeruk khas Madiun, disajikan di pincuk daun pisang dengan rempeyek.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Nasi_Pecel_Khas_Madiun.jpg/960px-Nasi_Pecel_Khas_Madiun.jpg',
+    prepTime: '20 Mins',
+    cookTime: '15 Mins',
+    difficulty: 'Easy',
+    calories: '370 kcal',
+    category: 'Main Course',
+    region: 'Jawa',
+    spicy: true,
+    servings: '2 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/DQPYJyTwWsU',
+    nutrition: { protein: '12g', fat: '18g', carbs: '40g' },
+    variations: [
+      { title: 'Pecel Pincuk Komplet', description: 'Tambahkan telur, tempe, dan serundeng.' },
+      { title: 'Sambal Kering Simpan', description: 'Simpan sambal kering di kulkas, seduh saat akan dipakai.' }
+    ],
+    ingredients: [
+      { name: 'Sayuran Rebus', detail: '300 gram kangkung, tauge, kacang panjang', role: 'Isi utama pecel yang segar.' },
+      { name: 'Kacang Tanah Goreng', detail: '200 gram', role: 'Dasar sambal pecel.' },
+      { name: 'Daun Jeruk', detail: '5 lembar', role: 'Aroma khas sambal pecel Madiun.' },
+      { name: 'Kencur', detail: '1 ruas', role: 'Wangi hangat penanda pecel.' },
+      { name: 'Gula Merah & Asam Jawa', detail: '60 gram & 1 sdm', role: 'Manis asam seimbang.' },
+      { name: 'Rempeyek Kacang', detail: 'secukupnya', role: 'Pelengkap renyah wajib.' }
+    ],
+    instructions: [
+      { title: 'Rebus Sayuran', text: 'Rebus sayuran bergantian hingga layu tetapi tetap hijau, tiriskan.' },
+      { title: 'Ulek Sambal', text: 'Ulek cabai, bawang putih, kencur, daun jeruk, garam, dan gula merah, campur kacang halus.' },
+      { title: 'Seduh Sambal', text: 'Tuang air hangat sedikit demi sedikit hingga sambal kental mengkilap.' },
+      { title: 'Sajikan', text: 'Tata nasi dan sayuran di pincuk daun pisang, siram sambal, beri rempeyek.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
+  },
+  {
+    customId: 'resep-ayam-pop-padang',
+    title: 'Ayam Pop Padang Lembut',
+    description: 'Ayam tanpa kulit direbus air kelapa lalu digoreng sekilas, pucat lembut khas rumah makan Padang dengan sambal merah.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Ayam_pop.JPG/960px-Ayam_pop.JPG',
+    prepTime: '20 Mins',
+    cookTime: '40 Mins',
+    difficulty: 'Medium',
+    calories: '400 kcal',
+    category: 'Main Course',
+    region: 'Sumatra',
+    spicy: true,
+    servings: '4 Servings',
+    youtubeUrl: 'https://www.youtube-nocookie.com/embed/kt14bkDEJGY',
+    nutrition: { protein: '27g', fat: '22g', carbs: '8g' },
+    variations: [
+      { title: 'Tanpa Digoreng', description: 'Ayam rebus langsung disajikan untuk versi lebih ringan.' },
+      { title: 'Sambal Hijau', description: 'Ganti sambal merah dengan sambal hijau Padang.' }
+    ],
+    ingredients: [
+      { name: 'Ayam Kampung', detail: '1 ekor, buang kulit', role: 'Ciri khas ayam pop yang pucat.' },
+      { name: 'Air Kelapa', detail: '1 liter', role: 'Perebus yang membuat ayam gurih lembut.' },
+      { name: 'Bawang Putih', detail: '6 siung, haluskan', role: 'Bumbu dasar ayam pop.' },
+      { name: 'Daun Salam & Serai', detail: '3 lembar & 2 batang', role: 'Aroma wangi rebusan.' },
+      { name: 'Santan Kental', detail: '100 ml', role: 'Olesan gurih sebelum digoreng.' },
+      { name: 'Sambal Merah Padang', detail: 'secukupnya', role: 'Pendamping pedas khas.' }
+    ],
+    instructions: [
+      { title: 'Rebus Ayam', text: 'Rebus ayam dengan air kelapa, bawang putih, daun salam, dan garam hingga empuk.' },
+      { title: 'Oles Santan', text: 'Angkat ayam, olesi santan kental, diamkan sebentar.' },
+      { title: 'Goreng Sekilas', text: 'Goreng dalam minyak panas sebentar saja hingga permukaan kesat, tetap pucat.' },
+      { title: 'Sajikan', text: 'Sajikan dengan sambal merah, daun singkong rebus, dan nasi hangat.' }
+    ],
+    rating: 0,
+    ratingCount: 0,
+    authorName: 'Resepedia Official',
+    isDefault: true
   }
 ];
 

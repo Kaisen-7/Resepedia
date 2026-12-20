@@ -10,7 +10,7 @@ import {
   FALLBACK_RECIPES,
   getFallbackRecipeBySlugOrId,
 } from '@/lib/data/seed-recipes';
-import { applyCuratedMedia } from '@/lib/data/curated-media';
+import { applyCuratedMedia, findCuratedMedia } from '@/lib/data/curated-media';
 
 /**
  * Helper to ensure objects passed to Client Components are plain JSON-serializable,
@@ -73,7 +73,7 @@ export async function getRecipes(): Promise<RecipeDocument[]> {
         return FALLBACK_RECIPES;
       }
 
-      return snapshot.docs.map((doc) => {
+      const firestoreRecipes = snapshot.docs.map((doc) => {
         const data = doc.data();
         return applyCuratedMedia(
           sanitizeDoc<RecipeDocument>({
@@ -82,6 +82,39 @@ export async function getRecipes(): Promise<RecipeDocument[]> {
           })
         );
       });
+
+      // Resep seed yang belum ada di Firestore (termasuk resep baru yang
+      // ditambahkan lewat kode) ikut ditampilkan live. Dedupe berdasarkan
+      // id, slug, judul ternormalisasi, dan customId media kurasi agar
+      // resep Firestore yang sama tidak tampil dua kali.
+      const normalize = (value: string) =>
+        value
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[̀-ͯ]/g, '')
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim();
+      const existingIds = new Set(firestoreRecipes.map((r) => r.id));
+      const existingSlugs = new Set(
+        firestoreRecipes.map((r) => normalize(r.slug || ''))
+      );
+      const existingTitles = new Set(
+        firestoreRecipes.map((r) => normalize(r.title || ''))
+      );
+      const existingCustomIds = new Set(
+        firestoreRecipes
+          .map((r) => findCuratedMedia(r)?.customId)
+          .filter((id): id is string => Boolean(id))
+      );
+      const seedOnly = FALLBACK_RECIPES.filter(
+        (r) =>
+          !existingIds.has(r.id) &&
+          !existingCustomIds.has(r.id) &&
+          !existingSlugs.has(normalize(r.slug || '')) &&
+          !existingTitles.has(normalize(r.title || ''))
+      ).map((r) => applyCuratedMedia(r));
+
+      return [...firestoreRecipes, ...seedOnly];
     })(),
     4000,
     FALLBACK_RECIPES

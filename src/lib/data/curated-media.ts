@@ -153,7 +153,79 @@ export const CURATED_MEDIA: CuratedMedia[] = [
     titleKeywords: ['rawon'],
     image: thumb('7/7e/Rawon_Setan.jpg/960px-Rawon_Setan.jpg'),
     youtubeId: 'XYev1tljzUE',
+  },,
+  {
+    customId: 'resep-nasi-liwet-solo',
+    titleKeywords: ['nasi liwet', 'sego liwet'],
+    image: thumb('f/fc/Nasi_Liwet_Solo.jpg/960px-Nasi_Liwet_Solo.jpg'),
+    youtubeId: '3z3HLt_W3T0',
   },
+  {
+    customId: 'resep-ayam-woku-manado',
+    titleKeywords: ['ayam woku', 'woku'],
+    image: thumb('c/c5/Ayam_Woku_Manado-1.jpg/960px-Ayam_Woku_Manado-1.jpg'),
+    youtubeId: 'sxCxXUICb-c',
+  },
+  {
+    customId: 'resep-coto-makassar',
+    titleKeywords: ['coto makassar', 'coto'],
+    image: thumb('3/3c/Coto_Makassar-dish.JPG/960px-Coto_Makassar-dish.JPG'),
+    youtubeId: 'rDJLAxjZ114',
+  },
+  {
+    customId: 'resep-bubur-manado-tinutuan',
+    titleKeywords: ['tinutuan', 'bubur manado'],
+    image: thumb('9/93/Tinutuan_bubur_Manado.JPG/960px-Tinutuan_bubur_Manado.JPG'),
+    youtubeId: 'Xw34gx14Lbg',
+  },
+  {
+    customId: 'resep-ketoprak-jakarta',
+    titleKeywords: ['ketoprak'],
+    image: thumb('2/2e/Ketoprak_Boplo.JPG/960px-Ketoprak_Boplo.JPG'),
+    youtubeId: 'baKKkc-NMDA',
+  },
+  {
+    customId: 'resep-siomay-bandung',
+    titleKeywords: ['siomay'],
+    image: thumb('e/e2/Siomay_Bandung.jpg/960px-Siomay_Bandung.jpg'),
+    youtubeId: 'hW6CNrPvSHk',
+  },
+  {
+    customId: 'resep-klepon-gula-aren',
+    titleKeywords: ['klepon'],
+    image: thumb('3/34/Klepon.JPG/960px-Klepon.JPG'),
+    youtubeId: 'M2asgYKevVU',
+  },
+  {
+    customId: 'resep-gudeg-jogja',
+    titleKeywords: ['gudeg'],
+    image: thumb('3/31/Nasi_Gudeg.jpg/960px-Nasi_Gudeg.jpg'),
+    youtubeId: '_jD64GEb1zg',
+  },
+  {
+    customId: 'resep-opor-ayam',
+    titleKeywords: ['opor ayam', 'opor'],
+    image: thumb('c/cd/Opor_Ayam_Telur_Pindang.JPG/960px-Opor_Ayam_Telur_Pindang.JPG'),
+    youtubeId: 'AMegomagooQ',
+  },
+  {
+    customId: 'resep-ikan-arsik-batak',
+    titleKeywords: ['arsik'],
+    image: thumb('1/1b/Arsik_Ikan_Mas_1.jpg/960px-Arsik_Ikan_Mas_1.jpg'),
+    youtubeId: 'yQ62qbSEMEQ',
+  },
+  {
+    customId: 'resep-pecel-madiun',
+    titleKeywords: ['pecel madiun', 'pecel'],
+    image: thumb('c/c0/Nasi_Pecel_Khas_Madiun.jpg/960px-Nasi_Pecel_Khas_Madiun.jpg'),
+    youtubeId: 'DQPYJyTwWsU',
+  },
+  {
+    customId: 'resep-ayam-pop-padang',
+    titleKeywords: ['ayam pop'],
+    image: thumb('6/6e/Ayam_pop.JPG/960px-Ayam_pop.JPG'),
+    youtubeId: 'kt14bkDEJGY',
+  }
 ];
 
 function normalize(value: string): string {
